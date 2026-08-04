@@ -1,0 +1,183 @@
+---
+import { getEmDashCollection, getEntryTerms } from "emdash";
+import Base from "../../layouts/Base.astro";
+import { PAGE_SEO } from "../../config";
+
+const { entries, error, cacheHint } = await getEmDashCollection("insights", {
+	status: "published",
+});
+
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+
+if (error) {
+	return new Response("Server error", { status: 500 });
+}
+
+const posts = await Promise.all(
+	(entries ?? []).map(async (entry) => {
+		const terms = await getEntryTerms("insights", entry.data.id, "track");
+		return { entry, track: terms[0] ?? null };
+	}),
+);
+
+const essays = posts.filter((p) => p.track?.slug === "essays");
+const fieldNotes = posts.filter((p) => p.track?.slug === "field-notes");
+const untracked = posts.filter((p) => !p.track);
+
+const groups = [
+	{
+		heading: "Essays",
+		blurb: "Deep original thought leadership on the AI business ecosystem, the shape of work, adoption, operating models, economics, agents, infrastructure, governance, and executive decision-making.",
+		posts: essays,
+	},
+	{
+		heading: "Field Notes",
+		blurb: "Short, timely updates on AEO, GEO, AI search, crawler behavior, analytics, and platform announcements.",
+		posts: fieldNotes,
+	},
+];
+
+const seo = PAGE_SEO.insights;
+---
+
+<Base title={seo.title} description={seo.description}>
+	<section class="insights section">
+		<div class="container">
+			<header class="insights-header">
+				<h1>Insights</h1>
+				<p class="insights-intro">
+					Deep essays on the AI business ecosystem—and short field notes on AEO, GEO, and AI search.
+				</p>
+			</header>
+
+			{
+				posts.length === 0 ? (
+					<div class="insights-empty">
+						<p>The first essays are being written.</p>
+						<p>
+							In the meantime, read about <a href="/approach">the approach</a> or{" "}
+							<a href="/contact">book a conversation</a>.
+						</p>
+					</div>
+				) : (
+					<div class="insights-groups">
+						{groups
+							.filter((g) => g.posts.length > 0)
+							.map((group) => (
+								<section class="insights-group">
+									<h2>{group.heading}</h2>
+									<p class="group-blurb">{group.blurb}</p>
+									<ul class="post-list">
+										{group.posts.map(({ entry }) => (
+											<li class="post-item">
+												<a href={`/insights/${entry.id}`}>
+													<h3>{entry.data.title}</h3>
+													{entry.data.excerpt && <p>{entry.data.excerpt}</p>}
+												</a>
+											</li>
+										))}
+									</ul>
+								</section>
+							))}
+						{untracked.length > 0 && (
+							<ul class="post-list">
+								{untracked.map(({ entry }) => (
+									<li class="post-item">
+										<a href={`/insights/${entry.id}`}>
+											<h3>{entry.data.title}</h3>
+											{entry.data.excerpt && <p>{entry.data.excerpt}</p>}
+										</a>
+									</li>
+								))}
+							</ul>
+						)}
+					</div>
+				)
+			}
+		</div>
+	</section>
+</Base>
+
+<style>
+	.insights-header {
+		max-width: var(--max-width);
+		margin: 0 auto var(--spacing-3xl);
+	}
+
+	.insights-header h1 {
+		font-size: var(--font-size-4xl);
+		margin-bottom: var(--spacing-md);
+	}
+
+	.insights-intro {
+		font-size: var(--font-size-lg);
+		color: var(--color-muted);
+	}
+
+	.insights-empty {
+		max-width: var(--max-width);
+		margin: 0 auto;
+		padding: var(--spacing-2xl);
+		background: var(--color-surface);
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-lg);
+	}
+
+	.insights-empty p {
+		color: var(--color-muted);
+	}
+
+	.insights-empty p:first-child {
+		font-size: var(--font-size-lg);
+		color: var(--color-text);
+		margin-bottom: var(--spacing-sm);
+	}
+
+	.insights-empty a {
+		color: var(--color-brand);
+		text-decoration: underline;
+		text-underline-offset: 2px;
+	}
+
+	.insights-groups {
+		max-width: var(--max-width);
+		margin: 0 auto;
+		display: flex;
+		flex-direction: column;
+		gap: var(--spacing-3xl);
+	}
+
+	.insights-group h2 {
+		margin-bottom: var(--spacing-sm);
+	}
+
+	.group-blurb {
+		color: var(--color-muted);
+		margin-bottom: var(--spacing-lg);
+	}
+
+	.post-list {
+		list-style: none;
+		display: flex;
+		flex-direction: column;
+	}
+
+	.post-item a {
+		display: block;
+		padding: var(--spacing-lg) 0;
+		border-top: 1px solid var(--color-border);
+	}
+
+	.post-item h3 {
+		font-size: var(--font-size-xl);
+		margin-bottom: var(--spacing-xs);
+	}
+
+	.post-item p {
+		color: var(--color-muted);
+	}
+
+	.post-item a:hover h3 {
+		color: var(--color-brand);
+	}
+</style>
