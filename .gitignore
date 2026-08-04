@@ -36,3 +36,9 @@ Thumbs.db
 # Logs
 *.log
 npm-debug.log*
+
+# Wrangler local dev state (local D1/KV/cache)
+.wrangler/
+
+# Superpowers SDD workspace (session scratch)
+.superpowers/
