@@ -1,0 +1,151 @@
+---
+interface Props {
+	node: {
+		headline?: string;
+		subheadline?: string;
+		phases?: Array<{
+			label?: string;
+			title?: string;
+			duration?: string;
+			items?: string;
+		}>;
+	};
+}
+
+const { node } = Astro.props;
+const phases = (node.phases ?? []).map((p) => ({
+	...p,
+	list: (p.items ?? "")
+		.split("\n")
+		.map((s) => s.trim())
+		.filter(Boolean),
+}));
+---
+
+<section class="phases section">
+	<div class="container">
+		{
+			(node.headline || node.subheadline) && (
+				<div class="section-header">
+					{node.headline && <h2 class="section-headline">{node.headline}</h2>}
+					{node.subheadline && <p class="section-subheadline">{node.subheadline}</p>}
+				</div>
+			)
+		}
+		<ol class="phase-list">
+			{
+				phases.map((phase) => (
+					<li class="phase">
+						<div class="phase-marker" aria-hidden="true" />
+						<div class="phase-body">
+							<div class="phase-meta">
+								{phase.label && <span class="phase-label">{phase.label}</span>}
+								{phase.duration && <span class="phase-duration">{phase.duration}</span>}
+							</div>
+							{phase.title && <h3 class="phase-title">{phase.title}</h3>}
+							{phase.list.length > 0 && (
+								<ul class="phase-items">
+									{phase.list.map((item) => (
+										<li>{item}</li>
+									))}
+								</ul>
+							)}
+						</div>
+					</li>
+				))
+			}
+		</ol>
+	</div>
+</section>
+
+<style>
+	.phase-list {
+		list-style: none;
+		max-width: var(--max-width);
+		margin: 0 auto;
+		display: flex;
+		flex-direction: column;
+	}
+
+	.phase {
+		position: relative;
+		display: flex;
+		gap: var(--spacing-lg);
+		padding-bottom: var(--spacing-2xl);
+	}
+
+	.phase:last-child {
+		padding-bottom: 0;
+	}
+
+	/* vertical connector */
+	.phase:not(:last-child)::before {
+		content: "";
+		position: absolute;
+		left: 7px;
+		top: 20px;
+		bottom: 0;
+		width: 2px;
+		background: var(--color-border);
+	}
+
+	.phase-marker {
+		flex-shrink: 0;
+		width: 16px;
+		height: 16px;
+		margin-top: 4px;
+		border-radius: var(--radius-full);
+		background: var(--color-brand);
+		border: 3px solid var(--color-bg);
+		box-shadow: 0 0 0 2px var(--color-brand);
+	}
+
+	.phase-meta {
+		display: flex;
+		align-items: baseline;
+		gap: var(--spacing-md);
+		margin-bottom: var(--spacing-xs);
+	}
+
+	.phase-label {
+		font-size: var(--font-size-sm);
+		font-weight: 600;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--color-brand);
+	}
+
+	.phase-duration {
+		font-size: var(--font-size-sm);
+		color: var(--color-muted);
+	}
+
+	.phase-title {
+		font-size: var(--font-size-xl);
+		margin-bottom: var(--spacing-md);
+	}
+
+	.phase-items {
+		list-style: none;
+		display: flex;
+		flex-direction: column;
+		gap: var(--spacing-sm);
+	}
+
+	.phase-items li {
+		position: relative;
+		padding-left: var(--spacing-lg);
+		color: var(--color-muted);
+		line-height: var(--leading-relaxed);
+	}
+
+	.phase-items li::before {
+		content: "";
+		position: absolute;
+		left: 0;
+		top: 0.6em;
+		width: 8px;
+		height: 2px;
+		background: var(--color-accent);
+	}
+</style>
