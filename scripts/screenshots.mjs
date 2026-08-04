@@ -30,20 +30,26 @@ const widths = [1440, 390];
 const modes = ["light", "dark"];
 
 const browser = await chromium.launch();
-for (const width of widths) {
-	for (const mode of modes) {
-		const context = await browser.newContext({
-			viewport: { width, height: 900 },
-			colorScheme: mode,
-		});
-		const page = await context.newPage();
-		for (const [route, name] of routes) {
-			await page.goto(`${baseUrl}${route}`, { waitUntil: "networkidle" });
-			const file = join(outDir, `${name}-${width}-${mode}.png`);
-			await page.screenshot({ path: file, fullPage: true });
-			console.log(file);
+try {
+	for (const width of widths) {
+		for (const mode of modes) {
+			const context = await browser.newContext({
+				viewport: { width, height: 900 },
+				colorScheme: mode,
+			});
+			try {
+				const page = await context.newPage();
+				for (const [route, name] of routes) {
+					await page.goto(`${baseUrl}${route}`, { waitUntil: "networkidle" });
+					const file = join(outDir, `${name}-${width}-${mode}.png`);
+					await page.screenshot({ path: file, fullPage: true });
+					console.log(file);
+				}
+			} finally {
+				await context.close();
+			}
 		}
-		await context.close();
 	}
+} finally {
+	await browser.close();
 }
-await browser.close();

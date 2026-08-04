@@ -16,6 +16,10 @@
     @media (prefers-color-scheme: dark) {
       .ink-line { stroke: #f3efe6; stroke-opacity: 0.6; }
       .ink-label { fill: #f3efe6; fill-opacity: 0.65; }
+      /* "Get found by AI" is too dim on the dark background at its default
+         deep-blue fill (#17328E) -- lighten only this label in dark mode.
+         The bottom path itself keeps #17328E in both modes. */
+      .outside-label { fill: #7B96E8; }
     }
   </style>
 
@@ -49,7 +53,7 @@
   <!-- labels -->
   <g font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="600">
     <text x="110" y="186" fill="#2F59D9">Operate with AI</text>
-    <text x="110" y="626" fill="#17328E">Get found by AI</text>
+    <text x="110" y="626" class="outside-label" fill="#17328E">Get found by AI</text>
     <text x="480" y="368" fill="#E66B2D">One strategy pair</text>
   </g>
   <g class="ink-label" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="400" fill-opacity="0.55">

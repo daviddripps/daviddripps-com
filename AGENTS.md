@@ -84,23 +84,27 @@ Site settings have `title` and `tagline`. Title renders in the header; tagline i
 
 ## Marketing blocks
 
-This template ships a local plugin at `src/plugins/marketing-blocks/` that registers five Portable Text block types. Editors insert them in the admin's Portable Text editor; they render via `src/components/blocks/{Hero,Features,Testimonials,Pricing,FAQ}.astro` (dispatched from `MarketingBlocks.astro`).
+This template ships a local plugin at `src/plugins/marketing-blocks/` that registers seven Portable Text block types. Editors insert them in the admin's Portable Text editor; they render via `src/components/blocks/{Hero,Features,Testimonials,Pricing,FAQ,Phases,Cta}.astro` (dispatched from `MarketingBlocks.astro`). Plain Portable Text blocks (paragraphs, headings, blockquotes) authored alongside these are also supported -- `MarketingBlocks.astro` wraps consecutive runs of them in a `.prose-section > .prose` container so freeform copy gets a max-width and typographic styling instead of rendering full-bleed.
 
 | Block                    | Fields                                                                                                                             |
 | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `marketing.hero`         | `headline`, `subheadline`, `primaryCtaLabel`, `primaryCtaUrl`, `secondaryCtaLabel`, `secondaryCtaUrl`, `centered` (toggle)         |
-| `marketing.features`     | `headline`, `subheadline`, repeater of `{ icon, title, description }`                                                              |
+| `marketing.hero`         | `eyebrow`, `headline`, `subheadline`, `primaryCtaLabel`, `primaryCtaUrl`, `secondaryCtaLabel`, `secondaryCtaUrl`, `centered` (toggle) |
+| `marketing.features`     | `headline`, `subheadline`, `anchor` (id target for in-page `#links`), repeater of `{ icon, title, description }`                   |
 | `marketing.testimonials` | `headline`, repeater of `{ quote, author, role, company, avatar (URL) }`                                                           |
 | `marketing.pricing`      | `headline`, repeater of `{ name, price, period, description, features (newline-separated string), ctaLabel, ctaUrl, highlighted }` |
 | `marketing.faq`          | `headline`, repeater of `{ question, answer }`                                                                                     |
+| `marketing.phases`       | `headline`, `subheadline`, repeater of `{ label, title, duration, items }` (`items` is a newline-separated deliverables list)      |
+| `marketing.cta`          | `headline`, `body`, `ctaLabel`, `ctaUrl` -- a full-width closing call-to-action band, the one gradient-heavy element per page      |
 
 Constraints worth remembering:
 
 - Block Kit has no nested object element, so a CTA's `{ label, url }` is flattened to sibling fields like `primaryCtaLabel` + `primaryCtaUrl`. The renderer reads the flat keys -- don't try to nest them.
-- Repeater sub-fields are scalar only. Lists-of-strings (e.g. pricing features) are a single multiline text field, split on newline at render time.
+- Repeater sub-fields are scalar only. Lists-of-strings (e.g. pricing features, phases `items`) are a single multiline text field, split on newline at render time.
 - There is no media-picker element in the plugin block modal yet, so where image fields exist they are URL strings entered by hand (testimonial `avatar`). Use real URLs, not placeholders.
 - The `marketing.hero` block has no image field in the editor schema. The hero renderer falls back to the bundled `/hero-visual.svg` illustration when no image is set. To customise the hero artwork, swap `/hero-visual.svg` in `public/` or extend the plugin schema with an image field (and update `Hero.astro` accordingly).
 - Icons in the Features block come from a fixed set: `zap, shield, users, chart, code, globe, heart, star, check, lock, clock, cloud`. Pick from that list.
+- `marketing.hero`'s `eyebrow` is a small line rendered above the headline (optional -- omit for a plainer hero). `marketing.features`' `anchor` sets an `id` on the section so nav/CTA links can deep-link to it with `#anchor-value`.
+- `marketing.cta` is meant to be used once per page, as the closing band -- it carries the loudest gradient treatment; don't also apply `gradient-brand-strong` styling elsewhere on the same page or it stops signalling (see "What not to do").
 
 ## Visual character
 
