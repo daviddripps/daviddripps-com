@@ -11,8 +11,21 @@ try {
 	Astro.cache.set(cacheHint);
 } catch {}
 
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 let formStatus: "idle" | "success" | "error" = "idle";
 let formMessage = "";
+let payload = {
+	name: "",
+	email: "",
+	company: "",
+	website: "",
+	role: "",
+	problem: "",
+	focus: "unsure",
+	companySize: "",
+	timeline: "",
+};
 
 if (Astro.request.method === "POST") {
 	try {
@@ -24,7 +37,7 @@ if (Astro.request.method === "POST") {
 			formStatus = "success";
 			formMessage = "Thanks — I read every submission and will reply within one business day.";
 		} else {
-			const payload = {
+			payload = {
 				name: field("name"),
 				email: field("email"),
 				company: field("company"),
@@ -39,7 +52,7 @@ if (Astro.request.method === "POST") {
 			if (!payload.name || !payload.email || !payload.problem) {
 				formStatus = "error";
 				formMessage = "Please fill in your name, email, and what you are trying to solve.";
-			} else if (!payload.email.includes("@")) {
+			} else if (!EMAIL_RE.test(payload.email)) {
 				formStatus = "error";
 				formMessage = "Please enter a valid email address.";
 			} else {
@@ -56,7 +69,8 @@ if (Astro.request.method === "POST") {
 				formMessage = "Thanks — I read every submission and will reply within one business day.";
 			}
 		}
-	} catch {
+	} catch (err) {
+		console.error("[contact] submit failed", err);
 		formStatus = "error";
 		formMessage = "Something went wrong. Please try again, or reach out on LinkedIn.";
 	}
@@ -118,54 +132,92 @@ const seo = PAGE_SEO.contact;
 								<div class="form-row">
 									<div class="form-field">
 										<label for="name">Name *</label>
-										<input type="text" id="name" name="name" required autocomplete="name" />
+										<input
+											type="text"
+											id="name"
+											name="name"
+											required
+											autocomplete="name"
+											maxlength="200"
+											value={payload.name}
+										/>
 									</div>
 									<div class="form-field">
 										<label for="email">Email *</label>
-										<input type="email" id="email" name="email" required autocomplete="email" />
+										<input
+											type="email"
+											id="email"
+											name="email"
+											required
+											autocomplete="email"
+											maxlength="200"
+											value={payload.email}
+										/>
 									</div>
 								</div>
 
 								<div class="form-row">
 									<div class="form-field">
 										<label for="company">Company</label>
-										<input type="text" id="company" name="company" autocomplete="organization" />
+										<input
+											type="text"
+											id="company"
+											name="company"
+											autocomplete="organization"
+											maxlength="200"
+											value={payload.company}
+										/>
 									</div>
 									<div class="form-field">
 										<label for="website">Company website</label>
-										<input type="url" id="website" name="website" placeholder="https://" autocomplete="url" />
+										<input
+											type="url"
+											id="website"
+											name="website"
+											placeholder="https://"
+											autocomplete="url"
+											maxlength="300"
+											value={payload.website}
+										/>
 									</div>
 								</div>
 
 								<div class="form-field">
 									<label for="role">Your role</label>
-									<input type="text" id="role" name="role" autocomplete="organization-title" />
+									<input
+										type="text"
+										id="role"
+										name="role"
+										autocomplete="organization-title"
+										maxlength="200"
+										value={payload.role}
+									/>
 								</div>
 
 								<div class="form-field">
 									<label for="problem">What are you trying to solve? *</label>
-									<textarea id="problem" name="problem" required rows="5" />
+									<textarea id="problem" name="problem" required rows="5" maxlength="5000">{payload.problem}</textarea>
 								</div>
 
 								<div class="form-row">
 									<div class="form-field">
 										<label for="focus">Where's the focus?</label>
 										<select id="focus" name="focus">
-											<option value="unsure">Not sure yet</option>
-											<option value="transformation">AI Transformation (how we operate)</option>
-											<option value="visibility">AI Visibility (how we're found)</option>
-											<option value="both">Both</option>
+											<option value="unsure" selected={payload.focus === "unsure"}>Not sure yet</option>
+											<option value="transformation" selected={payload.focus === "transformation"}>AI Transformation (how we operate)</option>
+											<option value="visibility" selected={payload.focus === "visibility"}>AI Visibility (how we're found)</option>
+											<option value="both" selected={payload.focus === "both"}>Both</option>
 										</select>
 									</div>
 									<div class="form-field">
 										<label for="companySize">Company size</label>
 										<select id="companySize" name="companySize">
-											<option value="">Select…</option>
-											<option value="1-10">1–10</option>
-											<option value="11-50">11–50</option>
-											<option value="51-200">51–200</option>
-											<option value="201-1000">201–1,000</option>
-											<option value="1000+">1,000+</option>
+											<option value="" selected={payload.companySize === ""}>Select…</option>
+											<option value="1-10" selected={payload.companySize === "1-10"}>1–10</option>
+											<option value="11-50" selected={payload.companySize === "11-50"}>11–50</option>
+											<option value="51-200" selected={payload.companySize === "51-200"}>51–200</option>
+											<option value="201-1000" selected={payload.companySize === "201-1000"}>201–1,000</option>
+											<option value="1000+" selected={payload.companySize === "1000+"}>1,000+</option>
 										</select>
 									</div>
 								</div>
@@ -177,6 +229,8 @@ const seo = PAGE_SEO.contact;
 										id="timeline"
 										name="timeline"
 										placeholder="e.g. board asked for an AI plan by Q1"
+										maxlength="500"
+										value={payload.timeline}
 									/>
 								</div>
 
