@@ -190,6 +190,121 @@
 		}
 	],
 	"content": {
-		"pages": []
+		"pages": [
+			{
+				"id": "home",
+				"slug": "home",
+				"status": "published",
+				"data": {
+					"title": "Home",
+					"content": [
+						{
+							"_type": "marketing.hero",
+							"_key": "hero",
+							"eyebrow": "AI transformation + AI visibility",
+							"headline": "Your company needs two AI strategies.",
+							"subheadline": "One changes how your business works. The other changes how customers find and understand it. I help companies do both—without the hype.",
+							"primaryCtaLabel": "Book a conversation",
+							"primaryCtaUrl": "/contact",
+							"secondaryCtaLabel": "See the two strategies",
+							"secondaryCtaUrl": "#two-strategies"
+						},
+						{
+							"_type": "marketing.features",
+							"_key": "two-strategies",
+							"anchor": "two-strategies",
+							"headline": "The two strategies",
+							"features": [
+								{
+									"icon": "users",
+									"title": "Operate better with AI",
+									"description": "Turn AI from a collection of tools into a practical operating capability. Start with people, prove value in real workflows, build the infrastructure, and train the organization to keep improving without permanent dependence on consultants."
+								},
+								{
+									"icon": "globe",
+									"title": "Get found and represented by AI",
+									"description": "Make sure search engines and generative systems can discover, understand, trust, and cite your business. AEO creates the foundation. GEO expands your presence, trust, and authority across the broader information ecosystem."
+								}
+							]
+						},
+						{
+							"_type": "marketing.features",
+							"_key": "point-of-view",
+							"headline": "AI is a huge platform shift. It is not magic, and it is not the end of work.",
+							"features": [
+								{
+									"icon": "users",
+									"title": "Jobs will change",
+									"description": "Some roles will disappear. More will be redesigned, and entirely new categories of work will emerge—just as they did with computers, the internet, and mobile."
+								},
+								{
+									"icon": "zap",
+									"title": "The mystery will fade",
+									"description": "As people understand the technology, AI will feel less intimidating and more like infrastructure: enormously important, increasingly ordinary."
+								},
+								{
+									"icon": "check",
+									"title": "Adoption is the real work",
+									"description": "Buying tools is easy. Helping people trust them, use them well, and redesign the organization around them is where value is created."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "cred-1",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "I spent nine years at Meta working on core technologies that power the internet. I have built and applied machine learning systems for more than a decade. And I own a seven-figure digital marketing agency with a 27-year operating history."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "cred-2",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "That combination matters. AI transformation cannot be separated from people, process, software, economics, and adoption. AI visibility cannot be separated from technical SEO, content, authority, reputation, and the way information moves across the web."
+								}
+							]
+						},
+						{
+							"_type": "marketing.faq",
+							"_key": "faq",
+							"headline": "Questions worth asking",
+							"items": [
+								{
+									"question": "What is the difference between AEO and GEO?",
+									"answer": "AEO—answer engine optimization—is the technical and content foundation: making sure AI systems can access your site, understand what you do, and find answer-ready pages that match real customer questions. GEO—generative engine optimization—is the larger system built on that foundation: presence, trust, and authority across the broader information ecosystem, so generative systems understand why they should recommend you, not just that you exist."
+								},
+								{
+									"question": "What does an AI transformation consultant do?",
+									"answer": "I help companies turn AI from a collection of tools into a practical operating capability: building workforce confidence, implementing real workflows with a champion cohort, creating executive dashboards for cost and productivity, and training internal owners so the capability keeps improving after the consultants leave."
+								},
+								{
+									"question": "Why do AI transformation programs fail?",
+									"answer": "Because they start with tools instead of people. You cannot mandate curiosity, trust, or meaningful adoption from the executive floor. Programs that skip firsthand evidence—real problems solved by trusted peers—produce shelfware and quiet resistance instead of adoption."
+								},
+								{
+									"question": "How do companies get found in ChatGPT?",
+									"answer": "Start by allowing OAI-SearchBot so ChatGPT search can crawl your site, then make the site technically accessible and answer-ready. Beyond your own site, generative systems weigh what the rest of the web says: consistent entity information, authoritative profiles, reviews, and credible third-party references. Inclusion can never be guaranteed—but discoverability, clarity, and authority can be built deliberately."
+								}
+							]
+						},
+						{
+							"_type": "marketing.cta",
+							"_key": "cta",
+							"headline": "Book a conversation.",
+							"body": "A 30-minute fit and framing call. No long assessment between you and the calendar—direct access is part of the offer.",
+							"ctaLabel": "Book a conversation",
+							"ctaUrl": "/contact"
+						}
+					]
+				}
+			}
+		]
 	}
 }
