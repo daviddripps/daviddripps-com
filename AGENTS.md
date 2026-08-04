@@ -1,5 +1,13 @@
 This is an EmDash site -- a CMS built on Astro with a full admin UI.
 
+## Screenshots branch — NEVER DELETE
+
+The `screenshots` branch is the permanent UI-review record (orphan branch,
+one directory per capture session). After UI changes, run the dev server and
+`node scripts/screenshots.mjs <dir>`, commit the output to the `screenshots`
+branch, and link it from the PR. **Never delete, rebase, or force-push the
+`screenshots` branch.**
+
 ## Commands
 
 ```bash
@@ -44,47 +52,60 @@ This template ships with `.mcp.json`, `.cursor/mcp.json`, and `.vscode/mcp.json`
 
 ## This Template
 
-A SaaS-style landing page template with modular content blocks: hero, features, testimonials, pricing, FAQ, plus a real contact page. Designed for product marketing sites, app landing pages, and anything that needs a hero + features + pricing + CTA flow.
+The consulting site for David Dripps -- AI transformation (helping companies operate with AI internally) and AI visibility (AEO/GEO -- helping companies get found and represented by AI). Pages are built from the same block-driven marketing system the template started from, extended with two blocks: `marketing.phases` (numbered program phases, each with a duration/subtitle and a newline-separated list of deliverables) and `marketing.cta` (a full-width closing call-to-action band, distinct from the hero's inline CTAs). `marketing.hero` also carries an `eyebrow` field (small line above the headline) and `marketing.features` carries an `anchor` field (id target for in-page `#links`).
 
-Bolder than the blog and portfolio templates: vibrant gradient accents, isometric illustration in the hero, heavy headline weights. The voice is product-confident without tipping into stock SaaS cliche.
+There is no dedicated pricing page -- engagements are scoped on a call, not sold off a price grid. The `marketing.pricing` block is still used inline (e.g. on the AI Visibility page, as a "starting investment" section), just not as its own route.
+
+The voice is direct and consultative: specific claims about what AI transformation and AI visibility work actually involves, not stock SaaS copy.
 
 ## Pages
 
-| Page    | Path       | What it shows                                                                                                                    |
-| ------- | ---------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| Home    | `/`        | Marketing blocks in any order (hero, features, testimonials, pricing, FAQ) authored as a Portable Text document on the Home page |
-| Pricing | `/pricing` | Same block-driven editor -- "Simple, transparent pricing" page using the `pricing` block                                         |
-| Contact | `/contact` | Left column with contact methods (Email / Support / Sales, each with a gradient icon), right column with a form                  |
+| Page              | Path                 | What it shows                                                                                                                    |
+| ----------------- | -------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| Home              | `/`                  | Hero, features, freeform copy blocks, FAQ, and a closing CTA band -- the two-strategies pitch (operate with AI / get found by AI) |
+| AI Transformation | `/ai-transformation` | Hero, freeform copy, `marketing.phases` program rollout, features, FAQ, CTA band                                                  |
+| AI Visibility     | `/ai-visibility`     | Hero, `marketing.phases`, features, `marketing.pricing` ("starting investment"), FAQ, CTA band                                    |
+| Approach          | `/approach`          | Hero, features, freeform copy, CTA band                                                                                           |
+| Insights          | `/insights`          | Listing + detail pages for the `insights` collection (essays / field notes) -- not marketing blocks, a real posts collection      |
+| About             | `/about`             | Freeform copy blocks plus a closing CTA band                                                                                      |
+| Contact           | `/contact`           | Hero intro plus a contact form; submissions are stored by the `contact-form` plugin and viewable at Admin → Plugins → Form Submissions |
+| Privacy           | `/privacy`           | Freeform copy blocks -- privacy policy                                                                                            |
+| Terms             | `/terms`             | Freeform copy blocks -- terms of use                                                                                              |
 
-There is no posts collection. Content is entirely authored as marketing blocks inside `pages`.
+Content on the `pages` collection is authored as marketing blocks (plus plain Portable Text `block` paragraphs for freeform copy). `insights` is a separate collection of long-form posts with its own taxonomy (`track`: Essays / Field Notes) -- it is not part of the marketing-blocks system.
 
 ## Schema
 
-- `pages` collection: `title`, `content` (Portable Text containing marketing blocks).
-- No taxonomies.
+- `pages` collection: `title`, `content` (Portable Text containing marketing blocks and freeform copy).
+- `insights` collection: `title`, `excerpt`, `content`, `featured_image` -- plus the standard drafts/revisions/seo/search behaviour.
+- Taxonomy `track` (`Essays`, `Field Notes`) applies to `insights` entries.
 - Four menus: `primary`, `footer_product`, `footer_company`, `footer_support`.
 
 Site settings have `title` and `tagline`. Title renders in the header; tagline is used in the footer / metadata.
 
 ## Marketing blocks
 
-This template ships a local plugin at `src/plugins/marketing-blocks/` that registers five Portable Text block types. Editors insert them in the admin's Portable Text editor; they render via `src/components/blocks/{Hero,Features,Testimonials,Pricing,FAQ}.astro` (dispatched from `MarketingBlocks.astro`).
+This template ships a local plugin at `src/plugins/marketing-blocks/` that registers seven Portable Text block types. Editors insert them in the admin's Portable Text editor; they render via `src/components/blocks/{Hero,Features,Testimonials,Pricing,FAQ,Phases,Cta}.astro` (dispatched from `MarketingBlocks.astro`). Plain Portable Text blocks (paragraphs, headings, blockquotes) authored alongside these are also supported -- `MarketingBlocks.astro` wraps consecutive runs of them in a `.prose-section > .prose` container so freeform copy gets a max-width and typographic styling instead of rendering full-bleed.
 
 | Block                    | Fields                                                                                                                             |
 | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `marketing.hero`         | `headline`, `subheadline`, `primaryCtaLabel`, `primaryCtaUrl`, `secondaryCtaLabel`, `secondaryCtaUrl`, `centered` (toggle)         |
-| `marketing.features`     | `headline`, `subheadline`, repeater of `{ icon, title, description }`                                                              |
+| `marketing.hero`         | `eyebrow`, `headline`, `subheadline`, `primaryCtaLabel`, `primaryCtaUrl`, `secondaryCtaLabel`, `secondaryCtaUrl`, `centered` (toggle) |
+| `marketing.features`     | `headline`, `subheadline`, `anchor` (id target for in-page `#links`), repeater of `{ icon, title, description }`                   |
 | `marketing.testimonials` | `headline`, repeater of `{ quote, author, role, company, avatar (URL) }`                                                           |
 | `marketing.pricing`      | `headline`, repeater of `{ name, price, period, description, features (newline-separated string), ctaLabel, ctaUrl, highlighted }` |
 | `marketing.faq`          | `headline`, repeater of `{ question, answer }`                                                                                     |
+| `marketing.phases`       | `headline`, `subheadline`, repeater of `{ label, title, duration, items }` (`items` is a newline-separated deliverables list)      |
+| `marketing.cta`          | `headline`, `body`, `ctaLabel`, `ctaUrl` -- a full-width closing call-to-action band, the one gradient-heavy element per page      |
 
 Constraints worth remembering:
 
 - Block Kit has no nested object element, so a CTA's `{ label, url }` is flattened to sibling fields like `primaryCtaLabel` + `primaryCtaUrl`. The renderer reads the flat keys -- don't try to nest them.
-- Repeater sub-fields are scalar only. Lists-of-strings (e.g. pricing features) are a single multiline text field, split on newline at render time.
+- Repeater sub-fields are scalar only. Lists-of-strings (e.g. pricing features, phases `items`) are a single multiline text field, split on newline at render time.
 - There is no media-picker element in the plugin block modal yet, so where image fields exist they are URL strings entered by hand (testimonial `avatar`). Use real URLs, not placeholders.
 - The `marketing.hero` block has no image field in the editor schema. The hero renderer falls back to the bundled `/hero-visual.svg` illustration when no image is set. To customise the hero artwork, swap `/hero-visual.svg` in `public/` or extend the plugin schema with an image field (and update `Hero.astro` accordingly).
 - Icons in the Features block come from a fixed set: `zap, shield, users, chart, code, globe, heart, star, check, lock, clock, cloud`. Pick from that list.
+- `marketing.hero`'s `eyebrow` is a small line rendered above the headline (optional -- omit for a plainer hero). `marketing.features`' `anchor` sets an `id` on the section so nav/CTA links can deep-link to it with `#anchor-value`.
+- `marketing.cta` is meant to be used once per page, as the closing band -- it carries the loudest gradient treatment; don't also apply `gradient-brand-strong` styling elsewhere on the same page or it stops signalling (see "What not to do").
 
 ## Visual character
 
@@ -101,6 +122,8 @@ Gradients are part of the look and are tokens themselves: `--gradient-brand` (lo
 Shared utility classes keep the blocks consistent: `.section-header` / `.section-headline` / `.section-subheadline` for centred block intros, and `.icon-tile` for the 48px gradient icon squares. Use them in new blocks rather than restyling per block.
 
 Roundness is generous: `--radius` is 10px, `--radius-lg` 16px, plus a `--radius-full` for pills. Shadows are layered (`--shadow-sm` through `--shadow-xl`).
+
+The description above is the template's tokens.css defaults. The live site overrides them with the "Editorial Intelligence" palette in `src/styles/theme.css` -- ivory/ink/signal-blue, with Newsreader as the display face -- so what actually renders looks distinct from the default SaaS look described here.
 
 ## Customisation
 
