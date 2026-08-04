@@ -304,6 +304,257 @@
 						}
 					]
 				}
+			},
+			{
+				"id": "ai-transformation",
+				"slug": "ai-transformation",
+				"status": "published",
+				"data": {
+					"title": "AI Transformation",
+					"content": [
+						{
+							"_type": "marketing.hero",
+							"_key": "hero",
+							"eyebrow": "AI Transformation",
+							"headline": "AI transformation fails when people do not trust the transformation.",
+							"subheadline": "The tools matter. Adoption matters more. I help companies build confidence, prove value in real work, and create an internal capability that keeps improving after the consultants leave.",
+							"primaryCtaLabel": "Book a conversation",
+							"primaryCtaUrl": "/contact",
+							"centered": true
+						},
+						{
+							"_type": "block",
+							"_key": "idea-h",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Start with people. Then build the system around them."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "idea-p",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "You cannot mandate curiosity, trust, or meaningful adoption from the executive floor. The first phase replaces suspicion with firsthand evidence, using a representative champion cohort that solves real problems and becomes a trusted peer network."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "promise",
+							"style": "blockquote",
+							"children": [
+								{
+									"_type": "span",
+									"text": "The goal is not to make your company dependent on an outside AI team. The goal is to teach your people how to run the playbook themselves."
+								}
+							]
+						},
+						{
+							"_type": "marketing.phases",
+							"_key": "phases",
+							"headline": "The program",
+							"phases": [
+								{
+									"label": "Phase 1",
+									"title": "Mobilize the people",
+									"duration": "About 60 days",
+									"items": "Workforce readiness and confidence baseline\nInternal champion cohort across one or two organizations\nOne or two fully implemented workflows\nRapid frontline and manager feedback\nInitial value and adoption measurement"
+								},
+								{
+									"label": "Phase 2",
+									"title": "Operationalize and scale",
+									"duration": "About 60 days",
+									"items": "Repeatable rollout playbook\nWorkflows embedded in existing systems\nExecutive dashboards for cost, productivity, adoption, and optimization\nEngineering discipline for expensive, high-use workflows\nTraining for internal technical and program owners"
+								},
+								{
+									"label": "Phase 3",
+									"title": "Enable governed self-service",
+									"duration": "About 90 days",
+									"items": "Reusable application and workflow framework\nSecurity, privacy, permissions, and human-review standards\nSelf-service creation for frontline employees\nTechnical visibility without a ticket for every idea\nOngoing cost, usage, performance, and risk monitoring"
+								}
+							]
+						},
+						{
+							"_type": "marketing.features",
+							"_key": "dashboards",
+							"headline": "Executive dashboards",
+							"features": [
+								{
+									"icon": "chart",
+									"title": "Cost",
+									"description": "Usage and model expense in context—not simply who spends the most."
+								},
+								{
+									"icon": "clock",
+									"title": "Productivity",
+									"description": "Time returned, throughput, cycle time, quality, capacity, and cost-to-serve."
+								},
+								{
+									"icon": "zap",
+									"title": "Optimization",
+									"description": "Opportunities to replace expensive model usage with conventional software, routing, caching, or smaller models."
+								}
+							]
+						},
+						{
+							"_type": "marketing.faq",
+							"_key": "faq",
+							"headline": "Common questions",
+							"items": [
+								{
+									"question": "What does an AI transformation consultant do?",
+									"answer": "I help companies turn AI from a collection of tools into a practical operating capability: building workforce confidence, implementing real workflows with a champion cohort, creating executive dashboards for cost and productivity, and training internal owners so the capability keeps improving after the consultants leave."
+								},
+								{
+									"question": "Why do AI transformation programs fail?",
+									"answer": "Because they start with tools instead of people. You cannot mandate curiosity, trust, or meaningful adoption from the executive floor. Programs that skip firsthand evidence—real problems solved by trusted peers—produce shelfware and quiet resistance instead of adoption."
+								},
+								{
+									"question": "How long does AI transformation take?",
+									"answer": "The core program runs about seven months across three phases: roughly 60 days to mobilize the people, 60 days to operationalize and scale, and 90 days to enable governed self-service. The pace depends on organizational readiness more than on the technology."
+								},
+								{
+									"question": "How should a company measure AI productivity and cost?",
+									"answer": "Three dashboards. Cost: usage and model expense in context—not simply who spends the most. Productivity: time returned, throughput, cycle time, quality, capacity, and cost-to-serve. Optimization: opportunities to replace expensive model usage with conventional software, routing, caching, or smaller models."
+								}
+							]
+						},
+						{
+							"_type": "marketing.cta",
+							"_key": "cta",
+							"headline": "Talk through your transformation.",
+							"body": "A 30-minute fit and framing call about how your company works today—and where adoption is actually stuck.",
+							"ctaLabel": "Book a conversation",
+							"ctaUrl": "/contact"
+						}
+					]
+				}
+			},
+			{
+				"id": "ai-visibility",
+				"slug": "ai-visibility",
+				"status": "published",
+				"data": {
+					"title": "AI Visibility — AEO + GEO",
+					"content": [
+						{
+							"_type": "marketing.hero",
+							"_key": "hero",
+							"eyebrow": "AI Visibility — AEO + GEO",
+							"headline": "SEO helps people find you. GEO helps AI understand why it should recommend you.",
+							"subheadline": "AEO is the foundation. GEO is the larger system: making your company discoverable, understandable, trustworthy, and authoritative wherever AI systems look for answers.",
+							"primaryCtaLabel": "Book a conversation",
+							"primaryCtaUrl": "/contact",
+							"centered": true
+						},
+						{
+							"_type": "marketing.phases",
+							"_key": "phases",
+							"headline": "Presence. Trust. Authority.",
+							"phases": [
+								{
+									"label": "Phase 1",
+									"title": "Presence",
+									"duration": "Can AI access and understand the company?",
+									"items": "Technical SEO and AI-crawler accessibility\nIndexation, rendering, architecture, internal linking, and page experience\nClear organization, service, product, location, and expert information\nStructured data that matches visible content\nAnswer-ready pages based on real customer questions\nMonthly technical audits and change tracking"
+								},
+								{
+									"label": "Phase 2",
+									"title": "Trust",
+									"duration": "Is the rest of the web telling a consistent, credible story?",
+									"items": "Entity consistency and reputation hygiene\nAuthoritative profiles and industry sources\nReviews and customer evidence\nRelevant community participation and third-party references\nContent distribution beyond the company website\nMonitoring for incorrect or inconsistent representation"
+								},
+								{
+									"label": "Phase 3",
+									"title": "Authority",
+									"duration": "Why should AI cite this company instead of a competitor?",
+									"items": "Executive and subject-matter-expert positioning\nOriginal research, data, analysis, and points of view\nInterview-led thought leadership\nDigital PR and reputable contributed content\nExpert author pages and durable topic ownership\nVisibility measurement across target questions and buying journeys"
+								}
+							]
+						},
+						{
+							"_type": "marketing.features",
+							"_key": "measurement",
+							"headline": "Measurement",
+							"features": [
+								{
+									"icon": "code",
+									"title": "Technical readiness",
+									"description": "Monthly crawl, indexation, architecture, structured-data, and content-quality audits."
+								},
+								{
+									"icon": "globe",
+									"title": "Platform visibility",
+									"description": "Generative-search impressions, citations, referenced pages, and referral traffic where the platforms make those metrics available."
+								},
+								{
+									"icon": "chart",
+									"title": "Answer share",
+									"description": "A repeatable benchmark of whether the company appears for priority questions, how it is described, and which sources are cited."
+								}
+							]
+						},
+						{
+							"_type": "marketing.pricing",
+							"_key": "investment",
+							"headline": "Starting investment",
+							"plans": [
+								{
+									"name": "AEO foundation",
+									"price": "From $2,000",
+									"period": "/month",
+									"description": "The technical and content foundation. Scope varies by site size, market competition, implementation requirements, and available internal resources.",
+									"features": "Technical SEO and AI-crawler accessibility\nStructured data that matches visible content\nAnswer-ready pages based on real customer questions\nMonthly technical audits and change tracking",
+									"ctaLabel": "Book a conversation",
+									"ctaUrl": "/contact"
+								},
+								{
+									"name": "Full GEO program",
+									"price": "Typically from $5,000",
+									"period": "/month",
+									"description": "The larger system: presence, trust, and authority across the information ecosystem. Scope varies by site size, market competition, implementation requirements, and available internal resources.",
+									"features": "Everything in the AEO foundation\nEntity consistency and reputation hygiene\nExecutive and subject-matter-expert positioning\nOriginal research and interview-led thought leadership\nVisibility measurement across target questions and buying journeys",
+									"ctaLabel": "Book a conversation",
+									"ctaUrl": "/contact",
+									"highlighted": true
+								}
+							]
+						},
+						{
+							"_type": "marketing.faq",
+							"_key": "faq",
+							"headline": "Common questions",
+							"items": [
+								{
+									"question": "What is the difference between AEO and GEO?",
+									"answer": "AEO—answer engine optimization—is the technical and content foundation: making sure AI systems can access your site, understand what you do, and find answer-ready pages that match real customer questions. GEO—generative engine optimization—is the larger system built on that foundation: presence, trust, and authority across the broader information ecosystem, so generative systems understand why they should recommend you, not just that you exist."
+								},
+								{
+									"question": "How do companies get found in ChatGPT?",
+									"answer": "Start by allowing OAI-SearchBot so ChatGPT search can crawl your site, then make the site technically accessible and answer-ready. Beyond your own site, generative systems weigh what the rest of the web says: consistent entity information, authoritative profiles, reviews, and credible third-party references. Inclusion can never be guaranteed—but discoverability, clarity, and authority can be built deliberately."
+								},
+								{
+									"question": "Can GEO guarantee AI citations or recommendations?",
+									"answer": "No—and you should be skeptical of anyone who says otherwise. Models, search systems, and platform reporting change constantly. What GEO can do is systematically improve the inputs those systems rely on: technical accessibility, consistent entity information, credible third-party evidence, and genuine authority. I measure answer share across your priority questions so progress is visible, but placement is never guaranteed."
+								}
+							]
+						},
+						{
+							"_type": "marketing.cta",
+							"_key": "cta",
+							"headline": "Find out how AI sees your company.",
+							"body": "A 30-minute fit and framing call. We will look at where you stand and whether this is worth doing.",
+							"ctaLabel": "Book a conversation",
+							"ctaUrl": "/contact"
+						}
+					]
+				}
 			}
 		]
 	}
