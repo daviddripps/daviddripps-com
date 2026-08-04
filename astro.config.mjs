@@ -77,6 +77,14 @@ export default defineConfig({
 			weights: [400, 500, 600, 700, 800],
 			fallbacks: ["sans-serif"],
 		},
+		{
+			provider: fontProviders.google(),
+			name: "Newsreader",
+			cssVariable: "--font-heading",
+			weights: [500, 600, 700],
+			styles: ["normal", "italic"],
+			fallbacks: ["Georgia", "serif"],
+		},
 	],
 	devToolbar: { enabled: false },
 });
