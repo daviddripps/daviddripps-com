@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { usePluginAPI } from "@emdash-cms/admin";
+import { API_BASE, apiFetch, parseApiResponse } from "@emdash-cms/admin";
 
 interface Submission {
 	id: string;
@@ -15,15 +15,25 @@ interface Submission {
 	createdAt: string;
 }
 
+interface ListResponse {
+	items: Submission[];
+	cursor?: string;
+	hasMore: boolean;
+}
+
 function SubmissionsPage() {
-	const api = usePluginAPI();
 	const [items, setItems] = useState<Submission[]>([]);
 	const [loading, setLoading] = useState(true);
 
 	useEffect(() => {
-		api
-			.get("list?limit=100")
-			.then((res: { items: Submission[] }) => setItems(res.items))
+		// The installed @emdash-cms/admin (0.30.0) has no `usePluginAPI` hook --
+		// use its lower-level `apiFetch` (adds the X-EmDash-Request CSRF header
+		// and forwards the session cookie) plus `parseApiResponse` (unwraps the
+		// `{ success, data }` envelope and throws on error responses).
+		apiFetch(`${API_BASE}/plugins/contact-form/list?limit=100`)
+			.then((res) => parseApiResponse<ListResponse>(res))
+			.then((data) => setItems(data.items))
+			.catch(() => setItems([]))
 			.finally(() => setLoading(false));
 	}, []);
 

@@ -6,7 +6,7 @@
  * /contact page's server-side POST handler.
  */
 
-import { definePlugin } from "emdash";
+import { definePlugin, PluginRouteError } from "emdash";
 import type { PluginDefinition } from "emdash";
 import { z } from "astro/zod";
 
@@ -49,7 +49,13 @@ const definition: PluginDefinition = {
 			input: submissionInput,
 			handler: async (ctx) => {
 				if (ctx.request.method !== "POST") {
-					throw new Response("Method not allowed", { status: 405 });
+					// A plain `throw new Response(...)` isn't special-cased by
+					// PluginRouteHandler.invoke(): only PluginRouteError is caught
+					// there, so anything else falls into the generic catch and
+					// comes back as a 500 INTERNAL_ERROR with a spurious "Route
+					// handler failed" log line. Throw PluginRouteError instead so
+					// the real 405 status and message reach the client.
+					throw new PluginRouteError("METHOD_NOT_ALLOWED", "Method not allowed", 405);
 				}
 				const id = `sub_${crypto.randomUUID()}`;
 				await ctx.storage.submissions!.put(id, {
@@ -76,7 +82,7 @@ const definition: PluginDefinition = {
 					cursor: url.searchParams.get("cursor") ?? undefined,
 				});
 				if (!parsed.success) {
-					throw new Response("Invalid query parameters", { status: 400 });
+					throw PluginRouteError.badRequest("Invalid query parameters", parsed.error.format());
 				}
 				const { limit, cursor } = parsed.data;
 				const result = await ctx.storage.submissions!.query({
