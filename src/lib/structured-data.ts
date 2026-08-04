@@ -30,16 +30,17 @@ export function faqLd(content: PortableTextBlock[] | undefined | null) {
 		(block) => (block as { _type?: string })._type === "marketing.faq",
 	) as Array<{ items?: Array<{ question?: string; answer?: string }> }>;
 	const items = faqBlocks.flatMap((block) => block.items ?? []);
-	if (items.length === 0) return null;
+	const mainEntity = items
+		.filter((item) => item.question && item.answer)
+		.map((item) => ({
+			"@type": "Question",
+			name: item.question,
+			acceptedAnswer: { "@type": "Answer", text: item.answer },
+		}));
+	if (mainEntity.length === 0) return null;
 	return {
 		"@type": "FAQPage",
-		mainEntity: items
-			.filter((item) => item.question && item.answer)
-			.map((item) => ({
-				"@type": "Question",
-				name: item.question,
-				acceptedAnswer: { "@type": "Answer", text: item.answer },
-			})),
+		mainEntity,
 	};
 }
 

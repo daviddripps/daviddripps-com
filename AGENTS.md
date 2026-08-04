@@ -76,8 +76,9 @@ Content on the `pages` collection is authored as marketing blocks (plus plain Po
 
 ## Schema
 
-- `pages` collection: `title`, `content` (Portable Text containing marketing blocks).
-- No taxonomies.
+- `pages` collection: `title`, `content` (Portable Text containing marketing blocks and freeform copy).
+- `insights` collection: `title`, `excerpt`, `content`, `featured_image` -- plus the standard drafts/revisions/seo/search behaviour.
+- Taxonomy `track` (`Essays`, `Field Notes`) applies to `insights` entries.
 - Four menus: `primary`, `footer_product`, `footer_company`, `footer_support`.
 
 Site settings have `title` and `tagline`. Title renders in the header; tagline is used in the footer / metadata.
@@ -121,6 +122,8 @@ Gradients are part of the look and are tokens themselves: `--gradient-brand` (lo
 Shared utility classes keep the blocks consistent: `.section-header` / `.section-headline` / `.section-subheadline` for centred block intros, and `.icon-tile` for the 48px gradient icon squares. Use them in new blocks rather than restyling per block.
 
 Roundness is generous: `--radius` is 10px, `--radius-lg` 16px, plus a `--radius-full` for pills. Shadows are layered (`--shadow-sm` through `--shadow-xl`).
+
+The description above is the template's tokens.css defaults. The live site overrides them with the "Editorial Intelligence" palette in `src/styles/theme.css` -- ivory/ink/signal-blue, with Newsreader as the display face -- so what actually renders looks distinct from the default SaaS look described here.
 
 ## Customisation
 

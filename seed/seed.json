@@ -613,7 +613,7 @@
 						{ "_type": "block", "_key": "h2c", "style": "h2", "children": [{ "_type": "span", "text": "Cookies" }] },
 						{ "_type": "block", "_key": "p4", "style": "normal", "children": [{ "_type": "span", "text": "The site uses a single functional cookie to remember your light/dark theme preference. Embedded scheduling tools (for booking a call) may set their own cookies, governed by their providers' policies." }] },
 						{ "_type": "block", "_key": "h2d", "style": "h2", "children": [{ "_type": "span", "text": "Data retention and your rights" }] },
-						{ "_type": "block", "_key": "p5", "style": "normal", "children": [{ "_type": "span", "text": "Contact submissions are retained while relevant to an active or prospective engagement. You may request a copy of the information I hold about you, or ask me to delete it, by emailing the address on the contact page." }] },
+						{ "_type": "block", "_key": "p5", "style": "normal", "children": [{ "_type": "span", "text": "Contact submissions are retained while relevant to an active or prospective engagement. You may request a copy of the information I hold about you, or ask me to delete it, by submitting the contact form on this site." }] },
 						{ "_type": "block", "_key": "h2e", "style": "h2", "children": [{ "_type": "span", "text": "Changes" }] },
 						{ "_type": "block", "_key": "p6", "style": "normal", "children": [{ "_type": "span", "text": "Material changes to this policy will be posted on this page with an updated effective date." }] }
 					]

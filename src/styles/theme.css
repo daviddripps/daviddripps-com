@@ -45,8 +45,12 @@
 	--color-brand-ring: color-mix(in srgb, var(--color-brand) 15%, transparent);
 
 	/* Restrained blue gradients — no purple, no pink. Headline reads as ink. */
-	--gradient-brand: linear-gradient(135deg, var(--color-brand), var(--color-brand-strong));
-	--gradient-brand-strong: linear-gradient(135deg, var(--color-brand-strong), var(--color-brand));
+	/* Explicit per-mode stops (rather than the brand tokens above): dark
+	   mode's --color-brand-soft (#7b96e8) is only 2.85:1 against white
+	   text/icons, so the dark-mode gradient uses darker, higher-contrast
+	   stops instead. Light mode is unchanged (#2f59d9 / #17328e). */
+	--gradient-brand: linear-gradient(135deg, light-dark(#2f59d9, #4a6bd6), light-dark(#17328e, #2f59d9));
+	--gradient-brand-strong: linear-gradient(135deg, light-dark(#17328e, #2f59d9), light-dark(#2f59d9, #4a6bd6));
 	--gradient-brand-soft: linear-gradient(135deg, var(--color-brand-soft), var(--color-brand-soft));
 	--gradient-headline: linear-gradient(135deg, var(--color-text), var(--color-text));
 

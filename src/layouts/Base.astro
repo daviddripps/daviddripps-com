@@ -1,7 +1,7 @@
 ---
 import { getMenu, getSiteSettings } from "emdash";
 import { EmDashHead } from "emdash/ui";
-import { createPublicPageContext } from "emdash/page";
+import { createPublicPageContext, safeJsonLdSerialize } from "emdash/page";
 import { Font } from "astro:assets";
 import { SITE_URL, SOCIAL_PROFILES } from "../config";
 import { PERSON_ID, ORG_ID } from "../lib/structured-data";
@@ -17,10 +17,11 @@ interface Props {
 
 const { title, description, image, structuredData } = Astro.props;
 const settings = await getSiteSettings();
-const siteTitle = settings?.title || "Acme";
+const siteTitle = settings?.title || "David Dripps";
 const fullTitle = title || siteTitle;
 const siteDescription =
-	settings?.tagline || "Build products people actually want";
+	settings?.tagline ||
+	"Helping companies operate, compete, and get found in an AI-first world.";
 const siteLogo = (settings?.logo as any)?.url ? settings.logo as
 	{ mediaId: string; alt?: string; url: string } : null;
 
@@ -91,7 +92,7 @@ const jsonLd = {
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<title>{fullTitle}</title>
-		<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+		<script type="application/ld+json" set:html={safeJsonLdSerialize(jsonLd)} />
 		<EmDashHead page={pageCtx} />
 		<Font cssVariable="--font-body" preload />
 		<Font cssVariable="--font-heading" preload />
@@ -147,7 +148,8 @@ const jsonLd = {
 						}
 					</span>
 					<p class="footer-tagline">
-						{settings?.tagline || "Build something amazing"}
+						{settings?.tagline ||
+							"Helping companies operate, compete, and get found in an AI-first world."}
 					</p>
 				</div>
 				<div class="footer-links">
