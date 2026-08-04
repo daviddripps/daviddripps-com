@@ -5,6 +5,20 @@
     </marker>
   </defs>
 
+  <!-- The near-black "ink" fill used for the outcome line and small labels
+       reads fine on the ivory light background, but is nearly invisible on
+       the near-black dark background. Lighten those elements only in dark
+       mode so the SVG works standalone (it's referenced via <img>, so it
+       gets its own prefers-color-scheme evaluation). -->
+  <style>
+    .ink-line { stroke: #171714; }
+    .ink-label { fill: #171714; }
+    @media (prefers-color-scheme: dark) {
+      .ink-line { stroke: #f3efe6; stroke-opacity: 0.6; }
+      .ink-label { fill: #f3efe6; fill-opacity: 0.65; }
+    }
+  </style>
+
   <!-- grid hints -->
   <g stroke="#17328E" stroke-opacity="0.08" stroke-width="1">
     <path d="M100 100H700"/><path d="M100 250H700"/><path d="M100 400H700"/>
@@ -30,7 +44,7 @@
   <circle cx="410" cy="400" r="38" stroke="#E66B2D" stroke-opacity="0.35" stroke-width="3"/>
 
   <!-- outcome line -->
-  <path d="M448 400 H 690" stroke="#171714" stroke-opacity="0.75" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 14" marker-end="url(#dot)"/>
+  <path class="ink-line" d="M448 400 H 690" stroke-opacity="0.75" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 14" marker-end="url(#dot)"/>
 
   <!-- labels -->
   <g font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="600">
@@ -38,7 +52,7 @@
     <text x="110" y="626" fill="#17328E">Get found by AI</text>
     <text x="480" y="368" fill="#E66B2D">One strategy pair</text>
   </g>
-  <g font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="400" fill="#171714" fill-opacity="0.55">
+  <g class="ink-label" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="400" fill-opacity="0.55">
     <text x="110" y="160">inside the company</text>
     <text x="110" y="652">outside the company</text>
   </g>
