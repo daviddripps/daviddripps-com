@@ -1,0 +1,66 @@
+---
+interface Props {
+	node: {
+		headline?: string;
+		body?: string;
+		ctaLabel?: string;
+		ctaUrl?: string;
+	};
+}
+
+const { node } = Astro.props;
+---
+
+<section class="cta-band">
+	<div class="cta-inner">
+		{node.headline && <h2 class="cta-headline">{node.headline}</h2>}
+		{node.body && <p class="cta-body">{node.body}</p>}
+		{
+			node.ctaLabel && node.ctaUrl && (
+				<a href={node.ctaUrl} class="btn btn-lg cta-btn">
+					{node.ctaLabel}
+				</a>
+			)
+		}
+	</div>
+</section>
+
+<style>
+	.cta-band {
+		background: var(--gradient-brand-strong);
+		color: var(--color-on-brand);
+		padding: var(--spacing-4xl) var(--spacing-lg);
+		text-align: center;
+	}
+
+	.cta-inner {
+		max-width: var(--max-width);
+		margin: 0 auto;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: var(--spacing-lg);
+	}
+
+	.cta-headline {
+		color: var(--color-on-brand);
+		font-size: var(--font-size-3xl);
+		font-weight: var(--font-weight-display);
+	}
+
+	.cta-body {
+		font-size: var(--font-size-lg);
+		max-width: 560px;
+		opacity: 0.9;
+	}
+
+	.cta-btn {
+		background: var(--color-bg);
+		color: var(--color-text);
+		border: none;
+	}
+
+	.cta-btn:hover {
+		box-shadow: var(--shadow-lg);
+	}
+</style>

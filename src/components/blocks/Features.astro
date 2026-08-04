@@ -6,6 +6,7 @@ interface Props {
 		_key?: string;
 		headline?: string;
 		subheadline?: string;
+		anchor?: string;
 		features: Array<{
 			icon: string;
 			title: string;
@@ -15,7 +16,7 @@ interface Props {
 }
 
 const { node } = Astro.props;
-const { _key, headline, subheadline, features } = node;
+const { _key, headline, subheadline, anchor, features } = node;
 
 const iconMap: Record<string, string> = {
 	zap: "ph:lightning",
@@ -33,7 +34,7 @@ const iconMap: Record<string, string> = {
 };
 ---
 
-<section class="features section" id={_key}>
+<section class="features section" id={node.anchor || undefined}>
 	<div class="container">
 		{(headline || subheadline) && (
 			<header class="section-header">

@@ -51,6 +51,7 @@ const definition: PluginDefinition = {
 				category: "Sections",
 				description: "Big headline section with optional CTAs",
 				fields: [
+					{ type: "text_input", action_id: "eyebrow", label: "Eyebrow (small line above headline)" },
 					{ type: "text_input", action_id: "headline", label: "Headline" },
 					{
 						type: "text_input",
@@ -83,6 +84,7 @@ const definition: PluginDefinition = {
 						label: "Subheadline",
 						multiline: true,
 					},
+					{ type: "text_input", action_id: "anchor", label: "Anchor ID (for #links)" },
 					{
 						type: "repeater",
 						action_id: "features",
@@ -205,6 +207,59 @@ const definition: PluginDefinition = {
 							},
 						],
 					},
+				],
+			},
+
+			{
+				type: "marketing.phases",
+				label: "Phases",
+				category: "Sections",
+				description: "Numbered program phases with deliverables",
+				fields: [
+					{ type: "text_input", action_id: "headline", label: "Headline" },
+					{
+						type: "text_input",
+						action_id: "subheadline",
+						label: "Subheadline",
+						multiline: true,
+					},
+					{
+						type: "repeater",
+						action_id: "phases",
+						label: "Phases",
+						item_label: "Phase",
+						min_items: 1,
+						max_items: 6,
+						fields: [
+							{ type: "text_input", action_id: "label", label: "Label", placeholder: "Phase 1" },
+							{ type: "text_input", action_id: "title", label: "Title" },
+							{
+								type: "text_input",
+								action_id: "duration",
+								label: "Duration or subtitle",
+								placeholder: "About 60 days",
+							},
+							{
+								type: "text_input",
+								action_id: "items",
+								label: "Deliverables (one per line)",
+								multiline: true,
+							},
+						],
+					},
+				],
+			},
+
+			{
+				type: "marketing.cta",
+				label: "CTA band",
+				category: "Sections",
+				description: "Full-width closing call-to-action band",
+				fields: [
+					{ type: "text_input", action_id: "headline", label: "Headline" },
+					{ type: "text_input", action_id: "body", label: "Body", multiline: true },
+					{ type: "text_input", action_id: "ctaLabel", label: "CTA label" },
+					{ type: "text_input", action_id: "ctaUrl", label: "CTA URL" },
 				],
 			},
 		],
