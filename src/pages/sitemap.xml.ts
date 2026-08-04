@@ -15,7 +15,12 @@ const STATIC_PATHS = [
 ];
 
 export const GET: APIRoute = async () => {
-	const { entries } = await getEmDashCollection("insights", { status: "published" });
+	const { entries, error } = await getEmDashCollection("insights", { status: "published" });
+
+	if (error) {
+		return new Response("Server error", { status: 500 });
+	}
+
 	const paths = [...STATIC_PATHS, ...(entries ?? []).map((entry) => `/insights/${entry.id}`)];
 
 	const xml = `<?xml version="1.0" encoding="UTF-8"?>
