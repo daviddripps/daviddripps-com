@@ -107,13 +107,13 @@ All visual changes via token overrides in `src/styles/theme.css` (never `tokens.
 
 - Every primary CTA site-wide is **"Book a conversation"** → `/contact`.
 - Contact page top: HubSpot meetings scheduler embed. Meeting URL lives in one config constant (`src/config.ts`, `HUBSPOT_MEETING_URL`), when the constant is empty, the embed section simply does not render and the form is the primary action — no broken iframe, no "coming soon" placeholder.
-- Form fields (blueprint's recommended booking fields): name, email, company, website, role, business problem (textarea), focus (select: Transformation / Visibility / Both / Unsure), company size (select), timeline or triggering event. Uses the template's existing form submission mechanism, extended with the new fields.
+- Form fields (blueprint's recommended booking fields): name, email, company, website, role, business problem (textarea), focus (select: Transformation / Visibility / Both / Unsure), company size (select), timeline or triggering event. Submissions are stored via EmDash's native form handling and viewable in the admin UI (David's decision 2026-08-03) — no external email/CRM dependency at launch.
 - No long assessment gating the calendar — direct access is part of the offer.
 
 ## SEO & AI discovery
 
 - **Meta:** per-entry EmDash SEO fields populated in the seed with unique titles/descriptions from the blueprint keyword map; rendered via `getSeoMeta` in the layout. Canonical base `https://daviddripps.com`.
-- **Structured data** (JSON-LD component in layout, only where supported by visible content): `Person` (David Dripps, `sameAs` LinkedIn/X — URLs left as clearly-marked config to verify before launch) + `ProfessionalService`/`Organization` sitewide; `Service` on the two practice pages; `Article` on insight articles; `FAQPage` only on pages with a visible FAQ block; `BreadcrumbList` on insight articles.
+- **Structured data** (JSON-LD component in layout, only where supported by visible content): `Person` (David Dripps, `sameAs`: `https://www.linkedin.com/in/ddripps/` and `https://x.com/daviddripps` — confirmed by David 2026-08-03) + `ProfessionalService`/`Organization` sitewide; `Service` on the two practice pages; `Article` on insight articles; `FAQPage` only on pages with a visible FAQ block; `BreadcrumbList` on insight articles.
 - **robots.txt:** allow all crawlers, with explicit allow entries for `OAI-SearchBot`, `GPTBot`, `Google-Extended`, `PerplexityBot`, `ClaudeBot`, `anthropic-ai`, `CCBot`; sitemap reference.
 - **Sitemap:** XML sitemap covering all public routes — use EmDash's built-in sitemap support if the docs confirm one exists; otherwise implement a `sitemap.xml.ts` endpoint that enumerates `pages` + published `insights` entries plus the bespoke routes.
 - **Content requirements honored:** server-rendered pages, clean URLs, unique titles/descriptions, breadcrumbs on articles, no fabricated testimonials/metrics/logos, no inauthentic-mention tactics.
@@ -126,7 +126,7 @@ So the UI can be reviewed in PRs without running the site:
 2. Commit them to a dedicated **orphan `screenshots` branch** (so image blobs never bloat `main` history), organized as `<YYYY-MM-DD>-<branch-or-pr>/<route>-<width>-<mode>.png` (e.g. `2026-08-03-initial-build/ai-visibility-1440-light.png`), and push it.
 3. The `screenshots` branch **must never be deleted**. This is recorded in three places: a `README.md` at the root of the `screenshots` branch itself, a note in `AGENTS.md`/`CLAUDE.md` on `main`, and the PR description linking to the screenshots.
 
-(The repo is not yet under git; `git init` + initial commit on `main` happens first.)
+The repo is under git on `main`. A **private GitHub repo** is created via the `gh` CLI (David's decision 2026-08-03) as the remote for `main`, feature branches/PRs, and the `screenshots` branch.
 
 ## Verification
 
@@ -141,8 +141,7 @@ So the UI can be reviewed in PRs without running the site:
 ## Launch checklist (manual, post-implementation — for David)
 
 - Confirm domain + canonical URL (assumed `daviddripps.com`).
-- Supply HubSpot meeting URL.
-- Verify LinkedIn and X profile URLs for `sameAs`.
+- Supply HubSpot meeting URL (set `HUBSPOT_MEETING_URL` in `src/config.ts`).
 - Commission professional portrait + social sharing image; replace OG default.
 - Verify biographical/company claims as rendered.
 - Legal review of Privacy and Terms drafts; analytics consent + accessibility review.
