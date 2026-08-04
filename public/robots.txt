@@ -1,0 +1,36 @@
+# daviddripps.com — all crawlers welcome, including AI crawlers.
+# Being discoverable, understandable, and citable by AI systems is the point.
+
+User-agent: *
+Allow: /
+Disallow: /_emdash/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /_emdash/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /_emdash/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /_emdash/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /_emdash/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /_emdash/
+
+User-agent: anthropic-ai
+Allow: /
+Disallow: /_emdash/
+
+User-agent: CCBot
+Allow: /
+Disallow: /_emdash/
+
+Sitemap: https://daviddripps.com/sitemap.xml
