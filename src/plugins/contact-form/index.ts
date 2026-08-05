@@ -27,17 +27,12 @@ const submissionInput = z.object({
 	timeline: z.string().max(500).optional().default(""),
 });
 
-// The admin entry URL is read once at build time (Node), where
-// import.meta.url is a file:// URL. In the deployed Worker bundle
-// import.meta.url is unavailable and the admin UI is already bundled,
-// so evaluate lazily and fall back to "" instead of throwing at
-// module scope (which fails Cloudflare's script validation).
+// Only resolvable at build time. The deployed Worker has no import.meta.url,
+// and the admin bundle is already built by then, so "" is safe there.
 let adminEntry = "";
 try {
 	adminEntry = new URL("./admin.tsx", import.meta.url).href;
-} catch {
-	// Worker runtime — entry is unused after the admin bundle is built.
-}
+} catch {}
 
 const definition: PluginDefinition = {
 	id: "contact-form",
@@ -51,22 +46,14 @@ const definition: PluginDefinition = {
 
 	routes: {
 		submit: {
-			// Plugin routes are session-authenticated by default (see EmDash
-			// docs: API Routes > Authentication and CSRF). The /contact page's
-			// server-side POST handler calls this route without an admin
-			// session, and real site visitors have none either, so it must
-			// opt out of auth to accept that traffic. `list` stays private —
-			// it's only read by the authenticated admin submissions page.
+			// Plugin routes require an admin session by default; site visitors
+			// have none. `list` stays private -- only the admin page reads it.
 			public: true,
 			input: submissionInput,
 			handler: async (ctx) => {
 				if (ctx.request.method !== "POST") {
-					// A plain `throw new Response(...)` isn't special-cased by
-					// PluginRouteHandler.invoke(): only PluginRouteError is caught
-					// there, so anything else falls into the generic catch and
-					// comes back as a 500 INTERNAL_ERROR with a spurious "Route
-					// handler failed" log line. Throw PluginRouteError instead so
-					// the real 405 status and message reach the client.
+					// PluginRouteHandler.invoke() only catches PluginRouteError;
+					// anything else surfaces as a 500.
 					throw new PluginRouteError("METHOD_NOT_ALLOWED", "Method not allowed", 405);
 				}
 				const id = `sub_${crypto.randomUUID()}`;
@@ -80,13 +67,9 @@ const definition: PluginDefinition = {
 		},
 
 		list: {
-			// No `input` schema here: this runtime's native-plugin dispatcher
-			// (emdash 0.30.0) only parses a JSON request body into `ctx.input`
-			// -- it never reads the query string, even for GET/DELETE, despite
-			// the sandboxed-plugin docs describing query-string parsing for
-			// those methods. A declared `input` schema would run against that
-			// always-undefined body and reject every GET before the handler
-			// runs. Parse `?limit=&cursor=` from the request URL instead.
+			// No `input` schema: the native-plugin dispatcher fills ctx.input
+			// from the JSON body only, never the query string, so a schema here
+			// would reject every GET.
 			handler: async (ctx) => {
 				const url = new URL(ctx.request.url);
 				const parsed = listQuery.safeParse({

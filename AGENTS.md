@@ -42,6 +42,35 @@ The EmDash docs are available as an MCP server at `https://docs.emdashcms.com/mc
 
 This template ships with `.mcp.json`, `.cursor/mcp.json`, and `.vscode/mcp.json` so Claude Code, Cursor, and VS Code auto-discover the docs server. Other tools (OpenCode, Windsurf, etc.) need a manual one-time setup -- see [docs.emdashcms.com/docs-mcp](https://docs.emdashcms.com/docs-mcp).
 
+## Code comments
+
+Keep comments short. One or two lines is almost always enough; a paragraph is
+almost always too much.
+
+**Comments are for whoever reads the code next -- never a record of the change
+that introduced them.** Write for someone who has never seen the previous
+version and does not care that one existed. Do not narrate what the code used
+to do, what was broken, what you tried first, why you switched approaches, or
+what a review turned up. That belongs in the commit message and the PR, which
+is where people go looking for it.
+
+Some tells that a comment is capturing old state rather than explaining code:
+"previously", "used to", "this was", "now", "instead of", "the old", "we
+changed", "turns out", "note that this fixes", a bug description, an error
+message that no longer occurs, or a version number explaining why something
+was swapped.
+
+Comment when the *current* code is genuinely surprising -- a non-obvious
+constraint, an upstream quirk being worked around, an invariant a reader would
+otherwise violate. State the constraint itself, not its history:
+
+```js
+// Block Kit repeater sub-fields are scalar only; split on newline at render.
+// Bad: "Repeaters used to nest objects, but that broke in 0.29, so now we..."
+```
+
+If the code is clear on its own, write no comment.
+
 ## Rules
 
 - All content pages must be server-rendered (`output: "server"`). No `getStaticPaths()` for CMS content.
