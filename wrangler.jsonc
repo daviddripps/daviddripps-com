@@ -1,20 +1,28 @@
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
 	"name": "daviddripps-com",
+	"account_id": "37b95944d90f6c7fa4130bb35fab4348",
 	"main": "./src/worker.ts",
 	"compatibility_date": "2026-02-24",
 	"compatibility_flags": ["nodejs_compat"],
+	// Custom domains for launch: daviddripps.com currently serves the old
+	// Netlify site, so cutting over means deleting its A/CNAME records in
+	// the zone first, then uncommenting and deploying.
+	// "routes": [
+	// 	{ "pattern": "daviddripps.com", "custom_domain": true },
+	// 	{ "pattern": "www.daviddripps.com", "custom_domain": true },
+	// ],
 	"kv_namespaces": [
 		{
 			"binding": "SESSION",
-			"id": "31d136e6d5114d3780b9e8af59785e24",
+			"id": "d6675fe558f148e7bb9d74f614abb06b",
 		},
 	],
 	"d1_databases": [
 		{
 			"binding": "DB",
 			"database_name": "daviddripps-com",
-			"database_id": "0f8e96a1-a113-464f-a2a5-1c7e02158739",
+			"database_id": "f1cab7db-6f2c-4176-8c74-d718864f59ff",
 		},
 	],
 	"r2_buckets": [
@@ -23,12 +31,10 @@
 			"bucket_name": "daviddripps-media",
 		},
 	],
-	// Worker Loader for plugin sandboxing
-	"worker_loaders": [
-		{
-			"binding": "LOADER",
-		},
-	],
+	// Worker Loader for plugin sandboxing (requires a paid Workers plan).
+	// This site's plugins are native (in-process), so the binding is
+	// omitted; re-add it if sandboxed/marketplace plugins are ever needed.
+	// "worker_loaders": [{ "binding": "LOADER" }],
 	// Drives scheduled publishing, plugin cron, and maintenance (see src/worker.ts)
 	"triggers": {
 		"crons": ["* * * * *"],
