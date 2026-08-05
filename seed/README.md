@@ -18,7 +18,6 @@ Known drift, as of 2026-08-05:
   it was frozen, not a guarantee.
 - `pages/ai-visibility` was edited in the admin: the hero headline starts
   "AEO helps people find you" in production versus "SEO helps people find you"
-  here, block keys were regenerated, and a trailing empty paragraph exists in
-  production.
+  here, and its block keys were regenerated.
 
 Anything edited in the admin after that date is not reflected here at all.
