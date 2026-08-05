@@ -24,7 +24,11 @@ RUN apt-get update \
 RUN npx -y playwright@${PLAYWRIGHT_VERSION} install-deps chromium \
 	&& rm -rf /var/lib/apt/lists/*
 
-RUN npm install -g @anthropic-ai/claude-code \
+# ccstatusline renders Claude Code's status line. Installed but not configured —
+# run `ccstatusline` in the container to pick widgets.
+RUN npm install -g \
+		@anthropic-ai/claude-code \
+		ccstatusline \
 	&& corepack enable
 
 # Create every path that devcontainer.json mounts a named volume onto. Docker
@@ -34,6 +38,7 @@ RUN mkdir -p \
 		/home/node/.claude \
 		/home/node/.config/gh \
 		/home/node/.config/.wrangler \
+		/home/node/.config/ccstatusline \
 		/home/node/.cache/ms-playwright \
 		/home/node/.gitconfig.d \
 		/home/node/.local/share/pnpm/store \

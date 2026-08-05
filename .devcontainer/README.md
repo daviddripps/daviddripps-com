@@ -38,7 +38,22 @@ pnpm exec wrangler whoami   # must show 37b95944d90f6c7fa4130bb35fab4348
 npx emdash dev            # http://localhost:4321  (admin at /_emdash/admin)
 pnpm screenshots <dir>    # headless Chromium, dev server must be running
 pnpm deploy
+ccstatusline              # TUI to reconfigure the Claude Code status line
 ```
+
+## Status line
+
+`ccstatusline` is installed globally but **not configured** — Claude Code's
+`statusLine` setting is left alone. Run `ccstatusline` to pick widgets; it writes
+the `statusLine` command into Claude Code's settings itself and saves your layout
+to `~/.config/ccstatusline/settings.json`. That path is its own volume, so the
+layout survives a rebuild — ccstatusline resolves it from `homedir()`, not from
+`XDG_CONFIG_HOME`, so the mount is the only lever. The git cache under
+`~/.cache/ccstatusline` is deliberately *not* persisted.
+
+Because the install is unpinned, the version is whatever was current when the
+image was built; `docker build --no-cache` (or a Dockerfile edit) picks up newer
+releases.
 
 ## What lives where
 
@@ -47,6 +62,7 @@ pnpm deploy
 | `daviddripps-claude`      | `/home/node/.claude`             | Claude Code auth, config, memory |
 | `daviddripps-gh`          | `/home/node/.config/gh`          | GitHub CLI token               |
 | `daviddripps-wrangler`    | `/home/node/.config/.wrangler`   | Cloudflare OAuth token         |
+| `daviddripps-ccstatusline` | `/home/node/.config/ccstatusline` | status line widget layout   |
 | `daviddripps-git`         | `/home/node/.gitconfig.d`        | global gitconfig + credential helper |
 | `daviddripps-pnpm-store`  | `/home/node/.local/share/pnpm/store` | pnpm content-addressed store |
 | `daviddripps-playwright`  | `/home/node/.cache/ms-playwright` | Chromium build                |
@@ -76,7 +92,9 @@ happening at all. They're user settings, so they can't be set from this repo.
 ## Verified
 
 Built and exercised on `linux/arm64`: Node 22.23.1, pnpm 11.9.0 (via corepack),
-gh 2.97.0, sqlite3 3.40.1, Claude Code 2.1.222, wrangler 4.118.0. `emdash dev`
+gh 2.97.0, sqlite3 3.40.1, Claude Code 2.1.222, ccstatusline 2.2.27, wrangler
+4.118.0. `ccstatusline` resolves on `PATH` for the non-root `node` user and
+renders a status line from Claude Code's stdin JSON. `emdash dev`
 serves on 4321; `scripts/screenshots.mjs` produced all 36 captures with headless
 Chromium as the non-root `node` user (no `--no-sandbox` needed); `wrangler
 whoami`, `gh auth status`, and `claude` all reported *unauthenticated*, i.e. no
