@@ -1,8 +1,10 @@
 ---
 import { getMenu, getSiteSettings } from "emdash";
 import { EmDashHead } from "emdash/ui";
-import { createPublicPageContext } from "emdash/page";
+import { createPublicPageContext, safeJsonLdSerialize } from "emdash/page";
 import { Font } from "astro:assets";
+import { SITE_URL, SOCIAL_PROFILES } from "../config";
+import { PERSON_ID, ORG_ID } from "../lib/structured-data";
 import "../styles/tokens.css";
 import "../styles/theme.css";
 
@@ -10,14 +12,16 @@ interface Props {
 	title?: string;
 	description?: string;
 	image?: string;
+	structuredData?: object[];
 }
 
-const { title, description, image } = Astro.props;
+const { title, description, image, structuredData } = Astro.props;
 const settings = await getSiteSettings();
-const siteTitle = settings?.title || "Acme";
-const fullTitle = title ? `${title} — ${siteTitle}` : siteTitle;
+const siteTitle = settings?.title || "David Dripps";
+const fullTitle = title || siteTitle;
 const siteDescription =
-	settings?.tagline || "Build products people actually want";
+	settings?.tagline ||
+	"Helping companies operate, compete, and get found in an AI-first world.";
 const siteLogo = (settings?.logo as any)?.url ? settings.logo as
 	{ mediaId: string; alt?: string; url: string } : null;
 
@@ -29,10 +33,12 @@ const [menu, footerProduct, footerCompany, footerSupport] = await Promise.all([
 ]);
 
 const footerColumns = [
-	{ heading: "Product", menu: footerProduct },
+	{ heading: "Services", menu: footerProduct },
 	{ heading: "Company", menu: footerCompany },
-	{ heading: "Support", menu: footerSupport },
+	{ heading: "Legal", menu: footerSupport },
 ].filter((col) => col.menu && col.menu.items.length > 0);
+
+const canonical = `${SITE_URL}${Astro.url.pathname === "/" ? "/" : Astro.url.pathname.replace(/\/$/, "")}`;
 
 const pageCtx = createPublicPageContext({
 	Astro,
@@ -41,11 +47,43 @@ const pageCtx = createPublicPageContext({
 	title: fullTitle,
 	pageTitle: title ?? siteTitle,
 	description: description || siteDescription,
-	canonical: Astro.url.href,
+	canonical,
 	image,
 	seo: { ogImage: image },
 	siteName: siteTitle,
 });
+
+const jsonLd = {
+	"@context": "https://schema.org",
+	"@graph": [
+		{
+			"@type": "Person",
+			"@id": PERSON_ID,
+			name: "David Dripps",
+			url: SITE_URL,
+			jobTitle: "AI Consultant",
+			description:
+				"Advises business leaders on how to use AI inside the company and improve how the company is found and represented outside it.",
+			knowsAbout: [
+				"AI transformation",
+				"Answer engine optimization (AEO)",
+				"Generative engine optimization (GEO)",
+				"Machine learning",
+				"Digital marketing",
+			],
+			sameAs: [SOCIAL_PROFILES.linkedin, SOCIAL_PROFILES.x].filter(Boolean),
+		},
+		{
+			"@type": "ProfessionalService",
+			"@id": ORG_ID,
+			name: "David Dripps — AI Consulting",
+			url: SITE_URL,
+			description: siteDescription,
+			founder: { "@id": PERSON_ID },
+		},
+		...(structuredData ?? []),
+	],
+};
 ---
 
 <!doctype html>
@@ -54,6 +92,7 @@ const pageCtx = createPublicPageContext({
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<title>{fullTitle}</title>
+		<script type="application/ld+json" set:html={safeJsonLdSerialize(jsonLd)} />
 		<EmDashHead page={pageCtx} />
 		<Font cssVariable="--font-body" preload />
 		<script is:inline>
@@ -89,7 +128,7 @@ const pageCtx = createPublicPageContext({
 				</div>
 				<div class="nav-actions">
 					<a href="/_emdash/admin" class="nav-admin">Admin</a>
-					<a href="/signup" class="btn btn-primary nav-cta">Get Started</a>
+					<a href="/contact" class="btn btn-primary nav-cta">Book a conversation</a>
 				</div>
 			</nav>
 		</header>
@@ -108,7 +147,8 @@ const pageCtx = createPublicPageContext({
 						}
 					</span>
 					<p class="footer-tagline">
-						{settings?.tagline || "Build something amazing"}
+						{settings?.tagline ||
+							"Helping companies operate, compete, and get found in an AI-first world."}
 					</p>
 				</div>
 				<div class="footer-links">
@@ -130,10 +170,7 @@ const pageCtx = createPublicPageContext({
 				</div>
 			</div>
 			<div class="footer-bottom">
-				<p>
-					&copy; {new Date().getFullYear()}
-					{siteTitle}. All rights reserved.
-				</p>
+				<p>&copy; {new Date().getFullYear()} {siteTitle}. All rights reserved.</p>
 				<div class="theme-switcher">
 					<button
 						type="button"
