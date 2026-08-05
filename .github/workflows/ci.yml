@@ -1,0 +1,36 @@
+name: CI
+
+# Runs on every pull request, whatever its base branch -- a broken build gets
+# caught on stacked/long-lived branches too, not only on the final hop into
+# main (and so before the deploy workflow tries to ship it).
+on:
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      # Build only. `pnpm run typecheck` (astro check) currently reports
+      # pre-existing errors, so it is not gated here yet -- add it once
+      # those are resolved.
+      - name: Build
+        run: pnpm run build
