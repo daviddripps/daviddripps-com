@@ -1,103 +1,115 @@
 ---
-import { Icon } from "astro-iconset/components";
 import { getEmDashEntry } from "emdash";
 import Base from "../layouts/Base.astro";
 import MarketingBlocks from "../components/MarketingBlocks.astro";
+import { HUBSPOT_MEETING_URL, PAGE_SEO } from "../config";
 
 const { entry: page, cacheHint } = await getEmDashEntry("pages", "contact");
 
-// `cache.set` only applies to GET responses; wrap defensively because
-// this route also handles POST submissions where the cache API may
-// reject the call.
+// cache.set only applies to GET; this route also handles POST.
 try {
 	Astro.cache.set(cacheHint);
 } catch {}
 
-// Handle form submission
-// NOTE: This is demo code. For production, add:
-// - CSRF token validation
-// - Rate limiting (e.g., via Cloudflare or middleware)
-// - Actual email sending or webhook integration
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 let formStatus: "idle" | "success" | "error" = "idle";
 let formMessage = "";
+let payload = {
+	name: "",
+	email: "",
+	company: "",
+	website: "",
+	role: "",
+	problem: "",
+	focus: "unsure",
+	companySize: "",
+	timeline: "",
+};
 
 if (Astro.request.method === "POST") {
 	try {
 		const formData = await Astro.request.formData();
-		const name = formData.get("name")?.toString() || "";
-		const email = formData.get("email")?.toString() || "";
-		const company = formData.get("company")?.toString() || "";
-		const message = formData.get("message")?.toString() || "";
+		const field = (name: string) => formData.get(name)?.toString().trim() ?? "";
 
-		if (!name || !email || !message) {
-			formStatus = "error";
-			formMessage = "Please fill in all required fields.";
-		} else if (!email.includes("@")) {
-			formStatus = "error";
-			formMessage = "Please enter a valid email address.";
-		} else {
-			// TODO: Replace with actual email/webhook integration
-			console.log("Contact form submission:", {
-				name,
-				email,
-				company,
-				message,
-			});
+		// Honeypot: real users never fill this hidden field.
+		if (field("fax")) {
 			formStatus = "success";
-			formMessage =
-				"Thanks for reaching out! We'll get back to you within 24 hours.";
+			formMessage = "Thanks — I read every submission and will reply within one business day.";
+		} else {
+			payload = {
+				name: field("name"),
+				email: field("email"),
+				company: field("company"),
+				website: field("website"),
+				role: field("role"),
+				problem: field("problem"),
+				focus: field("focus") || "unsure",
+				companySize: field("companySize"),
+				timeline: field("timeline"),
+			};
+
+			if (!payload.name || !payload.email || !payload.problem) {
+				formStatus = "error";
+				formMessage = "Please fill in your name, email, and what you are trying to solve.";
+			} else if (!EMAIL_RE.test(payload.email)) {
+				formStatus = "error";
+				formMessage = "Please enter a valid email address.";
+			} else {
+				const res = await fetch(
+					new URL("/_emdash/api/plugins/contact-form/submit", Astro.url),
+					{
+						method: "POST",
+						headers: { "Content-Type": "application/json" },
+						body: JSON.stringify(payload),
+					},
+				);
+				if (!res.ok) throw new Error(`submit failed: ${res.status}`);
+				formStatus = "success";
+				formMessage = "Thanks — I read every submission and will reply within one business day.";
+			}
 		}
-	} catch {
+	} catch (err) {
+		console.error("[contact] submit failed", err);
 		formStatus = "error";
-		formMessage = "Something went wrong. Please try again.";
+		formMessage = "Something went wrong. Please try again, or reach out on LinkedIn.";
 	}
 }
 
 const pageContent = page?.data.content;
+const seo = PAGE_SEO.contact;
 ---
 
-<Base
-	title="Contact"
-	description="Have questions? Want a demo? We'd love to hear from you."
->
+<Base title={seo.title} description={seo.description}>
 	{pageContent && <MarketingBlocks value={pageContent} />}
+
+	{
+		HUBSPOT_MEETING_URL && (
+			<section class="scheduler section" id="book">
+				<div class="container">
+					<div class="section-header">
+						<h2 class="section-headline">Pick a time</h2>
+					</div>
+					<iframe
+						src={HUBSPOT_MEETING_URL}
+						title="Book a conversation with David Dripps"
+						class="scheduler-frame"
+						loading="lazy"
+					/>
+				</div>
+			</section>
+		)
+	}
 
 	<section class="contact-form-section section">
 		<div class="container">
 			<div class="contact-grid">
 				<div class="contact-info">
-					<h2>Talk to our team</h2>
-					<p>Fill out the form and we'll be in touch within 24 hours.</p>
-
-					<div class="contact-methods">
-						<div class="contact-method">
-							<div class="icon-tile contact-icon">
-								<Icon name="ph:envelope" aria-hidden="true" />
-							</div>
-							<div class="contact-method-content">
-								<h4>Email</h4>
-								<a href="mailto:hello@acme.example">hello@acme.example</a>
-							</div>
-						</div>
-						<div class="contact-method">
-							<div class="icon-tile contact-icon">
-								<Icon name="ph:lifebuoy" aria-hidden="true" />
-							</div>
-							<div class="contact-method-content">
-								<h4>Support</h4>
-								<a href="mailto:support@acme.example">support@acme.example</a>
-							</div>
-						</div>
-						<div class="contact-method">
-							<div class="icon-tile contact-icon">
-								<Icon name="ph:currency-dollar" aria-hidden="true" />
-							</div>
-							<div class="contact-method-content">
-								<h4>Sales</h4>
-								<a href="mailto:sales@acme.example">sales@acme.example</a>
-							</div>
-						</div>
-					</div>
+					<h2>{HUBSPOT_MEETING_URL ? "Prefer to write first?" : "Tell me what you're working on"}</h2>
+					<p>
+						A few details help me make the call useful from the first minute. No long assessment —
+						this takes about two minutes.
+					</p>
 				</div>
 
 				<div class="contact-form-wrapper">
@@ -105,11 +117,9 @@ const pageContent = page?.data.content;
 						formStatus === "success" ? (
 							<div class="form-success">
 								<div class="success-icon">✓</div>
-								<h3>Message Sent!</h3>
+								<h3>Received.</h3>
 								<p>{formMessage}</p>
-								<a href="/contact" class="btn btn-secondary">
-									Send another message
-								</a>
+								<a href="/" class="btn btn-secondary">Back to the site</a>
 							</div>
 						) : (
 							<form method="POST" class="contact-form">
@@ -127,8 +137,9 @@ const pageContent = page?.data.content;
 											id="name"
 											name="name"
 											required
-											placeholder="Your name"
 											autocomplete="name"
+											maxlength="200"
+											value={payload.name}
 										/>
 									</div>
 									<div class="form-field">
@@ -138,37 +149,97 @@ const pageContent = page?.data.content;
 											id="email"
 											name="email"
 											required
-											placeholder="you@company.com"
 											autocomplete="email"
+											maxlength="200"
+											value={payload.email}
+										/>
+									</div>
+								</div>
+
+								<div class="form-row">
+									<div class="form-field">
+										<label for="company">Company</label>
+										<input
+											type="text"
+											id="company"
+											name="company"
+											autocomplete="organization"
+											maxlength="200"
+											value={payload.company}
+										/>
+									</div>
+									<div class="form-field">
+										<label for="website">Company website</label>
+										<input
+											type="url"
+											id="website"
+											name="website"
+											placeholder="https://"
+											autocomplete="url"
+											maxlength="300"
+											value={payload.website}
 										/>
 									</div>
 								</div>
 
 								<div class="form-field">
-									<label for="company">Company</label>
+									<label for="role">Your role</label>
 									<input
 										type="text"
-										id="company"
-										name="company"
-										placeholder="Your company"
-										autocomplete="organization"
+										id="role"
+										name="role"
+										autocomplete="organization-title"
+										maxlength="200"
+										value={payload.role}
 									/>
 								</div>
 
 								<div class="form-field">
-									<label for="message">Message *</label>
-									<textarea
-										id="message"
-										name="message"
-										required
-										rows="5"
-										placeholder="Tell us about your project or question..."
+									<label for="problem">What are you trying to solve? *</label>
+									<textarea id="problem" name="problem" required rows="5" maxlength="5000">{payload.problem}</textarea>
+								</div>
+
+								<div class="form-row">
+									<div class="form-field">
+										<label for="focus">Where's the focus?</label>
+										<select id="focus" name="focus">
+											<option value="unsure" selected={payload.focus === "unsure"}>Not sure yet</option>
+											<option value="transformation" selected={payload.focus === "transformation"}>AI Transformation (how we operate)</option>
+											<option value="visibility" selected={payload.focus === "visibility"}>AI Visibility (how we're found)</option>
+											<option value="both" selected={payload.focus === "both"}>Both</option>
+										</select>
+									</div>
+									<div class="form-field">
+										<label for="companySize">Company size</label>
+										<select id="companySize" name="companySize">
+											<option value="" selected={payload.companySize === ""}>Select…</option>
+											<option value="1-10" selected={payload.companySize === "1-10"}>1–10</option>
+											<option value="11-50" selected={payload.companySize === "11-50"}>11–50</option>
+											<option value="51-200" selected={payload.companySize === "51-200"}>51–200</option>
+											<option value="201-1000" selected={payload.companySize === "201-1000"}>201–1,000</option>
+											<option value="1000+" selected={payload.companySize === "1000+"}>1,000+</option>
+										</select>
+									</div>
+								</div>
+
+								<div class="form-field">
+									<label for="timeline">Timeline or triggering event</label>
+									<input
+										type="text"
+										id="timeline"
+										name="timeline"
+										placeholder="e.g. board asked for an AI plan by Q1"
+										maxlength="500"
+										value={payload.timeline}
 									/>
 								</div>
 
-								<button type="submit" class="btn btn-primary btn-lg">
-									Send Message
-								</button>
+								<div class="form-field honeypot" aria-hidden="true">
+									<label for="fax">Fax</label>
+									<input type="text" id="fax" name="fax" tabindex="-1" autocomplete="off" />
+								</div>
+
+								<button type="submit" class="btn btn-primary btn-lg">Send</button>
 							</form>
 						)
 					}
@@ -198,37 +269,6 @@ const pageContent = page?.data.content;
 	.contact-info > p {
 		color: var(--color-muted);
 		margin-bottom: var(--spacing-2xl);
-	}
-
-	.contact-methods {
-		display: flex;
-		flex-direction: column;
-		gap: var(--spacing-lg);
-	}
-
-	.contact-method {
-		display: flex;
-		align-items: center;
-		gap: var(--spacing-md);
-	}
-
-	.contact-icon {
-		font-size: 1.25rem;
-	}
-
-	.contact-method-content h4 {
-		font-size: var(--font-size-sm);
-		font-weight: 600;
-		margin-bottom: var(--spacing-xs);
-	}
-
-	.contact-method-content a {
-		color: var(--color-brand);
-		font-size: var(--font-size-lg);
-	}
-
-	.contact-method-content a:hover {
-		text-decoration: underline;
 	}
 
 	.contact-form-wrapper {
@@ -262,12 +302,13 @@ const pageContent = page?.data.content;
 	}
 
 	.form-field input,
-	.form-field textarea {
+	.form-field textarea,
+	.form-field select {
 		padding: var(--spacing-md);
 		font-family: inherit;
 		font-size: var(--font-size-base);
 		color: var(--color-text);
-		background: var(--color-bg);
+		background: var(--color-surface);
 		border: 1px solid var(--color-border);
 		border-radius: var(--radius-sm);
 		transition:
@@ -276,7 +317,8 @@ const pageContent = page?.data.content;
 	}
 
 	.form-field input:focus,
-	.form-field textarea:focus {
+	.form-field textarea:focus,
+	.form-field select:focus {
 		outline: none;
 		border-color: var(--color-brand);
 		box-shadow: 0 0 0 3px var(--color-brand-ring);
@@ -290,6 +332,10 @@ const pageContent = page?.data.content;
 	.form-field textarea {
 		resize: vertical;
 		min-height: 120px;
+	}
+
+	.form-field select {
+		appearance: none;
 	}
 
 	.form-error {
@@ -327,6 +373,22 @@ const pageContent = page?.data.content;
 	.form-success p {
 		color: var(--color-muted);
 		margin-bottom: var(--spacing-xl);
+	}
+
+	.honeypot {
+		position: absolute;
+		left: -9999px;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+	}
+
+	.scheduler-frame {
+		width: 100%;
+		min-height: 680px;
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-lg);
+		background: var(--color-surface);
 	}
 
 	@media (max-width: 768px) {
