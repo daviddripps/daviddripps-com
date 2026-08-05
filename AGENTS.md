@@ -85,13 +85,13 @@ The consulting site for David Dripps -- AI transformation (helping companies ope
 
 There is no dedicated pricing page -- engagements are scoped on a call, not sold off a price grid. The `marketing.pricing` block is still used inline (e.g. on the AI Visibility page, as a "starting investment" section), just not as its own route.
 
-The voice is direct and consultative: specific claims about what AI transformation and AI visibility work actually involves, not stock SaaS copy.
+The voice is direct and consultative: specific claims about what AI transformation and AI visibility work actually involves, not stock SaaS copy. The home page leads with David himself -- portrait, background, how he works -- and only then names the two service lines; the service pages carry the detail.
 
 ## Pages
 
 | Page              | Path                 | What it shows                                                                                                                    |
 | ----------------- | -------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| Home              | `/`                  | Hero, features, freeform copy blocks, FAQ, and a closing CTA band -- the two-strategies pitch (operate with AI / get found by AI) |
+| Home              | `/`                  | Personal introduction: portrait hero, background copy, "How I work" features, point-of-view copy, the two strategies, FAQ, CTA band |
 | AI Transformation | `/ai-transformation` | Hero, freeform copy, `marketing.phases` program rollout, features, FAQ, CTA band                                                  |
 | AI Visibility     | `/ai-visibility`     | Hero, `marketing.phases`, features, `marketing.pricing` ("starting investment"), FAQ, CTA band                                    |
 | Approach          | `/approach`          | Hero, features, freeform copy, CTA band                                                                                           |
@@ -118,7 +118,7 @@ This template ships a local plugin at `src/plugins/marketing-blocks/` that regis
 
 | Block                    | Fields                                                                                                                             |
 | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `marketing.hero`         | `eyebrow`, `headline`, `subheadline`, `primaryCtaLabel`, `primaryCtaUrl`, `secondaryCtaLabel`, `secondaryCtaUrl`, `centered` (toggle) |
+| `marketing.hero`         | `eyebrow`, `headline`, `subheadline`, `primaryCtaLabel`, `primaryCtaUrl`, `secondaryCtaLabel`, `secondaryCtaUrl`, `imageUrl`, `imageAlt`, `centered` (toggle) |
 | `marketing.features`     | `headline`, `subheadline`, `anchor` (id target for in-page `#links`), repeater of `{ icon, title, description }`                   |
 | `marketing.testimonials` | `headline`, repeater of `{ quote, author, role, company, avatar (URL) }`                                                           |
 | `marketing.pricing`      | `headline`, repeater of `{ name, price, period, description, features (newline-separated string), ctaLabel, ctaUrl, highlighted }` |
@@ -131,7 +131,7 @@ Constraints worth remembering:
 - Block Kit has no nested object element, so a CTA's `{ label, url }` is flattened to sibling fields like `primaryCtaLabel` + `primaryCtaUrl`. The renderer reads the flat keys -- don't try to nest them.
 - Repeater sub-fields are scalar only. Lists-of-strings (e.g. pricing features, phases `items`) are a single multiline text field, split on newline at render time.
 - There is no media-picker element in the plugin block modal yet, so where image fields exist they are URL strings entered by hand (testimonial `avatar`). Use real URLs, not placeholders.
-- The `marketing.hero` block has no image field in the editor schema. The hero renderer falls back to the bundled `/hero-visual.svg` illustration when no image is set. To customise the hero artwork, swap `/hero-visual.svg` in `public/` or extend the plugin schema with an image field (and update `Hero.astro` accordingly).
+- `marketing.hero`'s image is a hand-entered URL (`imageUrl`) plus `imageAlt`. When set, the hero renders it in a muted portrait treatment -- soft border, restrained shadow, slightly desaturated, no gradient glow -- sized narrower than the headline column and stacked *after* the copy on small screens. When unset, the hero falls back to the bundled `/hero-visual.svg` illustration, which stacks *before* the copy. The home page uses `/portrait-david.svg`: a placeholder duotone scanline profile bust in the site palette, to be replaced by a real photograph at the same 4:5 aspect.
 - Icons in the Features block come from a fixed set: `zap, shield, users, chart, code, globe, heart, star, check, lock, clock, cloud`. Pick from that list.
 - `marketing.hero`'s `eyebrow` is a small line rendered above the headline (optional -- omit for a plainer hero). `marketing.features`' `anchor` sets an `id` on the section so nav/CTA links can deep-link to it with `#anchor-value`.
 - `marketing.cta` is meant to be used once per page, as the closing band -- it carries the loudest gradient treatment; don't also apply `gradient-brand-strong` styling elsewhere on the same page or it stops signalling (see "What not to do").

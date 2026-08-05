@@ -1,0 +1,94 @@
+<svg viewBox="0 0 800 1000" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stylized duotone profile portrait illustration">
+  <!--
+    Placeholder portrait: a duotone scanline profile bust in the site palette,
+    facing the headline. Shoulders run past the frame on purpose — the crop is
+    what keeps it from reading as an avatar icon. Swap this file for a real
+    photograph (same 4:5 aspect) when one exists.
+  -->
+  <defs>
+    <clipPath id="frame">
+      <rect x="0" y="0" width="800" height="1000" rx="20" />
+    </clipPath>
+
+    <!-- Horizontal scanlines stand in for photographic tone. -->
+    <pattern id="scan" width="11" height="11" patternUnits="userSpaceOnUse">
+      <rect width="11" height="4.4" class="scan-line" />
+    </pattern>
+
+    <!-- Key light from the front left: mask thins the lines on the lit side. -->
+    <linearGradient id="fall" x1="0.1" y1="0.15" x2="0.85" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.24" />
+      <stop offset="0.45" stop-color="#ffffff" stop-opacity="0.66" />
+      <stop offset="1" stop-color="#ffffff" stop-opacity="1" />
+    </linearGradient>
+    <mask id="lightfall">
+      <rect x="-200" y="-200" width="1200" height="1400" fill="url(#fall)" />
+    </mask>
+
+    <linearGradient id="wash" x1="0" y1="0" x2="0.75" y2="1">
+      <stop offset="0" class="wash-in" />
+      <stop offset="0.65" class="wash-out" />
+    </linearGradient>
+  </defs>
+
+  <!-- Referenced via <img>, so the SVG evaluates prefers-color-scheme itself. -->
+  <style>
+    .panel { fill: #efe9db; }
+    .scan-line { fill: #171714; fill-opacity: 0.6; }
+    .duo { fill: #2f59d9; fill-opacity: 0.15; }
+    .edge { stroke: #171714; stroke-opacity: 0.24; }
+    .hair { fill: #171714; fill-opacity: 0.26; }
+    .cloth { stroke: #171714; stroke-opacity: 0.3; }
+    .wash-in { stop-color: #ffffff; stop-opacity: 0.5; }
+    .wash-out { stop-color: #ffffff; stop-opacity: 0; }
+    @media (prefers-color-scheme: dark) {
+      .panel { fill: #211f19; }
+      .scan-line { fill: #f3efe6; fill-opacity: 0.4; }
+      .duo { fill: #7b96e8; fill-opacity: 0.18; }
+      .edge { stroke: #f3efe6; stroke-opacity: 0.18; }
+      .hair { fill: #f3efe6; fill-opacity: 0.15; }
+      .cloth { stroke: #f3efe6; stroke-opacity: 0.22; }
+      .wash-in { stop-color: #f3efe6; stop-opacity: 0.09; }
+    }
+  </style>
+
+  <g clip-path="url(#frame)">
+    <rect width="800" height="1000" class="panel" />
+    <rect width="800" height="1000" fill="url(#wash)" />
+
+    <g transform="translate(-58 -52) scale(1.12)">
+      <!-- Offset colour plate, like a misregistered duotone print. -->
+      <path
+        class="duo"
+        transform="translate(12 9)"
+        d="M430 128 C340 132 286 202 288 290 C288 302 297 312 297 322 C283 342 257 374 251 393 C249 401 258 405 272 407 C287 409 297 413 296 421 C288 426 285 434 289 441 C293 449 288 457 282 463 C291 476 301 487 313 499 C331 521 350 536 366 548 C360 570 354 590 350 612 C318 640 240 668 120 692 C40 706 -20 742 -60 790 L-60 1060 L920 1060 L920 782 C880 726 800 686 700 660 C620 636 545 614 522 574 C512 540 520 512 540 490 C578 466 600 400 592 320 C584 210 520 126 430 128 Z"
+      />
+
+      <g mask="url(#lightfall)">
+        <path
+          fill="url(#scan)"
+          d="M430 128 C340 132 286 202 288 290 C288 302 297 312 297 322 C283 342 257 374 251 393 C249 401 258 405 272 407 C287 409 297 413 296 421 C288 426 285 434 289 441 C293 449 288 457 282 463 C291 476 301 487 313 499 C331 521 350 536 366 548 C360 570 354 590 350 612 C318 640 240 668 120 692 C40 706 -20 742 -60 790 L-60 1060 L920 1060 L920 782 C880 726 800 686 700 660 C620 636 545 614 522 574 C512 540 520 512 540 490 C578 466 600 400 592 320 C584 210 520 126 430 128 Z"
+        />
+        <!-- Hair: shell over the crown, down to the nape. -->
+        <path
+          class="hair"
+          d="M293 276 C300 200 350 140 430 132 C520 126 584 210 592 320 C598 392 580 448 546 486 C554 438 550 386 536 346 C516 286 466 250 398 248 C348 246 312 258 293 276 Z"
+        />
+      </g>
+
+      <path
+        class="edge"
+        fill="none"
+        stroke-width="2.4"
+        stroke-linecap="round"
+        d="M430 128 C340 132 286 202 288 290 C288 302 297 312 297 322 C283 342 257 374 251 393 C249 401 258 405 272 407 C287 409 297 413 296 421 C288 426 285 434 289 441 C293 449 288 457 282 463 C291 476 301 487 313 499 C331 521 350 536 366 548 C360 570 354 590 350 612 C318 640 240 668 120 692 C40 706 -20 742 -60 790 M920 782 C880 726 800 686 700 660 C620 636 545 614 522 574 C512 540 520 512 540 490 C578 466 600 400 592 320 C584 210 520 126 430 128"
+      />
+
+      <!-- Ear and shirt collar: the only interior lines that sell the read. -->
+      <g class="cloth" fill="none" stroke-width="2.4" stroke-linecap="round">
+        <path d="M452 398 C486 404 488 456 456 462" />
+        <path d="M276 686 C328 652 346 634 350 612 C374 648 408 676 446 690 C478 700 508 694 528 676" />
+      </g>
+    </g>
+  </g>
+</svg>

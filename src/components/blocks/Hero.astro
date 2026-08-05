@@ -10,13 +10,14 @@ interface Props {
 		primaryCtaUrl?: string;
 		secondaryCtaLabel?: string;
 		secondaryCtaUrl?: string;
-		image?: { url: string; alt?: string };
+		imageUrl?: string;
+		imageAlt?: string;
 		centered?: boolean;
 	};
 }
 
 const { node } = Astro.props;
-const { eyebrow, headline, subheadline, image, centered } = node;
+const { eyebrow, headline, subheadline, imageUrl, imageAlt, centered } = node;
 
 const primaryCta =
 	node.primaryCtaLabel && node.primaryCtaUrl
@@ -28,7 +29,7 @@ const secondaryCta =
 		: undefined;
 ---
 
-<section class:list={["hero", { "hero-centered": centered, "hero-with-image": !!image }]}>
+<section class:list={["hero", { "hero-centered": centered, "hero-with-image": !!imageUrl }]}>
 	<div class="hero-content">
 		{eyebrow && <p class="hero-eyebrow">{eyebrow}</p>}
 		<h1 class="hero-headline">{headline}</h1>
@@ -48,9 +49,9 @@ const secondaryCta =
 			</div>
 		)}
 	</div>
-	{image ? (
+	{imageUrl ? (
 		<div class="hero-image">
-			<img src={image.url} alt={image.alt || ""} loading="eager" />
+			<img src={imageUrl} alt={imageAlt || ""} loading="eager" />
 		</div>
 	) : !centered && (
 		<div class="hero-visual" aria-hidden="true">
@@ -125,26 +126,22 @@ const secondaryCta =
 		flex-wrap: wrap;
 	}
 
+	/* Portraits sit quietly beside the headline: no gradient glow, muted tone. */
 	.hero-image {
 		position: relative;
+		width: 100%;
+		max-width: 420px;
+		justify-self: end;
 	}
 
 	.hero-image img {
+		display: block;
 		width: 100%;
 		height: auto;
 		border-radius: var(--radius-lg);
-		box-shadow: var(--shadow-xl);
-	}
-
-	.hero-image::before {
-		content: "";
-		position: absolute;
-		inset: -10px;
-		background: var(--gradient-brand-soft);
-		border-radius: var(--radius-lg);
-		z-index: -1;
-		opacity: 0.3;
-		filter: blur(20px);
+		border: 1px solid var(--color-border);
+		box-shadow: var(--shadow);
+		filter: saturate(0.85) contrast(0.97);
 	}
 
 	/* Hero visual (external SVG image) */
@@ -183,9 +180,15 @@ const secondaryCta =
 			justify-content: center;
 		}
 
-		.hero-image,
 		.hero-visual {
 			order: -1;
+		}
+
+		/* Stacked, the headline leads and the portrait closes the hero. */
+		.hero-image {
+			order: 1;
+			justify-self: center;
+			max-width: 300px;
 		}
 	}
 </style>

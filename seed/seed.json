@@ -99,53 +99,15 @@
 						{
 							"_type": "marketing.hero",
 							"_key": "hero",
-							"eyebrow": "AI transformation + AI visibility",
-							"headline": "Your company needs two AI strategies.",
-							"subheadline": "One changes how your business works. The other changes how customers find and understand it. I help companies do both—without the hype.",
+							"eyebrow": "David Dripps",
+							"headline": "I help leaders make sensible decisions about AI.",
+							"subheadline": "Nine years at Meta on the systems behind the internet. More than a decade building machine learning before it was a board-level topic. And a marketing agency with a 27-year operating history that I still own and run.",
 							"primaryCtaLabel": "Book a conversation",
 							"primaryCtaUrl": "/contact",
-							"secondaryCtaLabel": "See the two strategies",
-							"secondaryCtaUrl": "#two-strategies"
-						},
-						{
-							"_type": "marketing.features",
-							"_key": "two-strategies",
-							"anchor": "two-strategies",
-							"headline": "The two strategies",
-							"features": [
-								{
-									"icon": "users",
-									"title": "Operate better with AI",
-									"description": "Turn AI from a collection of tools into a practical operating capability. Start with people, prove value in real workflows, build the infrastructure, and train the organization to keep improving without permanent dependence on consultants."
-								},
-								{
-									"icon": "globe",
-									"title": "Get found and represented by AI",
-									"description": "Make sure search engines and generative systems can discover, understand, trust, and cite your business. AEO creates the foundation. GEO expands your presence, trust, and authority across the broader information ecosystem."
-								}
-							]
-						},
-						{
-							"_type": "marketing.features",
-							"_key": "point-of-view",
-							"headline": "AI is a huge platform shift. It is not magic, and it is not the end of work.",
-							"features": [
-								{
-									"icon": "users",
-									"title": "Jobs will change",
-									"description": "Some roles will disappear. More will be redesigned, and entirely new categories of work will emerge—just as they did with computers, the internet, and mobile."
-								},
-								{
-									"icon": "zap",
-									"title": "The mystery will fade",
-									"description": "As people understand the technology, AI will feel less intimidating and more like infrastructure: enormously important, increasingly ordinary."
-								},
-								{
-									"icon": "check",
-									"title": "Adoption is the real work",
-									"description": "Buying tools is easy. Helping people trust them, use them well, and redesign the organization around them is where value is created."
-								}
-							]
+							"secondaryCtaLabel": "How I work",
+							"secondaryCtaUrl": "#how-i-work",
+							"imageUrl": "/portrait-david.svg",
+							"imageAlt": "Stylized portrait illustration of David Dripps"
 						},
 						{
 							"_type": "block",
@@ -154,7 +116,7 @@
 							"children": [
 								{
 									"_type": "span",
-									"text": "I spent nine years at Meta working on core technologies that power the internet. I have built and applied machine learning systems for more than a decade. And I own a seven-figure digital marketing agency with a 27-year operating history."
+									"text": "Most AI advice arrives from one of two directions: engineers who have never carried a P&L, or strategists who have never shipped a model. I have spent my career on both sides of that line. At Meta I worked for nine years on core technologies that power the internet, at the scale where infrastructure decisions have consequences. I have built and applied machine learning systems for more than a decade—well before the current cycle made AI a board-level topic."
 								}
 							]
 						},
@@ -165,14 +127,95 @@
 							"children": [
 								{
 									"_type": "span",
-									"text": "That combination matters. AI transformation cannot be separated from people, process, software, economics, and adoption. AI visibility cannot be separated from technical SEO, content, authority, reputation, and the way information moves across the web."
+									"text": "I also own a seven-figure digital marketing agency with a 27-year operating history. So I sign payroll, answer to clients, and live with the operating consequences of the advice I give. When I tell you a program is worth six months of your team's attention, it is because I have run the equivalent inside my own company."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "role",
+							"style": "blockquote",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Part strategist, part technical translator, part operator—and allergic to unnecessary theater."
+								}
+							]
+						},
+						{
+							"_type": "marketing.features",
+							"_key": "how-i-work",
+							"anchor": "how-i-work",
+							"headline": "How I work",
+							"features": [
+								{
+									"icon": "users",
+									"title": "I start with your people",
+									"description": "Nobody adopts a tool they do not trust. I begin with the humans who will use it: find the ones already curious, give them real problems to solve, and let their evidence do the convincing inside the company."
+								},
+								{
+									"icon": "check",
+									"title": "I explain rather than mystify",
+									"description": "No maturity curves, no vendor theater. Plain language about what the technology does, what it costs, where it fails, and what I would do if it were my money and my payroll."
+								},
+								{
+									"icon": "shield",
+									"title": "I work to make myself unnecessary",
+									"description": "The deliverable is a capability your team owns—named internal owners, documented workflows, numbers your CFO believes. If you still need me in year two, I did the job badly."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "belief-h",
+							"style": "h2",
+							"children": [{ "_type": "span", "text": "What I actually believe about AI" }]
+						},
+						{
+							"_type": "block",
+							"_key": "belief-1",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "AI is a genuine platform shift, on the order of the PC, the internet, and mobile. It is also not magic, and it is not the end of work. Some roles will disappear, more will be redesigned, and new categories will appear that nobody has a title for yet."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "belief-2",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "The mystery will fade too. As people come to understand the technology, it will feel less like an oracle and more like infrastructure: enormously important, increasingly ordinary. Which means the hard part was never buying the tools. It is helping people trust them, use them well, and redesign the organization around them."
+								}
+							]
+						},
+						{
+							"_type": "marketing.features",
+							"_key": "two-strategies",
+							"anchor": "two-strategies",
+							"headline": "What I work on",
+							"subheadline": "Two connected problems. Most companies need both, usually in this order.",
+							"features": [
+								{
+									"icon": "zap",
+									"title": "Operating with AI",
+									"description": "Turning AI from a scatter of tool subscriptions into a practical operating capability: real workflows, a champion cohort, executive numbers for cost and productivity, and internal owners who keep it improving after I leave."
+								},
+								{
+									"icon": "globe",
+									"title": "Being found and understood by AI",
+									"description": "Making sure search engines and generative systems can discover, understand, trust, and cite your business. AEO builds the foundation on your own site; GEO extends presence and authority across the wider information ecosystem."
 								}
 							]
 						},
 						{
 							"_type": "marketing.faq",
 							"_key": "faq",
-							"headline": "Questions worth asking",
+							"headline": "Questions people ask me",
 							"items": [
 								{
 									"question": "What is the difference between AEO and GEO?",

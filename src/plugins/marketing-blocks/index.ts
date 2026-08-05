@@ -15,7 +15,8 @@
  *   single multiline text field, split on newline at render time (see
  *   Pricing.astro for the pattern).
  * - There is no media picker element in the editor's plugin-block modal yet,
- *   so image fields (avatars, hero images) are URL strings entered by hand.
+ *   so image fields (avatars, hero images) are URL strings entered by hand,
+ *   with alt text as a sibling field.
  *
  * Site-side rendering still goes through MarketingBlocks.astro --
  * componentsEntry auto-wiring is a separate cleanup.
@@ -67,6 +68,8 @@ const definition: PluginDefinition = {
 						label: "Secondary CTA label",
 					},
 					{ type: "text_input", action_id: "secondaryCtaUrl", label: "Secondary CTA URL" },
+					{ type: "text_input", action_id: "imageUrl", label: "Image URL (portrait or photo)" },
+					{ type: "text_input", action_id: "imageAlt", label: "Image alt text" },
 					{ type: "toggle", action_id: "centered", label: "Center the layout" },
 				],
 			},
