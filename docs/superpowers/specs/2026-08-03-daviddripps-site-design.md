@@ -147,3 +147,6 @@ The repo is under git on `main`. A **private GitHub repo** is created via the `g
 - Legal review of Privacy and Terms drafts; analytics consent + accessibility review.
 - Configure Search Console, Bing Webmaster Tools, analytics, conversion events.
 - Write the first three flagship essays before public launch.
+- Add Turnstile or rate limiting to the public contact-form submit route before go-live (unauthenticated endpoint).
+- Publish a real contact email (privacy policy data-requests) or keep the form-only wording.
+- `pnpm add -D @types/react` + tsconfig paths mapping for `@emdash-cms/admin` so `astro check` can gate cleanly.

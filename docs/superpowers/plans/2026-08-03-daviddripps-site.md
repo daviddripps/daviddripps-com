@@ -1451,7 +1451,9 @@ git add src/layouts/Base.astro
 git commit -m "feat: layout nav/footer for consulting site, canonical + sitewide JSON-LD"
 ```
 
----### Task 6: Page routes — index, [slug], remove pricing, 404 copy
+---
+
+### Task 6: Page routes — index, [slug], remove pricing, 404 copy
 
 **Files:**
 - Modify: `src/pages/index.astro`
