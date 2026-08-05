@@ -3,9 +3,7 @@
 allowBuilds:
   esbuild: true
   workerd: true
-  # better-sqlite3 is a native addon with no usable fallback: with its install
-  # script blocked, a fresh `pnpm install` yields no .node binding and
-  # `emdash dev` dies with "Failed to create database". Local dev only --
+  # Local dev only --
   # the deployed Worker talks to D1, never to better-sqlite3.
   better-sqlite3: true
   sharp: false
