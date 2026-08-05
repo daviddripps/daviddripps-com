@@ -65,6 +65,7 @@ export default defineConfig({
 					id: "contact-form",
 					version: "0.1.0",
 					entrypoint: new URL("./src/plugins/contact-form/index.ts", import.meta.url).href,
+					adminEntry: new URL("./src/plugins/contact-form/admin.tsx", import.meta.url).href,
 				},
 			],
 		}),
