@@ -6,10 +6,11 @@
 	"remoteUser": "node",
 	"init": true,
 
-	// 4321 = EmDash/Astro dev server. 8976 = the loopback callback `wrangler
-	// login` listens on, so the OAuth redirect from the host browser reaches
-	// the CLI running in here.
-	"forwardPorts": [4321, 8976],
+	// 4321 = EmDash/Astro dev server. 8976 (`wrangler login`'s OAuth callback)
+	// must stay out: wrangler hardcodes redirect_uri to localhost:8976, so
+	// listing it reserves that host port for the whole session and swallows
+	// other dev containers' login callbacks. VS Code auto-forwards it on demand.
+	"forwardPorts": [4321],
 	"portsAttributes": {
 		"4321": { "label": "EmDash dev server", "onAutoForward": "notify" },
 		"8976": { "label": "wrangler login callback", "onAutoForward": "silent" }
