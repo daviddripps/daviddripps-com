@@ -26,10 +26,8 @@ function SubmissionsPage() {
 	const [loading, setLoading] = useState(true);
 
 	useEffect(() => {
-		// The installed @emdash-cms/admin (0.30.0) has no `usePluginAPI` hook --
-		// use its lower-level `apiFetch` (adds the X-EmDash-Request CSRF header
-		// and forwards the session cookie) plus `parseApiResponse` (unwraps the
-		// `{ success, data }` envelope and throws on error responses).
+		// apiFetch adds the CSRF header and session cookie; parseApiResponse
+		// unwraps the `{ success, data }` envelope and throws on errors.
 		apiFetch(`${API_BASE}/plugins/contact-form/list?limit=100`)
 			.then((res) => parseApiResponse<ListResponse>(res))
 			.then((data) => setItems(data.items))
