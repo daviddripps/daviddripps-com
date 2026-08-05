@@ -27,6 +27,18 @@ const submissionInput = z.object({
 	timeline: z.string().max(500).optional().default(""),
 });
 
+// The admin entry URL is read once at build time (Node), where
+// import.meta.url is a file:// URL. In the deployed Worker bundle
+// import.meta.url is unavailable and the admin UI is already bundled,
+// so evaluate lazily and fall back to "" instead of throwing at
+// module scope (which fails Cloudflare's script validation).
+let adminEntry = "";
+try {
+	adminEntry = new URL("./admin.tsx", import.meta.url).href;
+} catch {
+	// Worker runtime — entry is unused after the admin bundle is built.
+}
+
 const definition: PluginDefinition = {
 	id: "contact-form",
 	version: "0.1.0",
@@ -100,7 +112,7 @@ const definition: PluginDefinition = {
 	},
 
 	admin: {
-		entry: new URL("./admin.tsx", import.meta.url).href,
+		entry: adminEntry,
 		pages: [{ path: "/submissions", label: "Form Submissions", icon: "inbox" }],
 	},
 };

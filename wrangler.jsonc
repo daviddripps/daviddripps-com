@@ -4,10 +4,17 @@
 	"main": "./src/worker.ts",
 	"compatibility_date": "2026-02-24",
 	"compatibility_flags": ["nodejs_compat"],
+	"kv_namespaces": [
+		{
+			"binding": "SESSION",
+			"id": "31d136e6d5114d3780b9e8af59785e24",
+		},
+	],
 	"d1_databases": [
 		{
 			"binding": "DB",
 			"database_name": "daviddripps-com",
+			"database_id": "0f8e96a1-a113-464f-a2a5-1c7e02158739",
 		},
 	],
 	"r2_buckets": [
