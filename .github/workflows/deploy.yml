@@ -1,0 +1,50 @@
+name: Deploy
+
+# Deploys to Cloudflare Workers on every push to main -- PR merges, but also
+# direct pushes, since main is not currently protected. A direct push therefore
+# ships to production without the ci.yml build running first.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# One deploy at a time, and never cancel one mid-flight -- an interrupted
+# `wrangler deploy` can leave the worker on a half-uploaded version.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: production
+      url: https://daviddripps.com
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6 # version comes from package.json `packageManager`
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      # `pnpm run build`, not `pnpm build` -- pnpm 11 has a builtin `deploy`
+      # command, and using `run` consistently keeps the scripts unambiguous.
+      - name: Build
+        run: pnpm run build
+
+      # EMDASH_ENCRYPTION_KEY is read by the worker at runtime, not at build
+      # time, so it lives in Cloudflare (`wrangler secret put`) rather than
+      # here. account_id comes from wrangler.jsonc.
+      - name: Deploy to Cloudflare Workers
+        run: pnpm exec wrangler deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
