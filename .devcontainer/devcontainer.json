@@ -18,11 +18,14 @@
 	// Credential isolation: every tool that holds a login writes into a named
 	// volume rather than the host home directory, so this project's Claude,
 	// Cloudflare, and GitHub identities can never be the host's. The volumes
-	// outlive container rebuilds; the repo is the only bind mount.
+	// outlive container rebuilds; the repo is the only bind mount. The
+	// ccstatusline and pnpm/playwright volumes hold no credentials — they're
+	// here so preferences and downloads survive a rebuild.
 	"mounts": [
 		"source=daviddripps-claude,target=/home/node/.claude,type=volume",
 		"source=daviddripps-gh,target=/home/node/.config/gh,type=volume",
 		"source=daviddripps-wrangler,target=/home/node/.config/.wrangler,type=volume",
+		"source=daviddripps-ccstatusline,target=/home/node/.config/ccstatusline,type=volume",
 		"source=daviddripps-git,target=/home/node/.gitconfig.d,type=volume",
 		"source=daviddripps-pnpm-store,target=/home/node/.local/share/pnpm/store,type=volume",
 		"source=daviddripps-playwright,target=/home/node/.cache/ms-playwright,type=volume"
