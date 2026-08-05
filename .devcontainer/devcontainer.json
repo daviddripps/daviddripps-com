@@ -1,0 +1,56 @@
+{
+	"name": "daviddripps-com",
+	"build": {
+		"dockerfile": "Dockerfile"
+	},
+	"remoteUser": "node",
+	"init": true,
+
+	// 4321 = EmDash/Astro dev server. 8976 = the loopback callback `wrangler
+	// login` listens on, so the OAuth redirect from the host browser reaches
+	// the CLI running in here.
+	"forwardPorts": [4321, 8976],
+	"portsAttributes": {
+		"4321": { "label": "EmDash dev server", "onAutoForward": "notify" },
+		"8976": { "label": "wrangler login callback", "onAutoForward": "silent" }
+	},
+
+	// Credential isolation: every tool that holds a login writes into a named
+	// volume rather than the host home directory, so this project's Claude,
+	// Cloudflare, and GitHub identities can never be the host's. The volumes
+	// outlive container rebuilds; the repo is the only bind mount.
+	"mounts": [
+		"source=daviddripps-claude,target=/home/node/.claude,type=volume",
+		"source=daviddripps-gh,target=/home/node/.config/gh,type=volume",
+		"source=daviddripps-wrangler,target=/home/node/.config/.wrangler,type=volume",
+		"source=daviddripps-git,target=/home/node/.gitconfig.d,type=volume",
+		"source=daviddripps-pnpm-store,target=/home/node/.local/share/pnpm/store,type=volume",
+		"source=daviddripps-playwright,target=/home/node/.cache/ms-playwright,type=volume"
+	],
+
+	"remoteEnv": {
+		// Puts Claude Code's credentials and config inside the mounted volume
+		// (without this, auth would land in ~/.claude.json, outside it).
+		"CLAUDE_CONFIG_DIR": "/home/node/.claude",
+		// Ignore the ~/.gitconfig the Dev Containers extension copies in from
+		// the host — including the credential helper it injects there, which
+		// would otherwise proxy git auth back to the host's GitHub login.
+		// `gh auth setup-git` writes the container's helper here instead.
+		"GIT_CONFIG_GLOBAL": "/home/node/.gitconfig.d/config",
+		// Refuse a forwarded host SSH agent for the same reason.
+		"SSH_AUTH_SOCK": "",
+		"COREPACK_ENABLE_DOWNLOAD_PROMPT": "0"
+	},
+
+	"postCreateCommand": "pnpm install && pnpm exec playwright install chromium",
+
+	"customizations": {
+		"vscode": {
+			"extensions": [
+				"astro-build.astro-vscode",
+				"anthropic.claude-code",
+				"GitHub.vscode-pull-request-github"
+			]
+		}
+	}
+}
