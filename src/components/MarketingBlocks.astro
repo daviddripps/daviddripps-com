@@ -14,6 +14,7 @@ import Testimonials from "./blocks/Testimonials.astro";
 import Pricing from "./blocks/Pricing.astro";
 import FAQ from "./blocks/FAQ.astro";
 import Phases from "./blocks/Phases.astro";
+import Cta from "./blocks/Cta.astro";
 
 interface Props {
 	value: PortableTextBlock[];
@@ -29,7 +30,81 @@ const marketingTypes = {
 	"marketing.pricing": Pricing,
 	"marketing.faq": FAQ,
 	"marketing.phases": Phases,
+	"marketing.cta": Cta,
 };
+
+// Plain Portable Text blocks (regular paragraphs, headings, blockquotes --
+// anything whose `_type` isn't a registered marketing.* block) have no
+// wrapper of their own, so they render full-bleed edge-to-edge. Chunk the
+// value array into runs of consecutive marketing / non-marketing blocks,
+// preserving document order, and wrap each non-marketing run in a
+// `.prose-section > .prose` container so it gets a max-width, spacing, and
+// typographic styling (headings, paragraphs, blockquotes) matching the
+// insights post-body treatment.
+type Chunk = { marketing: boolean; blocks: PortableTextBlock[] };
+
+const chunks: Chunk[] = [];
+for (const block of value ?? []) {
+	const isMarketing = typeof block._type === "string" && block._type in marketingTypes;
+	const last = chunks[chunks.length - 1];
+	if (last && last.marketing === isMarketing) {
+		last.blocks.push(block);
+	} else {
+		chunks.push({ marketing: isMarketing, blocks: [block] });
+	}
+}
 ---
 
-<PortableText value={value} components={{ type: marketingTypes }} />
+{
+	chunks.map((chunk) =>
+		chunk.marketing ? (
+			<PortableText value={chunk.blocks} components={{ type: marketingTypes }} />
+		) : (
+			<section class="prose-section">
+				<div class="prose">
+					<PortableText value={chunk.blocks} components={{ type: marketingTypes }} />
+				</div>
+			</section>
+		),
+	)
+}
+
+<style>
+	.prose {
+		max-width: var(--max-width);
+		margin-inline: auto;
+		padding: var(--spacing-2xl) var(--spacing-lg);
+	}
+
+	.prose :global(p) {
+		margin-bottom: var(--spacing-lg);
+		line-height: var(--leading-relaxed);
+	}
+
+	.prose :global(h1) {
+		font-size: var(--font-size-4xl);
+		margin-bottom: var(--spacing-lg);
+	}
+
+	.prose :global(h2) {
+		margin: var(--spacing-xl) 0 var(--spacing-md);
+	}
+
+	.prose :global(h3) {
+		margin: var(--spacing-xl) 0 var(--spacing-md);
+	}
+
+	.prose :global(blockquote) {
+		border-left: 3px solid var(--color-accent);
+		padding-left: var(--spacing-lg);
+		margin: var(--spacing-xl) 0;
+		font-style: italic;
+		color: var(--color-muted);
+		font-size: var(--font-size-lg);
+	}
+
+	.prose :global(ul),
+	.prose :global(ol) {
+		margin: 0 0 var(--spacing-lg) var(--spacing-lg);
+	}
+</style>
