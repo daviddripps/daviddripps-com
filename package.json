@@ -18,6 +18,7 @@
   "dependencies": {
     "@astrojs/cloudflare": "^14.0.0",
     "@astrojs/react": "^6.0.0",
+    "@emdash-cms/admin": "0.30.0",
     "@emdash-cms/cloudflare": "^0.30.0",
     "@iconify-json/ph": "^1.2.2",
     "astro": "^7.0.0",

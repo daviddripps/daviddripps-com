@@ -65,6 +65,14 @@ export default defineConfig({
 					id: "contact-form",
 					version: "0.1.0",
 					entrypoint: new URL("./src/plugins/contact-form/index.ts", import.meta.url).href,
+					// The React admin page is bundled into the admin app from the
+					// *descriptor* -- the plugin definition's `admin.entry` only
+					// feeds the manifest. Without `adminEntry` here the admin's
+					// plugin registry is empty, so /_emdash/admin/plugins/
+					// contact-form/submissions falls back to the Block Kit
+					// (sandboxed) renderer and POSTs to a `/admin` route this
+					// native plugin doesn't have -- "Plugin route not found" 404.
+					adminEntry: new URL("./src/plugins/contact-form/admin.tsx", import.meta.url).href,
 				},
 			],
 		}),
