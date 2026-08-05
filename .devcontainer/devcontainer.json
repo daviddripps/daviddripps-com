@@ -6,10 +6,18 @@
 	"remoteUser": "node",
 	"init": true,
 
-	// 4321 = EmDash/Astro dev server. 8976 = the loopback callback `wrangler
-	// login` listens on, so the OAuth redirect from the host browser reaches
-	// the CLI running in here.
-	"forwardPorts": [4321, 8976],
+	// 4321 = EmDash/Astro dev server.
+	//
+	// 8976 (the loopback callback `wrangler login` listens on) is deliberately
+	// not reserved here. Wrangler's redirect_uri is the hardcoded
+	// `http://localhost:8976/oauth/callback`, so host 8976 is a single resource
+	// shared by every dev container on the machine. Reserving it holds the host
+	// port for the whole session even though login needs it for seconds, which
+	// makes the second container to open lose the race: VS Code silently remaps
+	// its 8976, and the OAuth code is delivered to the container that won while
+	// the other's `wrangler login` hangs. Left out, VS Code auto-forwards it on
+	// demand when wrangler starts listening.
+	"forwardPorts": [4321],
 	"portsAttributes": {
 		"4321": { "label": "EmDash dev server", "onAutoForward": "notify" },
 		"8976": { "label": "wrangler login callback", "onAutoForward": "silent" }
