@@ -5,13 +5,10 @@
 	"main": "./src/worker.ts",
 	"compatibility_date": "2026-02-24",
 	"compatibility_flags": ["nodejs_compat"],
-	// Custom domains for launch: daviddripps.com currently serves the old
-	// Netlify site, so cutting over means deleting its A/CNAME records in
-	// the zone first, then uncommenting and deploying.
-	// "routes": [
-	// 	{ "pattern": "daviddripps.com", "custom_domain": true },
-	// 	{ "pattern": "www.daviddripps.com", "custom_domain": true },
-	// ],
+	"routes": [
+		{ "pattern": "daviddripps.com", "custom_domain": true },
+		{ "pattern": "www.daviddripps.com", "custom_domain": true },
+	],
 	"kv_namespaces": [
 		{
 			"binding": "SESSION",
