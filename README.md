@@ -42,9 +42,15 @@ A conversion-focused landing page template built with [EmDash](https://github.co
 
 ## Local Development
 
+The supported setup is the devcontainer — it keeps this project's Claude,
+Cloudflare, and GitHub logins isolated from whatever the host machine is signed
+into. `Dev Containers: Reopen in Container`, then see
+[`.devcontainer/README.md`](.devcontainer/README.md) for the one-time logins.
+
+Outside a container:
+
 ```bash
 pnpm install
-pnpm bootstrap
 pnpm dev
 ```
 

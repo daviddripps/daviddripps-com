@@ -3,7 +3,9 @@
 allowBuilds:
   esbuild: true
   workerd: true
-  better-sqlite3: false
+  # Local dev only --
+  # the deployed Worker talks to D1, never to better-sqlite3.
+  better-sqlite3: true
   sharp: false
 
 # Supply-chain hardening: cooldown on brand-new releases (EmDash exempt)
