@@ -23,7 +23,7 @@ export const PAGE_SEO: Record<string, { title: string; description: string }> = 
 	home: {
 		title: "AI Business Consultant — David Dripps",
 		description:
-			"David Dripps helps companies operate, compete, and get found in an AI-first world: AI transformation inside the business, AEO and GEO visibility outside it.",
+			"David helps companies operate, compete, and get found in an AI-first world: AI transformation inside the business, AEO and GEO visibility outside it.",
 	},
 	"ai-transformation": {
 		title: "AI Transformation Consulting — David Dripps",
@@ -33,7 +33,7 @@ export const PAGE_SEO: Record<string, { title: string; description: string }> = 
 	"ai-visibility": {
 		title: "AEO & GEO Consulting (AI Visibility) — David Dripps",
 		description:
-			"SEO helps people find you. GEO helps AI understand why it should recommend you. AEO foundations from $2,000/month; full GEO programs typically from $5,000/month.",
+			"SEO helps people find you. GEO helps AI understand why it should recommend you. AEO foundations from $2,000/project; full GEO programs typically from $5,000/month.",
 	},
 	approach: {
 		title: "AI Consulting Approach — David Dripps",
@@ -43,7 +43,7 @@ export const PAGE_SEO: Record<string, { title: string; description: string }> = 
 	about: {
 		title: "About David Dripps — AI Consultant",
 		description:
-			"Nine years at Meta, more than a decade building machine learning systems, and a seven-figure digital marketing agency with a 27-year operating history.",
+			"Nine years at Meta, more than a decade building machine learning systems, and owner of a 7-figure digital marketing agency.",
 	},
 	insights: {
 		title: "Insights — AI-First Business Strategy — David Dripps",
@@ -53,7 +53,7 @@ export const PAGE_SEO: Record<string, { title: string; description: string }> = 
 	contact: {
 		title: "Book a Conversation — AI Strategy Consultation — David Dripps",
 		description:
-			"A 30-minute fit and framing call about AI transformation or AI visibility. No long assessment between you and the calendar.",
+			"A 30-minute fit and framing call about AI transformation or AI visibility.",
 	},
 	privacy: {
 		title: "Privacy Policy — David Dripps",
