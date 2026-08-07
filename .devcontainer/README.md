@@ -18,13 +18,16 @@ cost per machine:
 claude          # /login with the project's Claude account
 gh auth login   # the GitHub identity this project should push as
 gh auth setup-git
-pnpm exec wrangler login   # david.dripps@gmail.com / Writing To Think
+pnpm exec wrangler login --device   # david.dripps@gmail.com / Writing To Think
 git config --global user.name  "David Dripps"
 git config --global user.email "david@tinman.llc"
 ```
 
-`wrangler login` prints a URL to open in the host browser; its OAuth callback
-comes back to `localhost:8976`, which is forwarded into the container.
+`--device` is required (wrangler 4.119+). It prints a verification URL and a
+user code to paste into the host browser, then polls for approval. Plain
+`wrangler login` instead waits on a callback at `localhost:8976` — a single host
+port every dev container on the machine competes for, so whichever container
+won the forward receives the code and this login hangs.
 
 Verify the Cloudflare side landed on the right account before deploying:
 
@@ -93,7 +96,7 @@ happening at all. They're user settings, so they can't be set from this repo.
 
 Built and exercised on `linux/arm64`: Node 22.23.1, pnpm 11.9.0 (via corepack),
 gh 2.97.0, sqlite3 3.40.1, Claude Code 2.1.222, ccstatusline 2.2.27, wrangler
-4.118.0. `ccstatusline` resolves on `PATH` for the non-root `node` user and
+4.119.0. `ccstatusline` resolves on `PATH` for the non-root `node` user and
 renders a status line from Claude Code's stdin JSON. `emdash dev`
 serves on 4321; `scripts/screenshots.mjs` produced all 36 captures with headless
 Chromium as the non-root `node` user (no `--no-sandbox` needed); `wrangler
