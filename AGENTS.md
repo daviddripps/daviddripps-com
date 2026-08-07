@@ -1,5 +1,34 @@
 This is an EmDash site -- a CMS built on Astro with a full admin UI.
 
+## Content lives in the database, never in seed.json
+
+`seed/seed.json` is **frozen** -- the original bootstrap record, applied only
+to an empty database. Don't edit or regenerate it. It does not describe the
+live site, and local dev content is a fixture: fine for templates and styles,
+not evidence about production copy.
+
+Copy, entries, settings, and schema are edited in the admin UI or via
+`emdash content` / `emdash schema` against `https://daviddripps.com`.
+Templates, blocks, styles, and plugins are code. A PR that changes site copy
+is a mistake -- though adding a *field* to a block's editor schema is normal
+code work.
+
+Writes need the `_rev` from a read, so a concurrent admin edit fails loudly
+instead of being silently overwritten:
+
+```bash
+npx emdash content get pages home --url https://daviddripps.com --raw
+npx emdash content update pages <id> --rev <_rev> --file payload.json \
+  --url https://daviddripps.com
+```
+
+Auth is `EMDASH_TOKEN` in `.env` (admin → Settings → API Tokens). Production
+D1 reads go through `wrangler d1 execute daviddripps-com --remote` with
+`CLOUDFLARE_API_TOKEN`; entries live in `ec_pages` / `ec_insights`. `d1
+export` fails on this database -- the search index uses FTS5 virtual tables,
+which D1 refuses to export. Rollback is D1 Time Travel bookmarks or EmDash
+revisions, not a file backup.
+
 ## Screenshots branch — NEVER DELETE
 
 The `screenshots` branch is the permanent UI-review record (orphan branch,
@@ -23,7 +52,7 @@ The admin UI is at `http://localhost:4321/_emdash/admin`.
 | ------------------------ | ---------------------------------------------------------------------------------- |
 | `astro.config.mjs`       | Astro config with `emdash()` integration, database, and storage                    |
 | `src/live.config.ts`     | EmDash loader registration (boilerplate -- don't modify)                           |
-| `seed/seed.json`         | Schema definition + demo content (collections, fields, taxonomies, menus, widgets) |
+| `seed/seed.json`         | **Frozen.** Original bootstrap record -- not the live site, not to be edited     |
 | `emdash-env.d.ts`        | Generated types for collections (auto-regenerated on dev server start)             |
 | `src/layouts/Base.astro` | Base layout with EmDash wiring (menus, search, page contributions)                 |
 | `src/pages/`             | Astro pages -- all server-rendered                                                 |
@@ -100,6 +129,9 @@ The voice is direct and consultative: specific claims about what AI transformati
 | Contact           | `/contact`           | Hero intro plus a contact form; submissions are stored by the `contact-form` plugin and viewable at Admin → Plugins → Form Submissions |
 | Privacy           | `/privacy`           | Freeform copy blocks -- privacy policy                                                                                            |
 | Terms             | `/terms`             | Freeform copy blocks -- terms of use                                                                                              |
+
+The table describes the live site, which is edited in the admin -- the
+database wins over anything the repo says.
 
 Content on the `pages` collection is authored as marketing blocks (plus plain Portable Text `block` paragraphs for freeform copy). `insights` is a separate collection of long-form posts with its own taxonomy (`track`: Essays / Field Notes) -- it is not part of the marketing-blocks system.
 
