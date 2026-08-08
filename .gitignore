@@ -1,5 +1,6 @@
 # Dependencies
 node_modules/
+.pnpm-store/
 
 # Build output
 dist/
@@ -25,6 +26,7 @@ uploads/
 # IDE
 .vscode/*
 !.vscode/mcp.json
+.claude/settings.local.json
 .idea/
 *.swp
 *.swo
