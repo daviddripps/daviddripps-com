@@ -58,7 +58,7 @@ const definition: PluginDefinition = {
 				}
 				const id = `sub_${crypto.randomUUID()}`;
 				await ctx.storage.submissions!.put(id, {
-					...ctx.input,
+					...submissionInput.parse(ctx.input),
 					status: "new",
 					createdAt: new Date().toISOString(),
 				});
