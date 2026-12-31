@@ -67,3 +67,7 @@ Review the homepage, indexes, detail pages and 404 in both themes at desktop and
 The homepage uses a plain heading. Choose an image in EmDash under Pages → Page artwork for each slug (`projects`, `writing`, `essays`, `404`). Create a missing page with that slug and publish it. Project, article and essay details use their own Featured Image. Use a distinct image with a strong central band that can be cropped for desktop and mobile. Title images are decorative and the heading remains real text.
 
 The route fetches the record and the template passes its media object to PageTitle. No layout selects artwork. Keep originals in EmDash Media, including for fresh installations. Seed data defines fields and records only.
+
+### Home layout (approved by David on 2026-12-31)
+
+Preview at `/`. Pass the two homepage results from `listEntries` as `projects` and `writing` to `src/ui/templates/Home.astro`. Neither EmDash nor Base provides the homepage composition with a reader introduction, two latest-entry grids and a portrait beside a short biography. Home combines PageTitle and EntryList with its optional `cards` presentation. Cards use EmDash Image or a solid background when no banner is available. Empty sections keep their archive links. Narrow screens stack the cards and portrait. The silhouette reserves space for David’s photo in both themes.
