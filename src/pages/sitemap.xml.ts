@@ -4,7 +4,7 @@ import { listEntries } from "../lib/editorial";
 import { SITE_URL } from "../config";
 
 export const GET: APIRoute = async ({ cache }) => {
-	const sections = await Promise.all([listEntries("projects"), listEntries("writing")]);
+	const sections = await Promise.all([listEntries("projects"), listEntries("writing"), listEntries("essays")]);
 	if (cache?.enabled) cache.set({ tags: sections.flatMap(section => section.cacheHint.tags) });
 	const paths = [...publicPages.map(page => page.path), ...sections.flatMap(section => section.rows.map(row => row.href))];
 

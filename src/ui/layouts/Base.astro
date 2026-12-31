@@ -10,6 +10,7 @@ import "../styles/theme.css";
 
 interface Props {
 	article?: boolean;
+	archive?: boolean;
 	title?: string;
 	description?: string;
 	image?: string;
@@ -23,10 +24,6 @@ const fullTitle = title || siteTitle;
 const siteDescription =
 	settings?.tagline ||
 	"Helping companies operate, compete, and get found in an AI-first world.";
-const links = [
-	{ label: "Writing", url: "/writing" },
-	{ label: "Projects", url: "/projects" },
-];
 
 const canonical = `${SITE_URL}${Astro.url.pathname === "/" ? "/" : Astro.url.pathname.replace(/\/$/, "")}`;
 
@@ -107,22 +104,16 @@ const jsonLd = {
 		</script>
 	</head>
 	<body>
-		<header class="site-header">
-			<nav class="nav" aria-label="Main">
+		<header class:list={["site-header", { archive: Astro.props.archive }]}>
+			<div class="nav">
 				<a href="/" class="site-logo" aria-current={Astro.url.pathname === "/" ? "page" : undefined}>{siteTitle}</a>
-				<div class="nav-links">
-					{
-						links.map((item) => (
-							<a href={item.url} aria-current={item.url === Astro.url.pathname.replace(/\/$/, "") ? "page" : undefined}>
-								{item.label}
-							</a>
-						))
-					}
-				</div>
-			</nav>
+				<nav class="nav-links" aria-label="Main">
+					<a href="https://daviddripps.substack.com/subscribe">Subscribe to my Substack</a>
+				</nav>
+			</div>
 		</header>
 
-		<main class:list={{ interior: !Astro.props.article && Astro.url.pathname !== "/" }}>
+		<main class:list={{ archive: Astro.props.archive, interior: !Astro.props.article && Astro.url.pathname !== "/" }}>
 			<slot />
 		</main>
 
@@ -286,13 +277,12 @@ const jsonLd = {
 		</style>
 
 		<style>
-			.site-header {
-				background: var(--color-bg);
-				border-bottom: 1px solid var(--color-border);
+			.archive {
+				--content-width: var(--wide-width);
 			}
 
 			.nav {
-				max-width: var(--wide-width);
+				max-width: var(--content-width, var(--max-width));
 				margin: 0 auto;
 				padding: var(--spacing-md) var(--spacing-lg);
 				display: flex;
@@ -339,6 +329,15 @@ const jsonLd = {
 			main {
 				flex: 1;
 			}
+
+			main.archive {
+				width: 100%;
+				max-width: var(--content-width);
+				margin-inline: auto;
+				padding: var(--spacing-xl) var(--spacing-lg);
+			}
+
+			main.archive > :global(* + *) { margin-top: var(--spacing-lg); }
 
 			.site-footer {
 				padding: var(--spacing-lg);

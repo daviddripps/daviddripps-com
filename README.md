@@ -9,7 +9,9 @@
 
 ## Public pages
 
-The site has three public pages. Home (`/`) includes About, Projects (`/projects`) lists projects, and Writing (`/writing`) lists writing. The 404 fallback, sitemap and EmDash administration are infrastructure. Keep CMS records and development examples outside the public route tree.
+Home (`/`) includes About and featured projects. Projects (`/projects`), Writing (`/writing`) and Essays (`/essays`) list published entries. Writing and Essays share the Writing collection. Checked `is_writing` posts appear in Writing and qualify for Recent writing. The rest appear in Essays. Keep drafts and development examples out of the public listings.
+
+See [the seed guide](seed/README.md) for the distinction between local fixtures and live CMS content.
 
 The sitemap and screenshot script use [the public page list](src/lib/public-pages.mjs). Keep that list aligned with the page files and navigation.
 

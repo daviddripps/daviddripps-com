@@ -8,9 +8,7 @@ const { rows: projects, cacheHint } = await listEntries("projects");
 if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 ---
 
-<Base title="Projects — David Dripps" description="Personal projects by David Dripps.">
-	<section class="container" style="display: grid; gap: var(--spacing-lg); padding-block: var(--spacing-xl)">
-		<PageTitle title="Projects" art="abstract" />
-		<EntryList entries={projects} level={2} empty="No projects published yet." />
-	</section>
+<Base archive title="Projects — David Dripps" description="Personal projects by David Dripps.">
+	<PageTitle title="Projects" art="abstract" />
+	<EntryList entries={projects} level={2} empty="No projects published yet." />
 </Base>

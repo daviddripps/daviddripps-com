@@ -4,7 +4,7 @@ Describe the change and how you verified it.
 
 ## Website UI
 
-For UI changes, link the review screenshots and list the components reused.
+For UI changes, attach the review screenshots and list the components reused.
 
 - [ ] Checked the installed EmDash components and reused suitable built-ins.
 - [ ] Pages use shared UI components without custom HTML or inline styles.

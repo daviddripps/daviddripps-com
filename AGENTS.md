@@ -7,13 +7,9 @@ This is an EmDash site -- a CMS built on Astro with a full admin UI.
 - **Every new component requires human review and approval before merge or release.** Document its purpose, usage and states. Provide a preview for review. Agents cannot approve their own work.
 - Use semantic tokens. Edit [site.tokens.json](src/ui/tokens/site.tokens.json), run `pnpm run tokens` and include the regenerated CSS. Never hand-edit the generated file.
 
-## Screenshots branch — NEVER DELETE
+## Review screenshots
 
-The `screenshots` branch is the permanent UI-review record (orphan branch,
-one directory per capture session). After UI changes, run the dev server and
-`node scripts/screenshots.mjs <dir>`, commit the output to the `screenshots`
-branch, and link it from the PR. **Never delete, rebase, or force-push the
-`screenshots` branch.**
+Run the dev server and `node scripts/screenshots.mjs <dir> [base-url]` with an output directory outside the repository. Attach representative mobile and desktop captures directly to the PR using `gh pr create --attach <file>` or `gh pr comment <number> --attach <file>`. Repeat the flag for additional files. Keep the existing `screenshots` branch as a read-only archive for historical review links. Never delete, rebase or force-push it.
 
 ## Commands
 
@@ -88,7 +84,9 @@ If the code is clear on its own, write no comment.
 
 ## Public pages
 
-The site has three public pages. Home (`/`) includes About, Projects (`/projects`) lists projects, and Writing (`/writing`) lists writing. The 404 fallback, sitemap and EmDash administration are infrastructure. Keep CMS records and development examples outside the public route tree.
+Home (`/`) includes About and featured projects. Projects (`/projects`), Writing (`/writing`) and Essays (`/essays`) list published entries. Writing and Essays share the Writing collection. Checked `is_writing` posts appear in Writing and qualify for Recent writing. The rest appear in Essays. Keep drafts and development examples out of the public listings.
+
+See [the seed guide](seed/README.md) for the distinction between local fixtures and live CMS content.
 
 The sitemap and screenshot script use [the public page list](src/lib/public-pages.mjs). Keep that list aligned with the page files and navigation.
 
