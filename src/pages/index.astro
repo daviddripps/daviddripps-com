@@ -1,8 +1,6 @@
 ---
-import "../ui/styles/home.css";
+import Home from "../ui/layouts/Home.astro";
 import Base from "../ui/layouts/Base.astro";
-import EntryList from "../ui/components/editorial/EntryList.astro";
-import PageTitle from "../ui/components/editorial/PageTitle.astro";
 import { listEntries } from "../lib/editorial";
 
 const [projects, writing] = await Promise.all([
@@ -12,33 +10,6 @@ const [projects, writing] = await Promise.all([
 if (Astro.cache?.enabled) Astro.cache.set({ tags: [...projects.cacheHint.tags, ...writing.cacheHint.tags] });
 ---
 
-<Base title="David Dripps" description="Projects and writing by David Dripps on technology, work, and the things he’s figuring out.">
-	<div class="home">
-		<header>
-			<PageTitle title="Hi, I’m David." />
-			<p>I build things to see how they work. I write to figure out what I think. This is where I share both.</p>
-		</header>
-
-		<section aria-labelledby="projects">
-			<div class="heading">
-				<h2 id="projects">Top projects</h2>
-				<a href="/projects">All projects <span aria-hidden="true">→</span></a>
-			</div>
-			<EntryList entries={projects.rows} level={3} empty="No featured projects yet." />
-		</section>
-
-		<section aria-labelledby="writing">
-			<div class="heading">
-				<h2 id="writing">Recent writing</h2>
-				<a href="/writing">All writing <span aria-hidden="true">→</span></a>
-			</div>
-			<EntryList entries={writing.rows} level={3} empty="No articles published yet." />
-		</section>
-
-		<section aria-labelledby="about">
-			<h2 id="about">About me</h2>
-			<p>I worked in digital marketing for more than a decade before moving into machine learning. These days, I’m interested in how people use AI in their everyday work.</p>
-			<p>I only take on new clients through referrals.</p>
-		</section>
-	</div>
+<Base title="David Dripps — Curious by nature. Builder by trade." description="I’m David Dripps. I build things to see how they work and write to figure out what I think. Here are my projects and notes on technology, business, and AI.">
+	<Home {projects} {writing} />
 </Base>

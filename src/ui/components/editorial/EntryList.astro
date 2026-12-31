@@ -1,20 +1,26 @@
 ---
+import { Image } from "emdash/ui";
+import type { Writing } from "../../../../emdash-env";
+
 interface Entry {
+	image?: Writing["featured_image"];
 	title: string;
 	href: string;
 	description?: string;
 	date?: Date | string | null;
+	showDate?: boolean;
 	readingTime?: string;
 	repository?: string;
 }
 
 interface Props {
 	entries: Entry[];
+	cards?: boolean;
 	level?: 2 | 3;
 	empty?: string;
 }
 
-const { entries, level = 2, empty = "No pieces published yet." } = Astro.props;
+const { entries, cards = false, level = 2, empty = "No pieces published yet." } = Astro.props;
 const Heading = level === 2 ? "h2" : "h3";
 const format = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeZone: "UTC" });
 const rows = entries.map(entry => ({
@@ -24,16 +30,21 @@ const rows = entries.map(entry => ({
 ---
 
 {rows.length ? (
-	<ul role="list">
-		{rows.map(({ title, href, description, date, readingTime, repository }) => (
+	<ul class:list={[{ cards }]} role="list">
+		{rows.map(({ image, title, href, description, date, showDate = true, readingTime, repository }) => (
 			<li>
-				<Heading><a href={href}>{title}</a></Heading>
+				<Heading><a href={href}>
+					{cards && <span class="banner" aria-hidden="true">
+						{image && (image.src || image.id) && <Image image={image} alt="" />}
+					</span>}
+					{title}
+				</a></Heading>
 				{description && <p>{description}</p>}
-				{(date || readingTime || repository) && (
+				{((showDate && date) || (!cards && (readingTime || repository))) && (
 					<div class="metadata">
-						{date && <time datetime={date.toISOString()}>{format.format(date)}</time>}
-						{readingTime && <span>{readingTime}</span>}
-						{repository && <a href={repository} aria-label={`View source for ${title}`}>View source</a>}
+						{showDate && date && <time datetime={date.toISOString()}>{format.format(date)}</time>}
+						{!cards && readingTime && <span>{readingTime}</span>}
+						{!cards && repository && <a href={repository} aria-label={`View source for ${title}`}>View source</a>}
 					</div>
 				)}
 			</li>
@@ -53,4 +64,16 @@ const rows = entries.map(entry => ({
 	.metadata { display: flex; flex-wrap: wrap; gap: var(--spacing-md); }
 	a { text-decoration: none; color: var(--color-text); text-underline-offset: 0.2em; }
 	.metadata a, a:is(:hover, :focus-visible) { text-decoration: underline; }
+	.cards { display: grid; gap: var(--spacing-lg); }
+	@media (min-width: 48rem) { .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+	.cards li { border: none; padding: 0; }
+	.banner {
+		display: block;
+		aspect-ratio: 16 / 9;
+		background: url("/abstract-teal.webp") left center / 180% auto;
+		margin-bottom: var(--spacing-md);
+	}
+	li:nth-child(2) .banner { background-position: center; }
+	li:nth-child(3) .banner { background-position: right center; }
+	.banner :global(img) { width: 100%; height: 100%; object-fit: cover; }
 </style>

@@ -50,3 +50,7 @@ Give the most weight to how much work a library saves on the nine specified patt
 Renders a single EmDash Project or Writing entry with its archive link, title, publication date and rich text. Pass the entry’s `data` and its `section` (`projects` or `writing`). The image and project repository link are optional. An empty body falls back to the excerpt. Tab reaches the archive, source and inline links in reading order. On narrow screens text wraps and code scrolls inside the reading column.
 
 Preview a published entry at `/projects/<slug>` or `/writing/<slug>`. Human review pending before release.
+
+### Home layout (approved by David on 2026-12-31)
+
+Preview at `/`. Pass the two homepage results from `listEntries` as `projects` and `writing` to `src/ui/layouts/Home.astro`. Neither EmDash nor Base provides the homepage composition with a reader introduction, two latest-entry grids and a portrait beside a short biography. Home combines PageTitle and EntryList with its optional `cards` presentation. Cards use EmDash Image or decorative abstract art when no banner is available. Empty sections keep their archive links. Narrow screens stack the cards and portrait. The silhouette reserves space for David’s photo in both themes.

@@ -13,3 +13,41 @@ main .home p { margin-top: 1rem; line-height: 1.65; }
 main .home .heading a { color: var(--color-brand); white-space: nowrap; text-underline-offset: 0.25em; }
 main .home .heading a:is(:hover, :focus-visible) { text-decoration: underline; }
 main .home .heading + ul { margin-top: 1rem; }
+main .home header p { text-wrap: balance; }
+main .home section[aria-labelledby="about"] p { max-width: 68ch; }
+main .home section[aria-labelledby="about"] {
+	display: grid;
+	align-items: center;
+	gap: var(--spacing-lg);
+}
+@media (min-width: 48rem) {
+	main .home section[aria-labelledby="about"] { grid-template-columns: 1fr 2fr; }
+}
+main .home .portrait {
+	background: url("/abstract-teal.webp") center / cover;
+	padding: var(--spacing-lg);
+	max-width: 22rem;
+	width: 100%;
+	justify-self: center;
+}
+main .home .portrait::before {
+	content: "";
+	display: block;
+	aspect-ratio: 4 / 5;
+	background:
+		radial-gradient(circle closest-side at 50% 36%, var(--color-border) 48%, transparent 49%),
+		radial-gradient(ellipse 40% 44% at 50% 98%, var(--color-border) 99%, transparent 100%),
+		var(--color-bg);
+}
+main .home nav { display: flex; gap: var(--spacing-md); flex-wrap: wrap; margin-top: var(--spacing-lg); }
+main .home nav a {
+	display: grid;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	color: var(--color-text);
+}
+main .home nav a:is(:hover, :focus-visible) {
+	background: var(--color-border);
+	border-radius: 50%;
+}
