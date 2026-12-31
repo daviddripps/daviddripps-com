@@ -13,14 +13,14 @@ main .home .heading a { color: var(--color-brand); text-underline-offset: 0.25em
 main .home .heading a:is(:hover, :focus-visible) { text-decoration: underline; }
 main .home .heading + ul { margin-top: 1rem; }
 main .home header p { text-wrap: balance; }
-main .home section[aria-labelledby="about"] p { max-width: 68ch; }
-main .home section[aria-labelledby="about"] {
+main .home section.profile p { max-width: 68ch; }
+main .home section.profile {
 	display: grid;
 	align-items: center;
 	gap: var(--spacing-lg);
 }
 @media (min-width: 48rem) {
-	main .home section[aria-labelledby="about"] { grid-template-columns: 1fr 2fr; }
+	main .home section.profile { grid-template-columns: 1fr 2fr; }
 }
 main .home .portrait {
 	background: var(--article-surface);
