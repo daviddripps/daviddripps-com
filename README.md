@@ -7,6 +7,8 @@
 - **Every new component requires human review and approval before merge or release.** Document its purpose, usage and states. Provide a preview for review. Agents cannot approve their own work.
 - Use semantic tokens. Edit [site.tokens.json](src/ui/tokens/site.tokens.json), run `pnpm run tokens` and include the regenerated CSS. Never hand-edit the generated file.
 
+See the [screenshot workflow](AGENTS.md#review-screenshots) for native GitHub PR attachments and verification.
+
 ## Public pages
 
 Home (`/`) includes About and featured projects. Projects (`/projects`), Writing (`/writing`) and Essays (`/essays`) list published entries. Writing and Essays share the Writing collection. Checked `is_writing` posts appear in Writing and qualify for Recent writing. The rest appear in Essays. Keep drafts and development examples out of the public listings.

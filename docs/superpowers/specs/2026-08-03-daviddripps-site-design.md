@@ -20,7 +20,7 @@ All page copy comes from the blueprint verbatim (it is production copy). Voice: 
 - Full retheme to "Editorial Intelligence."
 - Contact page with HubSpot meetings embed + qualification form.
 - SEO/structured data, robots.txt (all AI crawlers allowed), sitemap.
-- Screenshots of every page pushed to a `screenshots` branch for PR review.
+- Screenshots of each page attached directly to the PR.
 
 **Out of scope:**
 
@@ -120,13 +120,7 @@ All visual changes via token overrides in `src/styles/theme.css` (never `tokens.
 
 ## Screenshot review workflow
 
-So the UI can be reviewed in PRs without running the site:
-
-1. After the pages are built and rendering, capture full-page screenshots of every route (`/`, `/ai-transformation`, `/ai-visibility`, `/approach`, `/insights`, `/about`, `/contact`, `/privacy`, `/terms`) at desktop (1440px) and mobile (390px) widths, light and dark mode, against the local dev server.
-2. Commit them to a dedicated **orphan `screenshots` branch** (so image blobs never bloat `main` history), organized as `<YYYY-MM-DD>-<branch-or-pr>/<route>-<width>-<mode>.png` (e.g. `2026-08-03-initial-build/ai-visibility-1440-light.png`), and push it.
-3. The `screenshots` branch **must never be deleted**. This is recorded in three places: a `README.md` at the root of the `screenshots` branch itself, a note in `AGENTS.md`/`CLAUDE.md` on `main`, and the PR description linking to the screenshots.
-
-The repo is under git on `main`. A **private GitHub repo** is created via the `gh` CLI (David's decision 2026-08-03) as the remote for `main`, feature branches/PRs, and the `screenshots` branch.
+Use the [screenshot workflow](../../../AGENTS.md#review-screenshots) to capture mobile and desktop views, attach them to the PR and verify the saved images.
 
 ## Verification
 
@@ -135,7 +129,7 @@ The repo is under git on `main`. A **private GitHub repo** is created via the `g
 - View-source checks: unique `<title>`/description per page, JSON-LD present and valid (Person/ProfessionalService on all pages; Service, FAQPage, Article where specified), robots.txt and sitemap reachable.
 - Insights listing renders a sensible empty state; creating a draft post in the admin and publishing it renders at `/insights/<slug>` with Article JSON-LD and breadcrumbs.
 - Contact form submits successfully with the new fields; HubSpot embed renders when `HUBSPOT_MEETING_URL` is set and degrades gracefully when unset.
-- Screenshots captured and pushed to the `screenshots` branch.
+- Screenshots attached to the PR and verified.
 - Production build (`astro build`) passes.
 
 ## Launch checklist (manual, post-implementation — for David)

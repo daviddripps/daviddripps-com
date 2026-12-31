@@ -4,8 +4,9 @@ Describe the change and how you verified it.
 
 ## Website UI
 
-For UI changes, attach the review screenshots and list the components reused.
+For UI changes, attach mobile and desktop screenshots directly to this PR and list the components reused.
 
+- [ ] Verified that the native GitHub attachments render in the PR.
 - [ ] Checked the installed EmDash components and reused suitable built-ins.
 - [ ] Pages use shared UI components without custom HTML or inline styles.
 - [ ] Shared design values come from the UI token source in `src/ui/tokens/site.tokens.json`.

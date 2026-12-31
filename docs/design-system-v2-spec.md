@@ -751,8 +751,7 @@ and accessibility, and they are worth doing whichever way you go on colour.
 | **6. Components** | Features grid + icon removal + diptych, phases ledger, pricing rate table, FAQ, header incl. mobile nav, contact layout, insights listing and detail | all blocks, `insights/*`, `contact.astro`, `Base.astro` | Follows 3–5 |
 | **7. Content follow-ups** | Remove "Home" from the primary menu, distinguish pull quote from aside, hero credential line, replace the hero portrait, retire the unused `icon` field and the 16 Phosphor glyphs | `seed/seed.json`, admin content, `plugins/marketing-blocks` | No |
 
-Each phase should end with `node scripts/screenshots.mjs <dir>` committed to the `screenshots`
-branch and linked from the PR, per the project's UI-review rule.
+For UI review, follow the [native attachment workflow](../AGENTS.md#review-screenshots).
 
 ---
 

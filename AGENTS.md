@@ -9,7 +9,13 @@ This is an EmDash site -- a CMS built on Astro with a full admin UI.
 
 ## Review screenshots
 
-Run the dev server and `node scripts/screenshots.mjs <dir> [base-url]` with an output directory outside the repository. Attach representative mobile and desktop captures directly to the PR using `gh pr create --attach <file>` or `gh pr comment <number> --attach <file>`. Repeat the flag for additional files. Keep the existing `screenshots` branch as a read-only archive for historical review links. Never delete, rebase or force-push it.
+Capture UI changes outside the repository and attach images directly to the GitHub PR. Never commit screenshots or create a branch for them.
+
+1. Start the dev server. Run `shots=$(mktemp -d)` and `node scripts/screenshots.mjs "$shots" http://localhost:4321` using the actual server URL. Inspect desktop and mobile in both themes. Check for private data and capture any affected detail pages separately.
+2. Use GitHub CLI with push access. Pass `--attach` once per image to `gh pr create`, `gh pr edit` or `gh pr comment`. For example, `gh pr comment "$pr" --body 'Homepage review' --attach "$shots/home-1440-light.png#Desktop homepage" --attach "$shots/home-390-dark.png#Mobile homepage"`. If a wrapper lacks this flag, use `gh` directly.
+3. Reopen the saved description or comment. Confirm that each image renders from a native GitHub attachment URL and that no local paths remain. Keep the local captures until verified. Check existing attachments before retrying to avoid duplicates.
+
+See [GitHub’s attachment documentation](https://docs.github.com/en/github-cli/github-cli/attaching-files-with-github-cli).
 
 ## Commands
 
