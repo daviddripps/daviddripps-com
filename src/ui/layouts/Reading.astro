@@ -1,0 +1,17 @@
+---
+import type { ComponentProps } from "astro/types";
+import Base from "./Base.astro";
+
+type Props = Pick<ComponentProps<typeof Base>, "title" | "description" | "image">;
+---
+
+<Base {...Astro.props}>
+	<div class="reading"><slot /></div>
+</Base>
+
+<style>
+	.reading {
+		max-width: var(--layout-reading);
+		margin-inline: auto;
+	}
+</style>

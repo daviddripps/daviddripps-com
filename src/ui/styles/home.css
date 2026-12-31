@@ -1,6 +1,4 @@
 main .home {
-	max-width: var(--max-width);
-	margin-inline: auto;
 	padding: clamp(2.5rem, 6vw, 5rem) var(--spacing-lg);
 }
 main .home header { padding-bottom: clamp(2rem, 5vw, 3.5rem); }

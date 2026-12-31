@@ -1,7 +1,6 @@
 ---
+import EditorialDetail from "../../ui/templates/EditorialDetail.astro";
 import { getEmDashEntry } from "emdash";
-import Base from "../../ui/layouts/Base.astro";
-import EditorialEntry from "../../ui/components/editorial/EditorialEntry.astro";
 
 import { postSection } from "../../lib/editorial";
 
@@ -17,6 +16,4 @@ const canonicalSection = postSection(entry.data);
 if (section !== canonicalSection) return Astro.redirect(`/${canonicalSection}/${entry.id}`, 302);
 ---
 
-<Base article title={entry.data.title + " — David Dripps"} description={entry.data.excerpt || entry.data.title} image={entry.data.featured_image?.src}>
-	<EditorialEntry data={entry.data} section={canonicalSection} project={entry.references?.project.entries[0]} />
-</Base>
+<EditorialDetail data={entry.data} section={canonicalSection} project={entry.references?.project.entries[0]} />

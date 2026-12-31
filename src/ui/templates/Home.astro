@@ -1,0 +1,45 @@
+---
+import "../styles/home.css";
+import Base from "../layouts/Base.astro";
+import EntryList from "../components/editorial/EntryList.astro";
+import PageTitle from "../components/editorial/PageTitle.astro";
+import type { listEntries } from "../../lib/editorial";
+
+type Listing = Awaited<ReturnType<typeof listEntries>>;
+interface Props {
+	projects: Listing;
+	writing: Listing;
+}
+const { projects, writing } = Astro.props;
+---
+
+<Base title="David Dripps" description="Projects and writing by David Dripps on technology, work, and the things he’s figuring out.">
+	<div class="home">
+		<header>
+			<PageTitle title="Hi, I’m David." />
+			<p>I build things to see how they work. I write to figure out what I think. This is where I share both.</p>
+		</header>
+
+		<section aria-labelledby="projects">
+			<div class="heading">
+				<h2 id="projects">Top projects</h2>
+				<a href="/projects">All projects <span aria-hidden="true">→</span></a>
+			</div>
+			<EntryList entries={projects.rows} level={3} empty="No featured projects yet." />
+		</section>
+
+		<section aria-labelledby="writing">
+			<div class="heading">
+				<h2 id="writing">Recent writing</h2>
+				<a href="/writing">All writing <span aria-hidden="true">→</span></a>
+			</div>
+			<EntryList entries={writing.rows} level={3} empty="No articles published yet." />
+		</section>
+
+		<section aria-labelledby="about">
+			<h2 id="about">About me</h2>
+			<p>I worked in digital marketing for more than a decade before moving into machine learning. These days, I’m interested in how people use AI in their everyday work.</p>
+			<p>I only take on new clients through referrals.</p>
+		</section>
+	</div>
+</Base>

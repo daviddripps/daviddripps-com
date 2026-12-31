@@ -50,3 +50,14 @@ Give the most weight to how much work a library saves on the nine specified patt
 Renders a single EmDash Project or Writing entry with its archive link, title, publication date and rich text. Pass the entry’s `data` and its `section` (`projects` or `writing`). The image and project repository link are optional. An empty body falls back to the excerpt. Tab reaches the archive, source and inline links in reading order. On narrow screens text wraps and code scrolls inside the reading column.
 
 Preview a published entry at `/projects/<slug>` or `/writing/<slug>`. Human review pending before release.
+
+### Page layouts and templates
+
+Astro routes fetch live EmDash records, forward cache tags and handle redirects and status codes. EmDash supplies content renderers but does not choose the site’s page width. Templates in `src/ui/templates` compose the shared UI and select the layout.
+
+- `Base` provides the default 1200px maximum for main content and navigation. The archive option controls spacing only. Home takes project and writing listings, ProjectIndex takes project rows, and NotFound supplies recovery links.
+- `EditorialIndex` takes a writing or essays section and entry rows. Preview at /writing and /essays. Both use the same illustrated heading, list and section-specific empty message.
+- `ProjectDetail` takes a project and related articles. It keeps the default width. `EditorialDetail` takes a writing record, canonical section and optional project. It uses `Reading`, which wraps the page content in a centered 720px column inside Base. Both delegate body rendering to EditorialEntry.
+- Both widths include the page gutters and shrink to the viewport on mobile. Layouts add no keyboard controls. Tab follows the existing navigation, content links and recovery links in document order.
+
+Review the homepage, indexes, detail pages and 404 in both themes at desktop and mobile sizes before approving the templates.

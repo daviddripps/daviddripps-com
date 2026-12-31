@@ -1,0 +1,22 @@
+---
+import type { ComponentProps } from "astro/types";
+import Base from "../layouts/Base.astro";
+import EntryList from "../components/editorial/EntryList.astro";
+import PageTitle from "../components/editorial/PageTitle.astro";
+
+interface Props {
+	section: "writing" | "essays";
+	entries: ComponentProps<typeof EntryList>["entries"];
+}
+
+const { section, entries } = Astro.props;
+const { title, description, empty } = {
+	writing: { title: "Writing", description: "Professional writing by David Dripps.", empty: "No articles published yet." },
+	essays: { title: "Essays", description: "Personal essays by David Dripps.", empty: "No essays published yet." },
+}[section];
+---
+
+<Base archive title={title + " — David Dripps"} {description}>
+	<PageTitle {title} art="abstract" />
+	<EntryList {entries} {empty} />
+</Base>

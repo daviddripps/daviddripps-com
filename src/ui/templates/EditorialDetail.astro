@@ -1,0 +1,18 @@
+---
+import type { ContentEntry } from "emdash";
+import type { Project, Writing } from "../../../emdash-env";
+import Reading from "../layouts/Reading.astro";
+import EditorialEntry from "../components/editorial/EditorialEntry.astro";
+
+interface Props {
+	data: Writing;
+	section: "writing" | "essays";
+	project?: ContentEntry<Project>;
+}
+
+const { data } = Astro.props;
+---
+
+<Reading title={data.title + " — David Dripps"} description={data.excerpt || data.title} image={data.featured_image?.src}>
+	<EditorialEntry {...Astro.props} />
+</Reading>

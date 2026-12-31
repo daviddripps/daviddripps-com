@@ -13,7 +13,7 @@
 
 main h1.article-art,
 main h1.abstract-art,
-main.interior h1:not(.page-title) {
+main .not-found h1 {
 	background: linear-gradient(90deg, rgb(0 31 30 / 52%), rgb(0 25 26 / 44%) 65%, rgb(0 22 22 / 32%)),
 		var(--title-surface) url("/abstract-teal.webp") 42% center / cover no-repeat;
 	color: var(--color-on-brand);

@@ -488,14 +488,14 @@
       "unit": "rem"
     }
   },
-  "max-width": {
+  "layout-reading": {
     "$type": "dimension",
     "$value": {
       "value": 720,
       "unit": "px"
     }
   },
-  "wide-width": {
+  "layout-default": {
     "$type": "dimension",
     "$value": {
       "value": 1200,

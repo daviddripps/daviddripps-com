@@ -1,15 +1,9 @@
 ---
 import { listEntries } from "../lib/editorial";
-import EntryList from "../ui/components/editorial/EntryList.astro";
-import Base from "../ui/layouts/Base.astro";
-import PageTitle from "../ui/components/editorial/PageTitle.astro";
+import EditorialIndex from "../ui/templates/EditorialIndex.astro";
 
-const { rows: writing, cacheHint } = await listEntries("writing");
+const { rows, cacheHint } = await listEntries("writing");
 if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 ---
 
-<Base archive title="Writing — David Dripps" description="Professional writing by David Dripps.">
-	<PageTitle title="The man who thinks without writing does neither." art="abstract" />
-	<h2>Writing</h2>
-	<EntryList entries={writing} level={3} empty="No articles published yet." />
-</Base>
+<EditorialIndex section="writing" entries={rows} />

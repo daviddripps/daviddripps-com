@@ -9,7 +9,6 @@ import "../tokens/generated.css";
 import "../styles/theme.css";
 
 interface Props {
-	article?: boolean;
 	archive?: boolean;
 	title?: string;
 	description?: string;
@@ -104,7 +103,7 @@ const jsonLd = {
 		</script>
 	</head>
 	<body>
-		<header class:list={["site-header", { archive: Astro.props.archive }]}>
+		<header class="site-header">
 			<div class="nav">
 				<a href="/" class="site-logo" aria-current={Astro.url.pathname === "/" ? "page" : undefined}>{siteTitle}</a>
 				<nav class="nav-links" aria-label="Main">
@@ -113,7 +112,7 @@ const jsonLd = {
 			</div>
 		</header>
 
-		<main class:list={{ archive: Astro.props.archive, interior: !Astro.props.article && Astro.url.pathname !== "/" }}>
+		<main class:list={{ archive: Astro.props.archive }}>
 			<slot />
 		</main>
 
@@ -213,7 +212,7 @@ const jsonLd = {
 
 				/* Utility classes */
 				.container {
-					max-width: var(--wide-width);
+					max-width: var(--layout-default);
 					margin: 0 auto;
 					padding: 0 var(--spacing-lg);
 				}
@@ -277,12 +276,8 @@ const jsonLd = {
 		</style>
 
 		<style>
-			.archive {
-				--content-width: var(--wide-width);
-			}
-
 			.nav {
-				max-width: var(--content-width, var(--max-width));
+				max-width: var(--layout-default);
 				margin: 0 auto;
 				padding: var(--spacing-md) var(--spacing-lg);
 				display: flex;
@@ -328,12 +323,12 @@ const jsonLd = {
 
 			main {
 				flex: 1;
+				width: 100%;
+				max-width: var(--layout-default);
+				margin-inline: auto;
 			}
 
 			main.archive {
-				width: 100%;
-				max-width: var(--content-width);
-				margin-inline: auto;
 				padding: var(--spacing-xl) var(--spacing-lg);
 			}
 
