@@ -70,11 +70,10 @@ The route fetches the record and the template passes its media object to PageTit
 
 ### Home layout (approved by David on 2026-12-31)
 
-Edit **Pages → Home** in EmDash. Keep the slug `home` and publish changes to update `/`. The fields labeled **Home ·** belong to this page. Other records in the shared Pages collection can leave them blank.
+Edit **Pages → Home → Layout** and keep the slug `home`. The existing page holds four ordered [EmDash blocks](https://docs.emdashcms.com/guides/blocks/). Layout is optional. Other Pages records have no blocks by default and their archive routes continue to use Page artwork.
 
-- Headline and Introduction control the opening text. The SEO panel controls the browser title and description. If blank, these fall back to the headline and introduction.
-- Projects and Writing each have a heading, archive link label and empty message. Blank section headings fall back to Projects, Writing and About. Clear a link label to hide its link. Edit the cards in their source collections. Each section shows up to three recent published entries, with essays excluded from Writing.
-- Biography supports rich text. Profile photo uses EmDash Media and its alt text. The existing silhouette appears until you select a photo.
-- Clear a social URL to hide its icon. The four links use HTTP or HTTPS.
+- **Introduction** controls the heading and introduction. The SEO panel overrides the browser title and description.
+- **Recent projects** and **Recent writing** control their respective headings, archive labels and empty messages. Each list shows up to three recent published entries from its collection. Writing excludes essays.
+- **Profile** contains the heading, rich biography, photo and social links. Without a photo the silhouette remains. Clear a social URL to hide its icon.
 
-The older Content and Page artwork fields are preserved but do not render on the homepage. The route passes the Home record and both listings to `src/ui/templates/Home.astro` and combines their cache tags. Narrow screens stack the cards and portrait.
+The template renders the blocks in editor order and supplies the live entry lists. The route combines the three cache hints. The older Content and Page artwork fields are preserved and unused on Home.
