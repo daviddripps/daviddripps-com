@@ -22,7 +22,22 @@
 			"fields": [
 				{ "slug": "title", "label": "Title", "type": "string", "required": true },
 				{ "slug": "content", "label": "Content", "type": "portableText" },
-				{ "slug": "featured_image", "label": "Page artwork", "type": "image" }
+				{ "slug": "featured_image", "label": "Page artwork", "type": "image" },
+				{ "slug": "home_headline", "label": "Home · Headline", "type": "string" },
+				{ "slug": "home_intro", "label": "Home · Introduction", "type": "text" },
+				{ "slug": "projects_heading", "label": "Home · Projects heading", "type": "string" },
+				{ "slug": "projects_link_label", "label": "Home · Projects link label", "type": "string" },
+				{ "slug": "projects_empty", "label": "Home · Projects empty message", "type": "string" },
+				{ "slug": "writing_heading", "label": "Home · Writing heading", "type": "string" },
+				{ "slug": "writing_link_label", "label": "Home · Writing link label", "type": "string" },
+				{ "slug": "writing_empty", "label": "Home · Writing empty message", "type": "string" },
+				{ "slug": "about_heading", "label": "Home · Biography heading", "type": "string" },
+				{ "slug": "biography", "label": "Home · Biography", "type": "portableText" },
+				{ "slug": "portrait", "label": "Home · Profile photo", "type": "image" },
+				{ "slug": "x_url", "label": "Home · X URL", "type": "url" },
+				{ "slug": "youtube_url", "label": "Home · YouTube URL", "type": "url" },
+				{ "slug": "instagram_url", "label": "Home · Instagram URL", "type": "url" },
+				{ "slug": "linkedin_url", "label": "Home · LinkedIn URL", "type": "url" }
 			]
 		},
 		{
@@ -132,30 +147,71 @@
 				"status": "published",
 				"data": {
 					"title": "Home",
-					"content": [
+					"home_headline": "Be curious. Keep learning.",
+					"home_intro": "I build things to see how they work. I write to figure out what I think.",
+					"projects_heading": "Projects",
+					"projects_link_label": "All projects",
+					"projects_empty": "No published projects yet.",
+					"writing_heading": "Writing",
+					"writing_link_label": "All writing",
+					"writing_empty": "No articles published yet.",
+					"about_heading": "Hi, I’m David.",
+					"biography": [
 						{
 							"_type": "block",
-							"_key": "cred-1",
+							"_key": "bio0",
 							"style": "normal",
+							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"text": "I spent nine years at Meta working on core technologies that power the internet. I have built and applied machine learning systems for more than a decade. And I own a seven-figure digital marketing agency with a 27-year operating history."
+									"_key": "s00",
+									"marks": [],
+									"text": "I’m curious by nature, a builder by trade, and a tinkerer at heart."
 								}
 							]
 						},
 						{
 							"_type": "block",
-							"_key": "cred-2",
+							"_key": "bio1",
 							"style": "normal",
+							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"text": "That combination matters. AI transformation cannot be separated from people, process, software, economics, and adoption. AI visibility cannot be separated from technical SEO, content, authority, reputation, and the way information moves across the web."
+									"_key": "s10",
+									"marks": [],
+									"text": "My friend Chu Shin calls me a truth seeker and a tinkerer. Sometimes I go looking for the original source, and sometimes I clear my afternoon to see if I can build the thing myself."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "bio2",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s20",
+									"marks": [],
+									"text": "I love helping entrepreneurs improve their businesses with technology. "
+								},
+								{
+									"_type": "span",
+									"_key": "s21",
+									"marks": [
+										"strong"
+									],
+									"text": "I only take calls, clients, and projects through referrals."
 								}
 							]
 						}
-					]
+					],
+					"x_url": "https://x.com/daviddripps",
+					"youtube_url": "https://www.youtube.com/daviddripps",
+					"instagram_url": "https://www.instagram.com/daviddripps",
+					"linkedin_url": "https://www.linkedin.com/in/ddripps/"
 				}
 			},
 			{

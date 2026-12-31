@@ -1,4 +1,7 @@
 ---
+import { getContentSeo, type ContentEntry } from "emdash";
+import { Image, PortableText } from "emdash/ui";
+import type { Page } from "../../../emdash-env";
 import "../styles/home.css";
 import Base from "../layouts/Base.astro";
 import EntryList from "../components/editorial/EntryList.astro";
@@ -6,54 +9,72 @@ import PageTitle from "../components/editorial/PageTitle.astro";
 import type { listEntries } from "../../lib/editorial";
 
 type Collection = Awaited<ReturnType<typeof listEntries>>;
-interface Props { projects: Collection; writing: Collection }
-const { projects, writing } = Astro.props;
+interface Props {
+	entry: ContentEntry<Page>;
+	projects: Collection;
+	writing: Collection;
+}
+
+const { entry, projects, writing } = Astro.props;
+const { data, edit } = entry;
+const seo = getContentSeo(entry);
+const headline = data.home_headline?.trim() || data.title;
+const profiles = [
+	{ name: "X", url: data.x_url, field: "x_url" },
+	{ name: "YouTube", url: data.youtube_url, field: "youtube_url" },
+	{ name: "Instagram", url: data.instagram_url, field: "instagram_url" },
+	{ name: "LinkedIn", url: data.linkedin_url, field: "linkedin_url" },
+].filter(profile => profile.url && /^https?:\/\//i.test(profile.url));
 ---
 
-<Base title="David Dripps — Curious by nature. Builder by trade." description="I’m David Dripps. I build things to see how they work and write to figure out what I think. Here are my projects and notes on technology, business, and AI.">
+<Base title={seo?.title || headline} description={seo?.description || data.home_intro}>
 	<div class="home">
 		<header>
-			<PageTitle title="Be curious. Keep learning." />
-			<p>I build things to see how they work. I write to figure out what I think.</p>
+			<PageTitle title={headline} edit={edit.home_headline} />
+			{data.home_intro && <p {...edit.home_intro}>{data.home_intro}</p>}
 		</header>
 
 		<section aria-labelledby="projects">
 			<div class="heading">
-				<h2 id="projects">Projects</h2>
-				<a href="/projects">All projects <span aria-hidden="true">→</span></a>
+				<h2 id="projects" {...edit.projects_heading}>{data.projects_heading?.trim() || "Projects"}</h2>
+				{data.projects_link_label?.trim() && (
+					<a href="/projects"><span {...edit.projects_link_label}>{data.projects_link_label}</span> <span aria-hidden="true">→</span></a>
+				)}
 			</div>
-			<EntryList cards entries={projects.rows} level={3} empty="No published projects yet." />
+			<EntryList cards entries={projects.rows} level={3} empty={data.projects_empty} />
 		</section>
 
 		<section aria-labelledby="writing">
 			<div class="heading">
-				<h2 id="writing">Writing</h2>
-				<a href="/writing">All writing <span aria-hidden="true">→</span></a>
+				<h2 id="writing" {...edit.writing_heading}>{data.writing_heading?.trim() || "Writing"}</h2>
+				{data.writing_link_label?.trim() && (
+					<a href="/writing"><span {...edit.writing_link_label}>{data.writing_link_label}</span> <span aria-hidden="true">→</span></a>
+				)}
 			</div>
-			<EntryList cards entries={writing.rows} level={3} empty="No articles published yet." />
+			<EntryList cards entries={writing.rows} level={3} empty={data.writing_empty} />
 		</section>
 
 		<section aria-labelledby="about">
-			<div class="portrait" aria-hidden="true"></div>
+			<div class:list={["portrait", { placeholder: !data.portrait }]} {...edit.portrait}>
+				{data.portrait && <Image image={data.portrait} alt={data.portrait.alt ?? ""} />}
+			</div>
 			<div>
-				<h2 id="about">Hi, I’m David.</h2>
-				<p>I’m curious by nature, a builder by trade, and a tinkerer at heart.</p>
-				<p>My friend Chu Shin calls me a truth seeker and a tinkerer. Sometimes I go looking for the original source, and sometimes I clear my afternoon to see if I can build the thing myself.</p>
-				<p>I love helping entrepreneurs improve their businesses with technology. <strong>I only take calls, clients, and projects through referrals.</strong></p>
-				<nav aria-label="Social profiles">
-					<a href="https://x.com/daviddripps" aria-label="X" title="X">
-						<svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M2 2h6.3l5.1 6.9L19.4 2H22l-7.4 8.5L22.8 22h-6.3l-5.6-7.7L4.2 22H1.6l8.1-9.3zM5.3 3.7l12.1 16.6h2L7.4 3.7z" fill-rule="evenodd"/></svg>
-					</a>
-					<a href="https://www.youtube.com/daviddripps" aria-label="YouTube" title="YouTube">
-						<svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path fill-rule="evenodd" d="M12 4C2 4 1 4 1 12s1 8 11 8 11 0 11-8S22 4 12 4ZM10 8.5v7l6-3.5Z"/></svg>
-					</a>
-					<a href="https://www.instagram.com/daviddripps" aria-label="Instagram" title="Instagram">
-						<svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></g><circle cx="17.5" cy="6.5" r="1.2"/></svg>
-					</a>
-					<a href="https://www.linkedin.com/in/ddripps/" aria-label="LinkedIn" title="LinkedIn">
-						<svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><rect x="2" y="2" width="20" height="20" rx="2"/><g fill="var(--color-bg)"><circle cx="6.7" cy="7" r="1.65"/><path d="M5.2 10h3v9h-3zm5 0H13v1.2c1.8-2.6 6-2 6 2.5V19h-3v-5c0-2.5-2.8-2.3-2.8 0v5h-3z"/></g></svg>
-					</a>
-				</nav>
+				<h2 id="about" {...edit.about_heading}>{data.about_heading?.trim() || "About"}</h2>
+				{data.biography && data.biography.length > 0 && (
+					<div {...edit.biography}><PortableText value={data.biography} /></div>
+				)}
+				{profiles.length > 0 && (
+					<nav aria-label="Social profiles">
+						{profiles.map(({ name, url, field }) => (
+							<a href={url} aria-label={name} title={name} {...edit[field]}>
+								{name === "X" && <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M2 2h6.3l5.1 6.9L19.4 2H22l-7.4 8.5L22.8 22h-6.3l-5.6-7.7L4.2 22H1.6l8.1-9.3zM5.3 3.7l12.1 16.6h2L7.4 3.7z" fill-rule="evenodd"/></svg>}
+								{name === "YouTube" && <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path fill-rule="evenodd" d="M12 4C2 4 1 4 1 12s1 8 11 8 11 0 11-8S22 4 12 4ZM10 8.5v7l6-3.5Z"/></svg>}
+								{name === "Instagram" && <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></g><circle cx="17.5" cy="6.5" r="1.2"/></svg>}
+								{name === "LinkedIn" && <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><rect x="2" y="2" width="20" height="20" rx="2"/><g fill="var(--color-bg)"><circle cx="6.7" cy="7" r="1.65"/><path d="M5.2 10h3v9h-3zm5 0H13v1.2c1.8-2.6 6-2 6 2.5V19h-3v-5c0-2.5-2.8-2.3-2.8 0v5h-3z"/></g></svg>}
+							</a>
+						))}
+					</nav>
+				)}
 			</div>
 		</section>
 	</div>

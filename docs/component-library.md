@@ -55,7 +55,7 @@ Preview a published entry at `/projects/<slug>` or `/writing/<slug>`. Human revi
 
 Astro routes fetch live EmDash records, forward cache tags and handle redirects and status codes. EmDash supplies content renderers but does not choose the site’s page width. Templates in `src/ui/templates` compose the shared UI and select the layout.
 
-- `Base` provides the default 1200px maximum for main content and navigation. The archive option controls spacing only. Home takes project and writing listings, ProjectIndex takes project rows, and NotFound supplies recovery links.
+- `Base` provides the default 1200px maximum for main content and navigation. The archive option controls spacing only. Home takes the Home page entry plus project and writing listings, ProjectIndex takes project rows, and NotFound supplies recovery links.
 - `EditorialIndex` takes a writing or essays section and entry rows. Preview at /writing and /essays. Both use the same illustrated heading, list and section-specific empty message.
 - `ProjectDetail` takes a project and related articles. It keeps the default width. `EditorialDetail` takes a writing record, canonical section and optional project. It uses `Reading`, which wraps the page content in a centered 720px column inside Base. Both delegate body rendering to EditorialEntry.
 - Both widths include the page gutters and shrink to the viewport on mobile. Layouts add no keyboard controls. Tab follows the existing navigation, content links and recovery links in document order.
@@ -70,4 +70,11 @@ The route fetches the record and the template passes its media object to PageTit
 
 ### Home layout (approved by David on 2026-12-31)
 
-Preview at `/`. Pass the two homepage results from `listEntries` as `projects` and `writing` to `src/ui/templates/Home.astro`. Neither EmDash nor Base provides the homepage composition with a reader introduction, two latest-entry grids and a portrait beside a short biography. Home combines PageTitle and EntryList with its optional `cards` presentation. Cards use EmDash Image or a solid background when no banner is available. Empty sections keep their archive links. Narrow screens stack the cards and portrait. The silhouette reserves space for David’s photo in both themes.
+Edit **Pages → Home** in EmDash. Keep the slug `home` and publish changes to update `/`. The fields labeled **Home ·** belong to this page. Other records in the shared Pages collection can leave them blank.
+
+- Headline and Introduction control the opening text. The SEO panel controls the browser title and description. If blank, these fall back to the headline and introduction.
+- Projects and Writing each have a heading, archive link label and empty message. Blank section headings fall back to Projects, Writing and About. Clear a link label to hide its link. Edit the cards in their source collections. Each section shows up to three recent published entries, with essays excluded from Writing.
+- Biography supports rich text. Profile photo uses EmDash Media and its alt text. The existing silhouette appears until you select a photo.
+- Clear a social URL to hide its icon. The four links use HTTP or HTTPS.
+
+The older Content and Page artwork fields are preserved but do not render on the homepage. The route passes the Home record and both listings to `src/ui/templates/Home.astro` and combines their cache tags. Narrow screens stack the cards and portrait.
