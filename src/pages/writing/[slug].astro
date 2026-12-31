@@ -1,0 +1,16 @@
+---
+import { getEmDashEntry } from "emdash";
+import Base from "../../ui/layouts/Base.astro";
+import EditorialEntry from "../../ui/components/editorial/EditorialEntry.astro";
+
+const { entry, error, cacheHint } = await getEmDashEntry("writing", Astro.params.slug!, {
+	references: { project: true },
+});
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+if (error && error.name !== "LiveEntryNotFoundError") throw error;
+if (!entry) { return new Response(null, { status: 404 }); }
+---
+
+<Base article title={entry.data.title + " — David Dripps"} description={entry.data.excerpt || entry.data.title} image={entry.data.featured_image?.src}>
+	<EditorialEntry data={entry.data} section="writing" project={entry.references?.project.entries[0]} />
+</Base>

@@ -10,6 +10,9 @@
 		"title": "David Dripps",
 		"tagline": "Helping companies operate, compete, and get found in an AI-first world."
 	},
+	"relations": [
+		{ "slug": "writing_project", "parentCollection": "writing", "childCollection": "projects", "parentLabel": "Writing", "childLabel": "Project", "maxChildrenPerParent": 1 }
+	],
 	"collections": [
 		{
 			"slug": "pages",
@@ -19,6 +22,34 @@
 			"fields": [
 				{ "slug": "title", "label": "Title", "type": "string", "required": true },
 				{ "slug": "content", "label": "Content", "type": "portableText" }
+			]
+		},
+		{
+			"slug": "projects",
+			"label": "Projects",
+			"labelSingular": "Project",
+			"supports": ["drafts", "revisions", "seo", "search"],
+			"fields": [
+				{ "slug": "title", "label": "Title", "type": "string", "required": true, "searchable": true },
+				{ "slug": "articles", "label": "Related writing", "type": "reference", "validation": { "relation": "writing_project", "multiple": true } },
+				{ "slug": "featured", "label": "Show in Top projects", "type": "boolean" },
+				{ "slug": "repository", "label": "Repository URL", "type": "url" },
+				{ "slug": "excerpt", "label": "Excerpt", "type": "text", "searchable": true },
+				{ "slug": "content", "label": "Content", "type": "portableText", "searchable": true },
+				{ "slug": "featured_image", "label": "Featured Image", "type": "image" }
+			]
+		},
+		{
+			"slug": "writing",
+			"label": "Writing",
+			"labelSingular": "Post",
+			"supports": ["drafts", "revisions", "seo", "search"],
+			"fields": [
+				{ "slug": "title", "label": "Title", "type": "string", "required": true, "searchable": true },
+				{ "slug": "project", "label": "Project", "type": "reference", "validation": { "relation": "writing_project", "multiple": false } },
+				{ "slug": "excerpt", "label": "Excerpt", "type": "text", "searchable": true },
+				{ "slug": "content", "label": "Content", "type": "portableText", "searchable": true },
+				{ "slug": "featured_image", "label": "Featured Image", "type": "image" }
 			]
 		},
 		{
@@ -97,57 +128,6 @@
 					"title": "Home",
 					"content": [
 						{
-							"_type": "marketing.hero",
-							"_key": "hero",
-							"eyebrow": "AI transformation + AI visibility",
-							"headline": "Your company needs two AI strategies.",
-							"subheadline": "One changes how your business works. The other changes how customers find and understand it. I help companies do both—without the hype.",
-							"primaryCtaLabel": "Book a conversation",
-							"primaryCtaUrl": "/contact",
-							"secondaryCtaLabel": "See the two strategies",
-							"secondaryCtaUrl": "#two-strategies"
-						},
-						{
-							"_type": "marketing.features",
-							"_key": "two-strategies",
-							"anchor": "two-strategies",
-							"headline": "The two strategies",
-							"features": [
-								{
-									"icon": "users",
-									"title": "Operate better with AI",
-									"description": "Turn AI from a collection of tools into a practical operating capability. Start with people, prove value in real workflows, build the infrastructure, and train the organization to keep improving without permanent dependence on consultants."
-								},
-								{
-									"icon": "globe",
-									"title": "Get found and represented by AI",
-									"description": "Make sure search engines and generative systems can discover, understand, trust, and cite your business. AEO creates the foundation. GEO expands your presence, trust, and authority across the broader information ecosystem."
-								}
-							]
-						},
-						{
-							"_type": "marketing.features",
-							"_key": "point-of-view",
-							"headline": "AI is a huge platform shift. It is not magic, and it is not the end of work.",
-							"features": [
-								{
-									"icon": "users",
-									"title": "Jobs will change",
-									"description": "Some roles will disappear. More will be redesigned, and entirely new categories of work will emerge—just as they did with computers, the internet, and mobile."
-								},
-								{
-									"icon": "zap",
-									"title": "The mystery will fade",
-									"description": "As people understand the technology, AI will feel less intimidating and more like infrastructure: enormously important, increasingly ordinary."
-								},
-								{
-									"icon": "check",
-									"title": "Adoption is the real work",
-									"description": "Buying tools is easy. Helping people trust them, use them well, and redesign the organization around them is where value is created."
-								}
-							]
-						},
-						{
 							"_type": "block",
 							"_key": "cred-1",
 							"style": "normal",
@@ -168,37 +148,6 @@
 									"text": "That combination matters. AI transformation cannot be separated from people, process, software, economics, and adoption. AI visibility cannot be separated from technical SEO, content, authority, reputation, and the way information moves across the web."
 								}
 							]
-						},
-						{
-							"_type": "marketing.faq",
-							"_key": "faq",
-							"headline": "Questions worth asking",
-							"items": [
-								{
-									"question": "What is the difference between AEO and GEO?",
-									"answer": "AEO—answer engine optimization—is the technical and content foundation: making sure AI systems can access your site, understand what you do, and find answer-ready pages that match real customer questions. GEO—generative engine optimization—is the larger system built on that foundation: presence, trust, and authority across the broader information ecosystem, so generative systems understand why they should recommend you, not just that you exist."
-								},
-								{
-									"question": "What does an AI transformation consultant do?",
-									"answer": "I help companies turn AI from a collection of tools into a practical operating capability: building workforce confidence, implementing real workflows with a champion cohort, creating executive dashboards for cost and productivity, and training internal owners so the capability keeps improving after the consultants leave."
-								},
-								{
-									"question": "Why do AI transformation programs fail?",
-									"answer": "Because they start with tools instead of people. You cannot mandate curiosity, trust, or meaningful adoption from the executive floor. Programs that skip firsthand evidence—real problems solved by trusted peers—produce shelfware and quiet resistance instead of adoption."
-								},
-								{
-									"question": "How do companies get found in ChatGPT?",
-									"answer": "Start by allowing OAI-SearchBot so ChatGPT search can crawl your site, then make the site technically accessible and answer-ready. Beyond your own site, generative systems weigh what the rest of the web says: consistent entity information, authoritative profiles, reviews, and credible third-party references. Inclusion can never be guaranteed—but discoverability, clarity, and authority can be built deliberately."
-								}
-							]
-						},
-						{
-							"_type": "marketing.cta",
-							"_key": "cta",
-							"headline": "Book a conversation.",
-							"body": "A 30-minute fit and framing call. No long assessment between you and the calendar—direct access is part of the offer.",
-							"ctaLabel": "Book a conversation",
-							"ctaUrl": "/contact"
 						}
 					]
 				}
@@ -211,20 +160,15 @@
 					"title": "AI Transformation",
 					"content": [
 						{
-							"_type": "marketing.hero",
-							"_key": "hero",
-							"eyebrow": "AI Transformation",
-							"headline": "AI transformation fails when people do not trust the transformation.",
-							"subheadline": "The tools matter. Adoption matters more. I help companies build confidence, prove value in real work, and create an internal capability that keeps improving after the consultants leave.",
-							"primaryCtaLabel": "Book a conversation",
-							"primaryCtaUrl": "/contact",
-							"centered": true
-						},
-						{
 							"_type": "block",
 							"_key": "idea-h",
 							"style": "h2",
-							"children": [{ "_type": "span", "text": "Start with people. Then build the system around them." }]
+							"children": [
+								{
+									"_type": "span",
+									"text": "Start with people. Then build the system around them."
+								}
+							]
 						},
 						{
 							"_type": "block",
@@ -247,204 +191,6 @@
 									"text": "The goal is not to make your company dependent on an outside AI team. The goal is to teach your people how to run the playbook themselves."
 								}
 							]
-						},
-						{
-							"_type": "marketing.phases",
-							"_key": "phases",
-							"headline": "The program",
-							"phases": [
-								{
-									"label": "Phase 1",
-									"title": "Mobilize the people",
-									"duration": "About 60 days",
-									"items": "Workforce readiness and confidence baseline\nInternal champion cohort across one or two organizations\nOne or two fully implemented workflows\nRapid frontline and manager feedback\nInitial value and adoption measurement"
-								},
-								{
-									"label": "Phase 2",
-									"title": "Operationalize and scale",
-									"duration": "About 60 days",
-									"items": "Repeatable rollout playbook\nWorkflows embedded in existing systems\nExecutive dashboards for cost, productivity, adoption, and optimization\nEngineering discipline for expensive, high-use workflows\nTraining for internal technical and program owners"
-								},
-								{
-									"label": "Phase 3",
-									"title": "Enable governed self-service",
-									"duration": "About 90 days",
-									"items": "Reusable application and workflow framework\nSecurity, privacy, permissions, and human-review standards\nSelf-service creation for frontline employees\nTechnical visibility without a ticket for every idea\nOngoing cost, usage, performance, and risk monitoring"
-								}
-							]
-						},
-						{
-							"_type": "marketing.features",
-							"_key": "dashboards",
-							"headline": "Executive dashboards",
-							"features": [
-								{
-									"icon": "chart",
-									"title": "Cost",
-									"description": "Usage and model expense in context—not simply who spends the most."
-								},
-								{
-									"icon": "clock",
-									"title": "Productivity",
-									"description": "Time returned, throughput, cycle time, quality, capacity, and cost-to-serve."
-								},
-								{
-									"icon": "zap",
-									"title": "Optimization",
-									"description": "Opportunities to replace expensive model usage with conventional software, routing, caching, or smaller models."
-								}
-							]
-						},
-						{
-							"_type": "marketing.faq",
-							"_key": "faq",
-							"headline": "Common questions",
-							"items": [
-								{
-									"question": "What does an AI transformation consultant do?",
-									"answer": "I help companies turn AI from a collection of tools into a practical operating capability: building workforce confidence, implementing real workflows with a champion cohort, creating executive dashboards for cost and productivity, and training internal owners so the capability keeps improving after the consultants leave."
-								},
-								{
-									"question": "Why do AI transformation programs fail?",
-									"answer": "Because they start with tools instead of people. You cannot mandate curiosity, trust, or meaningful adoption from the executive floor. Programs that skip firsthand evidence—real problems solved by trusted peers—produce shelfware and quiet resistance instead of adoption."
-								},
-								{
-									"question": "How long does AI transformation take?",
-									"answer": "The core program runs about seven months across three phases: roughly 60 days to mobilize the people, 60 days to operationalize and scale, and 90 days to enable governed self-service. The pace depends on organizational readiness more than on the technology."
-								},
-								{
-									"question": "How should a company measure AI productivity and cost?",
-									"answer": "Three dashboards. Cost: usage and model expense in context—not simply who spends the most. Productivity: time returned, throughput, cycle time, quality, capacity, and cost-to-serve. Optimization: opportunities to replace expensive model usage with conventional software, routing, caching, or smaller models."
-								}
-							]
-						},
-						{
-							"_type": "marketing.cta",
-							"_key": "cta",
-							"headline": "Talk through your transformation.",
-							"body": "A 30-minute fit and framing call about how your company works today—and where adoption is actually stuck.",
-							"ctaLabel": "Book a conversation",
-							"ctaUrl": "/contact"
-						}
-					]
-				}
-			},
-			{
-				"id": "ai-visibility",
-				"slug": "ai-visibility",
-				"status": "published",
-				"data": {
-					"title": "AI Visibility — AEO + GEO",
-					"content": [
-						{
-							"_type": "marketing.hero",
-							"_key": "hero",
-							"eyebrow": "AI Visibility — AEO + GEO",
-							"headline": "SEO helps people find you. GEO helps AI understand why it should recommend you.",
-							"subheadline": "AEO is the foundation. GEO is the larger system: making your company discoverable, understandable, trustworthy, and authoritative wherever AI systems look for answers.",
-							"primaryCtaLabel": "Book a conversation",
-							"primaryCtaUrl": "/contact",
-							"centered": true
-						},
-						{
-							"_type": "marketing.phases",
-							"_key": "phases",
-							"headline": "Presence. Trust. Authority.",
-							"phases": [
-								{
-									"label": "Phase 1",
-									"title": "Presence",
-									"duration": "Can AI access and understand the company?",
-									"items": "Technical SEO and AI-crawler accessibility\nIndexation, rendering, architecture, internal linking, and page experience\nClear organization, service, product, location, and expert information\nStructured data that matches visible content\nAnswer-ready pages based on real customer questions\nMonthly technical audits and change tracking"
-								},
-								{
-									"label": "Phase 2",
-									"title": "Trust",
-									"duration": "Is the rest of the web telling a consistent, credible story?",
-									"items": "Entity consistency and reputation hygiene\nAuthoritative profiles and industry sources\nReviews and customer evidence\nRelevant community participation and third-party references\nContent distribution beyond the company website\nMonitoring for incorrect or inconsistent representation"
-								},
-								{
-									"label": "Phase 3",
-									"title": "Authority",
-									"duration": "Why should AI cite this company instead of a competitor?",
-									"items": "Executive and subject-matter-expert positioning\nOriginal research, data, analysis, and points of view\nInterview-led thought leadership\nDigital PR and reputable contributed content\nExpert author pages and durable topic ownership\nVisibility measurement across target questions and buying journeys"
-								}
-							]
-						},
-						{
-							"_type": "marketing.features",
-							"_key": "measurement",
-							"headline": "Measurement",
-							"features": [
-								{
-									"icon": "code",
-									"title": "Technical readiness",
-									"description": "Monthly crawl, indexation, architecture, structured-data, and content-quality audits."
-								},
-								{
-									"icon": "globe",
-									"title": "Platform visibility",
-									"description": "Generative-search impressions, citations, referenced pages, and referral traffic where the platforms make those metrics available."
-								},
-								{
-									"icon": "chart",
-									"title": "Answer share",
-									"description": "A repeatable benchmark of whether the company appears for priority questions, how it is described, and which sources are cited."
-								}
-							]
-						},
-						{
-							"_type": "marketing.pricing",
-							"_key": "investment",
-							"headline": "Starting investment",
-							"plans": [
-								{
-									"name": "AEO foundation",
-									"price": "From $2,000",
-									"period": "/month",
-									"description": "The technical and content foundation. Scope varies by site size, market competition, implementation requirements, and available internal resources.",
-									"features": "Technical SEO and AI-crawler accessibility\nStructured data that matches visible content\nAnswer-ready pages based on real customer questions\nMonthly technical audits and change tracking",
-									"ctaLabel": "Book a conversation",
-									"ctaUrl": "/contact"
-								},
-								{
-									"name": "Full GEO program",
-									"price": "Typically from $5,000",
-									"period": "/month",
-									"description": "The larger system: presence, trust, and authority across the information ecosystem. Scope varies by site size, market competition, implementation requirements, and available internal resources.",
-									"features": "Everything in the AEO foundation\nEntity consistency and reputation hygiene\nExecutive and subject-matter-expert positioning\nOriginal research and interview-led thought leadership\nVisibility measurement across target questions and buying journeys",
-									"ctaLabel": "Book a conversation",
-									"ctaUrl": "/contact",
-									"highlighted": true
-								}
-							]
-						},
-						{
-							"_type": "marketing.faq",
-							"_key": "faq",
-							"headline": "Common questions",
-							"items": [
-								{
-									"question": "What is the difference between AEO and GEO?",
-									"answer": "AEO—answer engine optimization—is the technical and content foundation: making sure AI systems can access your site, understand what you do, and find answer-ready pages that match real customer questions. GEO—generative engine optimization—is the larger system built on that foundation: presence, trust, and authority across the broader information ecosystem, so generative systems understand why they should recommend you, not just that you exist."
-								},
-								{
-									"question": "How do companies get found in ChatGPT?",
-									"answer": "Start by allowing OAI-SearchBot so ChatGPT search can crawl your site, then make the site technically accessible and answer-ready. Beyond your own site, generative systems weigh what the rest of the web says: consistent entity information, authoritative profiles, reviews, and credible third-party references. Inclusion can never be guaranteed—but discoverability, clarity, and authority can be built deliberately."
-								},
-								{
-									"question": "Can GEO guarantee AI citations or recommendations?",
-									"answer": "No—and you should be skeptical of anyone who says otherwise. Models, search systems, and platform reporting change constantly. What GEO can do is systematically improve the inputs those systems rely on: technical accessibility, consistent entity information, credible third-party evidence, and genuine authority. I measure answer share across your priority questions so progress is visible, but placement is never guaranteed."
-								}
-							]
-						},
-						{
-							"_type": "marketing.cta",
-							"_key": "cta",
-							"headline": "Find out how AI sees your company.",
-							"body": "A 30-minute fit and framing call. We will look at where you stand and whether this is worth doing.",
-							"ctaLabel": "Book a conversation",
-							"ctaUrl": "/contact"
 						}
 					]
 				}
@@ -457,64 +203,15 @@
 					"title": "Approach",
 					"content": [
 						{
-							"_type": "marketing.hero",
-							"_key": "hero",
-							"eyebrow": "Approach",
-							"headline": "Clear thinking first. Evidence second. Scale third.",
-							"subheadline": "Six principles that decide what I recommend—and what I refuse to.",
-							"centered": true
-						},
-						{
-							"_type": "marketing.features",
-							"_key": "principles",
-							"features": [
-								{
-									"icon": "lock",
-									"title": "Do not start with the tool",
-									"description": "Start with the business outcome, people, current process, economics, and constraints."
-								},
-								{
-									"icon": "check",
-									"title": "Solve something real",
-									"description": "Early work should produce evidence through a solved workflow, measurable baseline, or decision-ready roadmap."
-								},
-								{
-									"icon": "users",
-									"title": "Transfer ownership",
-									"description": "The client should become more capable during the engagement."
-								},
-								{
-									"icon": "chart",
-									"title": "Measure the system",
-									"description": "Track cost, adoption, productivity, visibility, quality, and risk."
-								},
-								{
-									"icon": "code",
-									"title": "Use the boring solution when it wins",
-									"description": "AI is not automatically better than conventional software, a process change, or clear content."
-								},
-								{
-									"icon": "shield",
-									"title": "Be honest about uncertainty",
-									"description": "Models, search systems, and platform reporting change; recommendations must evolve with evidence."
-								}
-							]
-						},
-						{
 							"_type": "block",
 							"_key": "signature",
 							"style": "blockquote",
 							"children": [
-								{ "_type": "span", "text": "I will not recommend an AI program simply because you asked for one." }
+								{
+									"_type": "span",
+									"text": "I will not recommend an AI program simply because you asked for one."
+								}
 							]
-						},
-						{
-							"_type": "marketing.cta",
-							"_key": "cta",
-							"headline": "Sound like the right approach?",
-							"body": "A 30-minute fit and framing call. If the boring solution wins, I will tell you.",
-							"ctaLabel": "Book a conversation",
-							"ctaUrl": "/contact"
 						}
 					]
 				}
@@ -531,7 +228,10 @@
 							"_key": "h1",
 							"style": "h1",
 							"children": [
-								{ "_type": "span", "text": "I help business leaders make sensible decisions about consequential technology." }
+								{
+									"_type": "span",
+									"text": "I help business leaders make sensible decisions about consequential technology."
+								}
 							]
 						},
 						{
@@ -566,32 +266,6 @@
 									"text": "Part strategist, part technical translator, part operator—and allergic to unnecessary theater."
 								}
 							]
-						},
-						{
-							"_type": "marketing.cta",
-							"_key": "cta",
-							"headline": "Book a conversation.",
-							"body": "A 30-minute fit and framing call. No long assessment between you and the calendar—direct access is part of the offer.",
-							"ctaLabel": "Book a conversation",
-							"ctaUrl": "/contact"
-						}
-					]
-				}
-			},
-			{
-				"id": "contact",
-				"slug": "contact",
-				"status": "published",
-				"data": {
-					"title": "Contact",
-					"content": [
-						{
-							"_type": "marketing.hero",
-							"_key": "hero",
-							"eyebrow": "Contact",
-							"headline": "Book a conversation.",
-							"subheadline": "A 30-minute fit and framing call. Tell me what you are trying to do, and I will tell you honestly whether I can help.",
-							"centered": true
 						}
 					]
 				}
@@ -603,19 +277,149 @@
 				"data": {
 					"title": "Privacy Policy",
 					"content": [
-						{ "_type": "block", "_key": "h1", "style": "h1", "children": [{ "_type": "span", "text": "Privacy Policy" }] },
-						{ "_type": "block", "_key": "note", "style": "blockquote", "children": [{ "_type": "span", "text": "Draft for legal review. This policy has not yet been reviewed by counsel." }] },
-						{ "_type": "block", "_key": "p1", "style": "normal", "children": [{ "_type": "span", "text": "This website is operated by David Dripps (\"I\", \"me\"). This policy describes what information the site collects and how it is used." }] },
-						{ "_type": "block", "_key": "h2a", "style": "h2", "children": [{ "_type": "span", "text": "Information you provide" }] },
-						{ "_type": "block", "_key": "p2", "style": "normal", "children": [{ "_type": "span", "text": "When you submit the contact form or book a call, you provide information such as your name, email address, company, role, and a description of your business problem. I use this information solely to respond to your inquiry and prepare for our conversation. It is not sold, rented, or shared with third parties for their own marketing." }] },
-						{ "_type": "block", "_key": "h2b", "style": "h2", "children": [{ "_type": "span", "text": "Information collected automatically" }] },
-						{ "_type": "block", "_key": "p3", "style": "normal", "children": [{ "_type": "span", "text": "Standard server logs (IP address, user agent, pages requested) may be retained for security and troubleshooting. If analytics are enabled, aggregate usage statistics are collected to understand which content is useful; no analytics profile is used to identify you personally." }] },
-						{ "_type": "block", "_key": "h2c", "style": "h2", "children": [{ "_type": "span", "text": "Cookies" }] },
-						{ "_type": "block", "_key": "p4", "style": "normal", "children": [{ "_type": "span", "text": "The site uses a single functional cookie to remember your light/dark theme preference. Embedded scheduling tools (for booking a call) may set their own cookies, governed by their providers' policies." }] },
-						{ "_type": "block", "_key": "h2d", "style": "h2", "children": [{ "_type": "span", "text": "Data retention and your rights" }] },
-						{ "_type": "block", "_key": "p5", "style": "normal", "children": [{ "_type": "span", "text": "Contact submissions are retained while relevant to an active or prospective engagement. You may request a copy of the information I hold about you, or ask me to delete it, by submitting the contact form on this site." }] },
-						{ "_type": "block", "_key": "h2e", "style": "h2", "children": [{ "_type": "span", "text": "Changes" }] },
-						{ "_type": "block", "_key": "p6", "style": "normal", "children": [{ "_type": "span", "text": "Material changes to this policy will be posted on this page with an updated effective date." }] }
+						{
+							"_type": "block",
+							"_key": "h1",
+							"style": "h1",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Privacy Policy"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "note",
+							"style": "blockquote",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Draft for legal review. This policy has not yet been reviewed by counsel."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "p1",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "This website is operated by David Dripps (\"I\", \"me\"). This policy describes what information the site collects and how it is used."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "h2a",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Information you provide"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "p2",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "When you submit the contact form or book a call, you provide information such as your name, email address, company, role, and a description of your business problem. I use this information solely to respond to your inquiry and prepare for our conversation. It is not sold, rented, or shared with third parties for their own marketing."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "h2b",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Information collected automatically"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "p3",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Standard server logs (IP address, user agent, pages requested) may be retained for security and troubleshooting. If analytics are enabled, aggregate usage statistics are collected to understand which content is useful; no analytics profile is used to identify you personally."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "h2c",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Cookies"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "p4",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "The site uses a single functional cookie to remember your light/dark theme preference. Embedded scheduling tools (for booking a call) may set their own cookies, governed by their providers' policies."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "h2d",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Data retention and your rights"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "p5",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Contact submissions are retained while relevant to an active or prospective engagement. You may request a copy of the information I hold about you, or ask me to delete it, by submitting the contact form on this site."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "h2e",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Changes"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "p6",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Material changes to this policy will be posted on this page with an updated effective date."
+								}
+							]
+						}
 					]
 				}
 			},
@@ -626,19 +430,149 @@
 				"data": {
 					"title": "Terms of Use",
 					"content": [
-						{ "_type": "block", "_key": "h1", "style": "h1", "children": [{ "_type": "span", "text": "Terms of Use" }] },
-						{ "_type": "block", "_key": "note", "style": "blockquote", "children": [{ "_type": "span", "text": "Draft for legal review. These terms have not yet been reviewed by counsel." }] },
-						{ "_type": "block", "_key": "p1", "style": "normal", "children": [{ "_type": "span", "text": "By using this website you agree to these terms. If you do not agree, do not use the site." }] },
-						{ "_type": "block", "_key": "h2a", "style": "h2", "children": [{ "_type": "span", "text": "Content" }] },
-						{ "_type": "block", "_key": "p2", "style": "normal", "children": [{ "_type": "span", "text": "The content on this site is provided for general information. It reflects my professional views at the time of writing and is not legal, financial, or investment advice. Technology platforms change quickly; details may become outdated." }] },
-						{ "_type": "block", "_key": "h2b", "style": "h2", "children": [{ "_type": "span", "text": "No engagement without agreement" }] },
-						{ "_type": "block", "_key": "p3", "style": "normal", "children": [{ "_type": "span", "text": "Reading this site, submitting the contact form, or booking an introductory call does not create a consulting engagement. Engagements begin only under a separately signed agreement." }] },
-						{ "_type": "block", "_key": "h2c", "style": "h2", "children": [{ "_type": "span", "text": "Intellectual property" }] },
-						{ "_type": "block", "_key": "p4", "style": "normal", "children": [{ "_type": "span", "text": "Site content is © David Dripps unless otherwise noted. You may quote brief excerpts with attribution and a link; wholesale reproduction requires permission." }] },
-						{ "_type": "block", "_key": "h2d", "style": "h2", "children": [{ "_type": "span", "text": "Limitation of liability" }] },
-						{ "_type": "block", "_key": "p5", "style": "normal", "children": [{ "_type": "span", "text": "The site is provided \"as is\" without warranties of any kind. To the maximum extent permitted by law, I am not liable for damages arising from use of the site or reliance on its content." }] },
-						{ "_type": "block", "_key": "h2e", "style": "h2", "children": [{ "_type": "span", "text": "Changes" }] },
-						{ "_type": "block", "_key": "p6", "style": "normal", "children": [{ "_type": "span", "text": "These terms may be updated from time to time; the current version is always posted on this page." }] }
+						{
+							"_type": "block",
+							"_key": "h1",
+							"style": "h1",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Terms of Use"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "note",
+							"style": "blockquote",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Draft for legal review. These terms have not yet been reviewed by counsel."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "p1",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "By using this website you agree to these terms. If you do not agree, do not use the site."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "h2a",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Content"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "p2",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "The content on this site is provided for general information. It reflects my professional views at the time of writing and is not legal, financial, or investment advice. Technology platforms change quickly; details may become outdated."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "h2b",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "No engagement without agreement"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "p3",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Reading this site, submitting the contact form, or booking an introductory call does not create a consulting engagement. Engagements begin only under a separately signed agreement."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "h2c",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Intellectual property"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "p4",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Site content is © David Dripps unless otherwise noted. You may quote brief excerpts with attribution and a link; wholesale reproduction requires permission."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "h2d",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Limitation of liability"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "p5",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "The site is provided \"as is\" without warranties of any kind. To the maximum extent permitted by law, I am not liable for damages arising from use of the site or reliance on its content."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "h2e",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Changes"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "p6",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "These terms may be updated from time to time; the current version is always posted on this page."
+								}
+							]
+						}
 					]
 				}
 			}

@@ -1,0 +1,17 @@
+---
+import { Image } from "emdash/ui";
+import type { Project, Writing } from "../../../../emdash-env";
+
+interface Props {
+	title: string;
+	art?: "plain" | "abstract" | NonNullable<(Project | Writing)["featured_image"]>;
+	edit?: Record<string, unknown>;
+}
+const { title, art = "plain", edit } = Astro.props;
+const image = typeof art === "object" && art.src ? art : undefined;
+---
+
+<h1 {...edit} class:list={["page-title", { "abstract-art": art === "abstract", "article-art": image }]}>
+	{image && <span class="title-image" aria-hidden="true"><Image image={image} alt="" priority /></span>}
+	{title}
+</h1>

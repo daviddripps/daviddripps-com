@@ -1,0 +1,51 @@
+---
+import type { Project, Writing } from "../../../../emdash-env";
+import { PortableText } from "emdash/ui";
+import type { ContentEntry } from "emdash";
+import EntryList from "./EntryList.astro";
+import PageTitle from "./PageTitle.astro";
+
+interface Props {
+	articles?: ContentEntry<Writing>[];
+	project?: ContentEntry<Project>;
+	data: Project | Writing;
+	section: "projects" | "writing";
+}
+
+const { data, section, project, articles = [] } = Astro.props;
+const published = data.publishedAt ? new Date(data.publishedAt) : null;
+const dateLabel = published ? new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "UTC" }).format(published) : "";
+const repository = "repository" in data ? data.repository : undefined;
+---
+
+	<article>
+		<a href={"/" + section}>← All {section}</a>
+		<PageTitle title={data.title} art={data.featured_image ?? "plain"} />
+		{published && <time class="metadata" datetime={published.toISOString()}>{dateLabel}</time>}
+		{project && <a href={`/projects/${project.id}`}>Part of {project.data.title}</a>}
+		{repository && /^https?:\/\//i.test(repository) && <a href={repository}>View source</a>}
+		{data.content?.length ? <PortableText value={data.content} /> : data.excerpt && <p>{data.excerpt}</p>}
+		{articles.length > 0 && (
+			<section aria-labelledby="related-writing">
+				<h2 id="related-writing">Related writing</h2>
+				<EntryList level={3} entries={articles.map(({ id, data }) => ({
+					title: data.title,
+					href: `/writing/${id}`,
+					date: data.publishedAt,
+				}))} />
+			</section>
+		)}
+	</article>
+
+<style>
+	article {
+		max-width: var(--max-width);
+		margin-inline: auto;
+		padding: var(--spacing-2xl) var(--spacing-lg);
+		overflow-wrap: anywhere;
+	}
+	article > :global(*) { display: block; margin-bottom: var(--spacing-lg); }
+	article :global(img) { max-width: 100%; height: auto; }
+	article :global(pre) { overflow-x: auto; }
+	article :global(a) { text-decoration: underline; text-underline-offset: 0.2em; }
+</style>

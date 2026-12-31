@@ -1,0 +1,52 @@
+# Component library decision
+
+Use built-in EmDash renderers wherever they cover the requirement. Keep shared Astro components for the site's layout, visual design and interactions.
+
+[Task](https://app.notion.com/p/4467771f61e180ffbdf0e54791c8fbe0) · [Editorial design system, sections 05–06](https://app.notion.com/p/4467771f61e1809481c9cd9af079f165)
+
+## EmDash first
+
+Reviewed against EmDash 1.8.0. Before adding UI, search the [official documentation](https://docs.emdashcms.com/) and check the installed package’s public exports and prop types. Start with `emdash/ui`. Use a matching renderer directly inside shared UI or through a component that already uses it. Style with existing design tokens. Check the local catalog next. Document any remaining gap and obtain human approval for every new component before merge or release.
+
+### Coverage of the 19 design responsibilities
+
+| Responsibility | Use first | Site-specific work |
+| --- | --- | --- |
+| Site layout, header, copyright footer | [EmDashHead and optional body hooks](https://docs.emdashcms.com/plugins/creating-plugins/hooks/) for plugin contributions | Keep these in Base.astro. Body hooks are only needed for plugins that contribute body fragments. The layout owns navigation and copyright. |
+| Container, section, section heading, divider | Existing layout, spacing tokens and border styles | Reuse layout styles inside shared components. A decorative rule needs no separate component. |
+| Page title, introduction | PageTitle with [EmDash Image](https://docs.emdashcms.com/guides/media-library/) for featured art. Use PortableText for CMS rich text introductions. | Keep title composition and plain summaries in existing components. |
+| Prose, inline links | [PortableText](https://docs.emdashcms.com/guides/querying-content/) handles headings, paragraphs, lists, quotations, links, images, galleries, video, code and tables. | EditorialEntry already uses it. Preserve default renderers. Add mappings only for unsupported content types. The exported Link expects a Portable Text mark definition. Use the layout’s native anchors for navigation. |
+| Figure | Image for structured image fields and the default PortableText renderer for embedded images | Use EmDash’s built-in rendering for embedded figures and captions. |
+| Metadata, entry list, writing entry, project entry, empty state | [EmDash content queries](https://docs.emdashcms.com/guides/querying-content/) supply records. EntryList already renders both collections, dates, optional details and empty messages. | Keep one list implementation. EditorialEntry handles individual records. |
+| Button | Existing button styles and native controls inside shared UI | Use buttons for actions and links for destinations. |
+
+For a structured blocks field, check [Blocks and defineBlockComponents](https://docs.emdashcms.com/guides/blocks/) before building a dispatcher. Keep PortableText for rich text fields. For [widget areas](https://docs.emdashcms.com/guides/widgets/), search or comments, check WidgetArea, `emdash/ui/search` or `emdash/ui/comments` when those features are requested. Availability does not authorize raw HTML or new site features.
+
+## How we chose
+
+Give the most weight to how much work a library saves on the nine specified patterns. Require server-rendered content and links, keyboard access, visible focus and an accessible selected theme. Prefer direct use of Geist, Chivo Mono and the existing light and dark tokens, with minimal client JavaScript and maintenance. Keep component styles consuming semantic CSS properties from the [DTCG source and Astro translator](../src/ui/README.md).
+
+| Option | What it saves | What remains |
+| --- | --- | --- |
+| Existing Astro and EmDash code | Reuses the shell, theme persistence, button styles, CMS rendering and post markup. No new dependencies. | Extract shared editorial patterns and close accessibility gaps below. |
+| [Accessible Astro Components](https://github.com/incluud/accessible-astro-components) | Closest external fit. Provides Astro buttons, validated inputs, breadcrumbs and pagination. | The main gaps are editorial rows and artwork composition. Its strongest immediate benefit is form controls, which have limited use in the proposed pages. Revisit for a complex form or dialog. |
+| [shadcn/ui](https://ui.shadcn.com/docs/installation/astro) | Editable controls and rich interactive widgets. React is already installed. | The documented Astro setup adds Tailwind here. We would maintain the copied controls and still build the editorial patterns. |
+| [daisyUI](https://daisyui.com/docs/install/astro/) | CSS classes for common controls work with Astro markup. | The documented integration adds Tailwind and requires reconciling global styles, including the existing .btn class. The site already has these basic styles. |
+
+## Using the components
+
+| Pattern | Implementation | Usage |
+| --- | --- | --- |
+| Site header | src/ui/layouts/Base.astro | Site navigation wraps on small screens. The current link uses aria-current. |
+| Page title | src/ui/components/editorial/PageTitle.astro | Pass title and optional art. Use plain on Home, abstract on section pages and the featured image object on posts. Pass edit attributes for CMS titles. |
+| Writing row | src/ui/components/editorial/EntryList.astro | Supply entries with title and href. Add description, date and readingTime when available. Use level 3 below an H2. |
+| Project row | EntryList.astro | Add a separate repository URL. Entries sort newest first. Supply a project-specific empty message. |
+| Article body | src/ui/components/editorial/EditorialEntry.astro and src/ui/styles/theme.css | Keep prose in the reading column. Portable Text retains its native image renderer. |
+| Buttons and links | src/ui/layouts/Base.astro and src/ui/styles/theme.css | Use btn with btn-primary or btn-secondary on native links for navigation or buttons for actions. |
+| Theme | src/ui/layouts/Base.astro | Light is the default. Light, Dark and System buttons expose the selected state with aria-pressed and persist it in a cookie. |
+
+### EditorialEntry
+
+Renders a single EmDash Project or Writing entry with its archive link, title, publication date and rich text. Pass the entry’s `data` and its `section` (`projects` or `writing`). The image and project repository link are optional. An empty body falls back to the excerpt. Tab reaches the archive, source and inline links in reading order. On narrow screens text wraps and code scrolls inside the reading column.
+
+Preview a published entry at `/projects/<slug>` or `/writing/<slug>`. Human review pending before release.
