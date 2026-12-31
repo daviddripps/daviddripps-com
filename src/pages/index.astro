@@ -9,7 +9,7 @@ const [home, projects, writing] = await Promise.all([
 	listEntries("writing", true),
 ]);
 if (home.error && home.error.name !== "LiveEntryNotFoundError") throw home.error;
-if (!home.entry) return new Response(null, { status: 404 });
+if (!home.entry) return Astro.rewrite("/404");
 if (Astro.cache?.enabled) {
 	Astro.cache.set({
 		...home.cacheHint,

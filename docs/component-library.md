@@ -73,7 +73,7 @@ The route fetches the record and the template passes its media object to PageTit
 Edit **Pages → Home** in EmDash. Keep the slug `home` and publish changes to update `/`. The fields labeled **Home ·** belong to this page. Other records in the shared Pages collection can leave them blank.
 
 - Headline and Introduction control the opening text. The SEO panel controls the browser title and description. If blank, these fall back to the headline and introduction.
-- Projects and Writing each have a heading, archive link label and empty message. Clear a link label to hide its link. Edit the cards in their source collections. Each section shows up to three recent published entries, with essays excluded from Writing.
+- Projects and Writing each have a heading, archive link label and empty message. Blank section headings fall back to Projects, Writing and About. Clear a link label to hide its link. Edit the cards in their source collections. Each section shows up to three recent published entries, with essays excluded from Writing.
 - Biography supports rich text. Profile photo uses EmDash Media and its alt text. The existing silhouette appears until you select a photo.
 - Clear a social URL to hide its icon. The four links use HTTP or HTTPS.
 
