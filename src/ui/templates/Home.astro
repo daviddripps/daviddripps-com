@@ -5,7 +5,7 @@ import type { Page } from "../../../emdash-env";
 import "../styles/home.css";
 import Base from "../layouts/Base.astro";
 import EntryList from "../components/editorial/EntryList.astro";
-import { homeSections, text } from "../../lib/home-content";
+import { homeSections, introText, text } from "../../lib/home-content";
 import type { listEntries } from "../../lib/editorial";
 
 type Collection = Awaited<ReturnType<typeof listEntries>>;
@@ -20,6 +20,9 @@ const { data } = entry;
 const seo = getContentSeo(entry);
 const content = data.content ?? [];
 const sections = homeSections(content);
+const intro = sections[0].body;
+const title = seo?.title?.trim() || introText(intro, "h1") || data.title;
+const description = seo?.description?.trim() || introText(intro, "normal");
 
 function socialProfiles(fields: Record<string, unknown>) {
 	return [
@@ -31,7 +34,7 @@ function socialProfiles(fields: Record<string, unknown>) {
 }
 ---
 
-<Base title={seo?.title || data.title} description={seo?.description ?? undefined}>
+<Base {title} {description}>
 	<div class="home">
 		{getEditMeta(content) ? <PortableText value={content} /> : sections.map(({ kind, id, fields, body }) => {
 			if (kind === "intro") {

@@ -29,3 +29,12 @@ export function homeSections(content: PortableTextBlock[]) {
 	}
 	return sections;
 }
+
+// Preserve the homepage metadata defaults when an editor clears the SEO panel.
+export function introText(blocks: PortableTextBlock[], style: "h1" | "normal") {
+	for (const block of blocks) {
+		if (block._type !== "block" || (block.style ?? "normal") !== style || !Array.isArray(block.children)) continue;
+		const value = block.children.map(span => span.text ?? "").join("").trim();
+		if (value) return value;
+	}
+}

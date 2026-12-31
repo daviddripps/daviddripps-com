@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { homeSections } from "../src/lib/home-content.ts";
+import { homeSections, introText } from "../src/lib/home-content.ts";
 
 const seed = JSON.parse(readFileSync(new URL("../seed/seed.json", import.meta.url), "utf8"));
 const home = seed.content.pages.find(page => page.slug === "home").data;
@@ -24,4 +24,13 @@ test("editing, moving or deleting Content blocks controls what renders", () => {
 	assert.deepEqual(sections.map(section => section.id), ["intro", "writing", "projects", "about"]);
 	assert.deepEqual(sections[3].body, bio);
 	assert.deepEqual(homeSections([intro]).map(section => section.body), [[intro]]);
+});
+
+test("metadata fallbacks use only the introduction and preserve formatted text", () => {
+	const [title, paragraph, ...rest] = structuredClone(home.content);
+	title.children = [{ text: "Keep " }, { text: "learning.", marks: ["strong"] }];
+	const intro = homeSections([title, paragraph, ...rest])[0].body;
+	assert.equal(introText(intro, "h1"), "Keep learning.");
+	assert.equal(introText(intro, "normal"), paragraph.children[0].text);
+	assert.equal(introText(homeSections(rest)[0].body, "normal"), undefined);
 });
