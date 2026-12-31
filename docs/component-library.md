@@ -56,7 +56,7 @@ Preview a published entry at `/projects/<slug>` or `/writing/<slug>`. Human revi
 Astro routes fetch live EmDash records, forward cache tags and handle redirects and status codes. EmDash supplies content renderers but does not choose the site’s page width. Templates in `src/ui/templates` compose the shared UI and select the layout.
 
 - `Base` provides the default 1200px maximum for main content and navigation. The archive option controls spacing only. Home takes the Home page entry plus project and writing listings, ProjectIndex takes project rows, and NotFound supplies recovery links.
-- `EditorialIndex` takes a writing or essays section and entry rows. Preview at /writing and /essays. Both use the same illustrated heading, list and section-specific empty message.
+- `EditorialIndex` renders the illustrated heading, list and empty message at /writing. Essay detail pages omit the archive link.
 - `ProjectDetail` takes a project and related articles. It keeps the default width. `EditorialDetail` takes a writing record, canonical section and optional project. It uses `Reading`, which wraps the page content in a centered 720px column inside Base. Both delegate body rendering to EditorialEntry.
 - Both widths include the page gutters and shrink to the viewport on mobile. Layouts add no keyboard controls. Tab follows the existing navigation, content links and recovery links in document order.
 
@@ -64,7 +64,7 @@ Review the homepage, indexes, detail pages and 404 in both themes at desktop and
 
 ### Page artwork
 
-The homepage uses a plain heading. Choose an image in EmDash under Pages → Page artwork for each slug (`projects`, `writing`, `essays`, `404`). Create a missing page with that slug and publish it. Project, article and essay details use their own Featured Image. Use a distinct image with a strong central band that can be cropped for desktop and mobile. Title images are decorative and the heading remains real text.
+The homepage uses a plain heading. Choose an image in EmDash under Pages → Page artwork for each slug (`projects`, `writing`, `404`). Create a missing page with that slug and publish it. Project, article and essay details use their own Featured Image. Use a distinct image with a strong central band that can be cropped for desktop and mobile. Title images are decorative and the heading remains real text.
 
 The route fetches the record and the template passes its media object to PageTitle. No layout selects artwork. Keep originals in EmDash Media, including for fresh installations. Seed data defines fields and records only.
 

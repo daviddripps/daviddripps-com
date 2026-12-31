@@ -1,13 +1,3 @@
 ---
-import { pageArtwork } from "../lib/page-artwork";
-import { listEntries } from "../lib/editorial";
-import EditorialIndex from "../ui/templates/EditorialIndex.astro";
-
-const [page, { rows, cacheHint }] = await Promise.all([
-	pageArtwork("essays"),
-	listEntries("essays"),
-]);
-if (Astro.cache?.enabled) Astro.cache.set({ tags: [...cacheHint.tags, ...(page.cacheHint.tags ?? [])] });
+return Astro.redirect(`/writing${Astro.url.search}`, 301);
 ---
-
-<EditorialIndex artwork={page.artwork} section="essays" entries={rows} />

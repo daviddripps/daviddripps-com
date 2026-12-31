@@ -11,7 +11,7 @@ See the [screenshot workflow](AGENTS.md#review-screenshots) for native GitHub PR
 
 ## Public pages
 
-Home (`/`) includes About and featured projects. Projects (`/projects`), Writing (`/writing`) and Essays (`/essays`) list published entries. Writing and Essays share the Writing collection. Checked `is_writing` posts appear in Writing and qualify for Recent writing. The rest appear in Essays. Keep drafts and development examples out of the public listings.
+Home (`/`) includes About and featured projects. Projects (`/projects`) and Writing (`/writing`) list published entries. Only posts with `is_writing` checked appear in Writing, Recent writing and Related writing. Published essays remain at `/essays/<slug>` and in the sitemap. The `/essays` index redirects permanently to `/writing`. Keep drafts and development examples out of the public listings.
 
 See [the seed guide](seed/README.md) for the distinction between local fixtures and live CMS content.
 
