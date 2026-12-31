@@ -1,9 +1,13 @@
 ---
+import { pageArtwork } from "../lib/page-artwork";
 import { listEntries } from "../lib/editorial";
 import EditorialIndex from "../ui/templates/EditorialIndex.astro";
 
-const { rows, cacheHint } = await listEntries("essays");
-if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+const [page, { rows, cacheHint }] = await Promise.all([
+	pageArtwork("essays"),
+	listEntries("essays"),
+]);
+if (Astro.cache?.enabled) Astro.cache.set({ tags: [...cacheHint.tags, ...(page.cacheHint.tags ?? [])] });
 ---
 
-<EditorialIndex section="essays" entries={rows} />
+<EditorialIndex artwork={page.artwork} section="essays" entries={rows} />

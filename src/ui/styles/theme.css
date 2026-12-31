@@ -11,11 +11,7 @@
 	--shadow-xl: var(--shadow-lg);
 }
 
-main h1.article-art,
-main h1.abstract-art,
-main .not-found h1 {
-	background: linear-gradient(90deg, rgb(0 31 30 / 52%), rgb(0 25 26 / 44%) 65%, rgb(0 22 22 / 32%)),
-		var(--title-surface) url("/abstract-teal.webp") 42% center / cover no-repeat;
+main h1.article-art {
 	color: var(--color-on-brand);
 	-webkit-text-fill-color: currentColor;
 	text-align: left;
@@ -28,10 +24,6 @@ main .not-found h1 {
 	padding: clamp(1.5rem, 5vw, 4rem);
 	min-height: clamp(13rem, 24vw, 20rem);
 	font-size: clamp(var(--font-size-3xl), 4vw, var(--font-size-5xl));
-}
-
-/* Individual pieces use only their own featured image. */
-main h1.article-art {
 	position: relative;
 	isolation: isolate;
 	overflow: hidden;
@@ -85,7 +77,7 @@ body .site-header .nav { flex-wrap: wrap; }
 	outline-offset: var(--focus-offset);
 }
 
-:root :is(.article-art, .abstract-art) :focus-visible {
+:root .article-art :focus-visible {
 	outline-color: var(--color-on-brand);
 	box-shadow: 0 0 0 6px var(--action-fill-hover);
 }

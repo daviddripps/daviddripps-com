@@ -1,10 +1,12 @@
 ---
+import type { PageArtwork } from "../../lib/page-artwork";
 import type { ComponentProps } from "astro/types";
 import Base from "../layouts/Base.astro";
 import EntryList from "../components/editorial/EntryList.astro";
 import PageTitle from "../components/editorial/PageTitle.astro";
 
 interface Props {
+	artwork?: PageArtwork;
 	section: "writing" | "essays";
 	entries: ComponentProps<typeof EntryList>["entries"];
 }
@@ -17,6 +19,6 @@ const { title, description, empty } = {
 ---
 
 <Base archive title={title + " — David Dripps"} {description}>
-	<PageTitle {title} art="abstract" />
+	<PageTitle image={Astro.props.artwork} {title} />
 	<EntryList {entries} {empty} />
 </Base>

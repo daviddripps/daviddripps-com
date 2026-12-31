@@ -1,11 +1,17 @@
 ---
+import type { PageArtwork } from "../../lib/page-artwork";
+import PageTitle from "../components/editorial/PageTitle.astro";
 import Base from "../layouts/Base.astro";
+
+interface Props {
+	artwork?: PageArtwork;
+}
 ---
 
 <Base title="Page not found">
 	<div class="not-found">
 		<div class="not-found-code">404</div>
-		<h1>Page not found</h1>
+		<PageTitle image={Astro.props.artwork} title="Page not found" />
 		<p>The page you're looking for doesn't exist or has been moved.</p>
 		<div class="not-found-actions">
 			<a href="/" class="btn btn-primary btn-lg">Go home</a>
@@ -33,7 +39,7 @@ import Base from "../layouts/Base.astro";
 		margin-bottom: var(--spacing-lg);
 	}
 
-	.not-found h1 {
+	.not-found :global(h1) {
 		font-size: var(--font-size-3xl);
 		margin-bottom: var(--spacing-md);
 	}

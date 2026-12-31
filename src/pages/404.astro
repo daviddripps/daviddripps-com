@@ -1,6 +1,9 @@
 ---
+import { pageArtwork } from "../lib/page-artwork";
 import NotFound from "../ui/templates/NotFound.astro";
+const page = await pageArtwork("404");
+if (Astro.cache?.enabled) Astro.cache.set(page.cacheHint);
 Astro.response.status = 404;
 ---
 
-<NotFound />
+<NotFound artwork={page.artwork} />
