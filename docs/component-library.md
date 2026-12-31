@@ -70,10 +70,15 @@ The route fetches the record and the template passes its media object to PageTit
 
 ### Home layout (approved by David on 2026-12-31)
 
-Edit **Pages → Home → Layout** and keep the slug `home`. The existing page holds four ordered [EmDash blocks](https://docs.emdashcms.com/guides/blocks/). Layout is optional. Other Pages records have no blocks by default and their archive routes continue to use Page artwork.
+Edit **Pages → Home → Content**. Keep the slug `home`. The heading, introductory paragraph and biography are ordinary rich text. The SEO panel controls the browser title and description. Page artwork is unused on Home.
 
-- **Introduction** controls the heading and introduction. The SEO panel overrides the browser title and description.
-- **Recent projects** and **Recent writing** control their respective headings, archive labels and empty messages. Each list shows up to three recent published entries from its collection. Writing excludes essays.
-- **Profile** contains the heading, rich biography, photo and social links. Without a photo the silhouette remains. Clear a social URL to hide its icon.
+The editor’s Homepage slash commands insert three Portable Text objects. Use them on Home, where the template has the live card data and profile design.
 
-The template renders the blocks in editor order and supplies the live entry lists. The route combines the three cache hints. The older Content and Page artwork fields are preserved and unused on Home.
+- **Recent projects** and **Recent writing** hold the heading, archive link label and empty message. Clear the label to hide the archive link. The lists use up to three published entries each. Writing excludes essays.
+- **Author profile** holds the heading, optional portrait, alt text and social URLs. Clear a URL to hide its icon. Leave the photo empty for the silhouette. Write the biography in paragraphs immediately after the profile block.
+
+The route retains the three query cache hints. Home renders the Content document in order. It passes consecutive prose to EmDash PortableText together to preserve marks and lists. In inline edit mode it hands the entire document to EmDash. The admin plugin supplies the three block forms. No additional fields are needed on Pages.
+
+### Existing installations
+
+Changing the seed does not migrate a live database. Before deploying, back up Home and any draft separately. Confirm the published Content contains the current heading, prose and all three objects. Keep the old Layout field until the previous template is out of service. After deployment, check the Home editor, public page and other Pages records before removing Layout. Removing a collection field deletes its values across the collection.

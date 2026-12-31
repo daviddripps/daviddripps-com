@@ -21,55 +21,6 @@ export interface Insight {
   terms?: Record<string, TaxonomyTerm[]>;
 }
 
-export interface PageLayoutPageIntroV1Block {
-  _type: "page_intro";
-  _version: 1;
-  _key: string;
-  "heading"?: string | null;
-  "introduction"?: string | null;
-}
-
-export type PageLayoutPageIntroBlock = PageLayoutPageIntroV1Block;
-
-export interface PageLayoutProjectListV1Block {
-  _type: "project_list";
-  _version: 1;
-  _key: string;
-  "heading"?: string | null;
-  "link_label"?: string | null;
-  "empty"?: string | null;
-}
-
-export type PageLayoutProjectListBlock = PageLayoutProjectListV1Block;
-
-export interface PageLayoutWritingListV1Block {
-  _type: "writing_list";
-  _version: 1;
-  _key: string;
-  "heading"?: string | null;
-  "link_label"?: string | null;
-  "empty"?: string | null;
-}
-
-export type PageLayoutWritingListBlock = PageLayoutWritingListV1Block;
-
-export interface PageLayoutProfileV1Block {
-  _type: "profile";
-  _version: 1;
-  _key: string;
-  "heading"?: string | null;
-  "biography"?: PortableTextBlock[] | null;
-  "portrait"?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } } | null;
-  "x_url"?: string | null;
-  "youtube_url"?: string | null;
-  "instagram_url"?: string | null;
-  "linkedin_url"?: string | null;
-}
-
-export type PageLayoutProfileBlock = PageLayoutProfileV1Block;
-
-export type PageLayoutBlock = PageLayoutPageIntroBlock | PageLayoutProjectListBlock | PageLayoutWritingListBlock | PageLayoutProfileBlock;
-
 export interface Page {
   id: string;
   slug: string | null;
@@ -77,7 +28,6 @@ export interface Page {
   title: string;
   content?: PortableTextBlock[];
   featured_image?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
-  layout?: PageLayoutBlock[];
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;

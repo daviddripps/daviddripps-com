@@ -46,7 +46,8 @@ main h1.article-art {
 	object-fit: cover;
 }
 
-main .page-title {
+main .page-title,
+main .home header h1 {
 	font-size: clamp(var(--font-size-3xl), 4vw, var(--font-size-5xl));
 	font-weight: var(--font-weight-display);
 	letter-spacing: var(--tracking-tight);
