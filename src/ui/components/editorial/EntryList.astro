@@ -1,0 +1,56 @@
+---
+interface Entry {
+	title: string;
+	href: string;
+	description?: string;
+	date?: Date | string | null;
+	readingTime?: string;
+	repository?: string;
+}
+
+interface Props {
+	entries: Entry[];
+	level?: 2 | 3;
+	empty?: string;
+}
+
+const { entries, level = 2, empty = "No pieces published yet." } = Astro.props;
+const Heading = level === 2 ? "h2" : "h3";
+const format = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeZone: "UTC" });
+const rows = entries.map(entry => ({
+	...entry,
+	date: entry.date ? new Date(entry.date) : null,
+})).sort((a, b) => (b.date?.getTime() ?? 0) - (a.date?.getTime() ?? 0));
+---
+
+{rows.length ? (
+	<ul role="list">
+		{rows.map(({ title, href, description, date, readingTime, repository }) => (
+			<li>
+				<Heading><a href={href}>{title}</a></Heading>
+				{description && <p>{description}</p>}
+				{(date || readingTime || repository) && (
+					<div class="metadata">
+						{date && <time datetime={date.toISOString()}>{format.format(date)}</time>}
+						{readingTime && <span>{readingTime}</span>}
+						{repository && <a href={repository} aria-label={`View source for ${title}`}>View source</a>}
+					</div>
+				)}
+			</li>
+		))}
+	</ul>
+) : <p>{empty}</p>}
+
+<style>
+	ul { list-style: none; padding: 0; }
+	li {
+		border-top: 1px solid var(--color-border);
+		padding-block: var(--spacing-lg);
+		overflow-wrap: anywhere;
+	}
+	h2, h3 { font-size: var(--font-size-xl); line-height: var(--leading-snug); }
+	p, .metadata { margin-top: var(--spacing-sm); color: var(--color-muted); }
+	.metadata { display: flex; flex-wrap: wrap; gap: var(--spacing-md); }
+	a { text-decoration: none; color: var(--color-text); text-underline-offset: 0.2em; }
+	.metadata a, a:is(:hover, :focus-visible) { text-decoration: underline; }
+</style>

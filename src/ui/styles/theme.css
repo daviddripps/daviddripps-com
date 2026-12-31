@@ -1,0 +1,113 @@
+/* Astro supplies the font faces. These effects compose the generated roles. */
+:root {
+	--color-brand-ring: color-mix(in srgb, var(--color-brand) 25%, transparent);
+	--gradient-brand: linear-gradient(var(--action-fill-hover), var(--action-fill-hover));
+	--gradient-brand-strong: linear-gradient(var(--action-fill), var(--action-fill));
+	--gradient-brand-soft: linear-gradient(var(--color-brand-soft), var(--color-brand-soft));
+	--gradient-headline: linear-gradient(var(--color-text), var(--color-text));
+	--shadow-sm: none;
+	--shadow: none;
+	--shadow-lg: 0 6px 24px rgb(25 29 29 / 8%);
+	--shadow-xl: var(--shadow-lg);
+}
+
+main h1.article-art,
+main h1.abstract-art,
+main.interior h1:not(.page-title) {
+	background: linear-gradient(90deg, rgb(0 31 30 / 52%), rgb(0 25 26 / 44%) 65%, rgb(0 22 22 / 32%)),
+		var(--title-surface) url("/abstract-teal.webp") 42% center / cover no-repeat;
+	color: var(--color-on-brand);
+	-webkit-text-fill-color: currentColor;
+	text-align: left;
+	text-wrap: balance;
+	overflow-wrap: anywhere;
+	font-weight: var(--font-weight-display);
+	line-height: var(--leading-tight);
+	letter-spacing: var(--tracking-tight);
+	border-radius: var(--radius);
+	padding: clamp(1.5rem, 5vw, 4rem);
+	min-height: clamp(13rem, 24vw, 20rem);
+	font-size: clamp(var(--font-size-3xl), 4vw, var(--font-size-5xl));
+}
+
+/* Individual pieces use only their own featured image. */
+main h1.article-art {
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
+	background: var(--article-surface);
+}
+
+.article-art .title-image {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	width: 100%;
+	height: 100%;
+	opacity: 0.35;
+}
+
+.title-image :is(picture, img) {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+main .page-title {
+	font-size: clamp(var(--font-size-3xl), 4vw, var(--font-size-5xl));
+	font-weight: var(--font-weight-display);
+	letter-spacing: var(--tracking-tight);
+	line-height: var(--leading-tight);
+	overflow-wrap: anywhere;
+	text-wrap: balance;
+}
+
+.metadata {
+	font: var(--font-weight-display) var(--font-size-sm)/var(--leading-normal) var(--font-mono);
+}
+
+body .site-header .nav .site-logo {
+	background: none;
+	color: var(--color-text);
+	-webkit-text-fill-color: currentColor;
+}
+
+body .site-header .nav { flex-wrap: wrap; }
+.site-header .nav-links a:is([aria-current], :hover, :focus-visible) {
+	color: var(--color-text);
+	text-decoration: underline;
+	text-underline-offset: 0.3em;
+}
+
+:root :focus-visible {
+	outline: var(--focus-width) solid var(--focus-outline);
+	outline-offset: var(--focus-offset);
+}
+
+:root :is(.article-art, .abstract-art) :focus-visible {
+	outline-color: var(--color-on-brand);
+	box-shadow: 0 0 0 6px var(--action-fill-hover);
+}
+
+.btn, .btn.btn-lg {
+	font-size: var(--font-size-sm);
+	line-height: var(--leading-snug);
+	font-weight: var(--font-weight-button);
+	min-height: var(--control-min-height);
+	transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.btn:hover, .btn:active { transform: none; box-shadow: none; }
+.btn.btn-primary { color: var(--color-on-brand); background: var(--action-fill); }
+.btn.btn-primary:is(:hover, :active) { background: var(--action-fill-hover); }
+.btn.btn-secondary { border-color: var(--color-muted); }
+.btn:disabled { cursor: wait; }
+
+@media (prefers-reduced-motion: reduce) {
+	*, *::before, *::after {
+		transition: none !important;
+		animation: none !important;
+		scroll-behavior: auto !important;
+	}
+}

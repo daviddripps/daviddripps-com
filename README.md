@@ -1,37 +1,19 @@
-# EmDash Marketing Template (Cloudflare)
+# DavidDripps.com
 
-A conversion-focused landing page template built with [EmDash](https://github.com/emdash-cms/emdash) and deployed on Cloudflare Workers with D1 and R2. Modular content blocks let you assemble pages from reusable sections without touching code.
+## UI rules
 
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/emdash-cms/templates/tree/main/marketing-cloudflare)
+- Never write custom HTML in pages, CMS content or Markdown. Compose pages exclusively from the shared components and layouts in [src/ui](src/ui/README.md). Keep implementation markup and styles inside the UI library.
+- Check [EmDash’s built-in components](docs/component-library.md#emdash-first) and the installed package before proposing custom UI. Use a matching EmDash renderer directly or through an existing shared component. Then check `src/ui` for remaining needs. Create a component only for a documented gap in both. Do not copy markup, add inline styles or bypass the library with raw HTML.
+- **Every new component requires human review and approval before merge or release.** Document its purpose, usage and states. Provide a preview for review. Agents cannot approve their own work.
+- Use semantic tokens. Edit [site.tokens.json](src/ui/tokens/site.tokens.json), run `pnpm run tokens` and include the regenerated CSS. Never hand-edit the generated file.
 
-![Marketing template homepage](https://raw.githubusercontent.com/emdash-cms/emdash/main/assets/templates/marketing/latest/homepage-light-desktop.jpg)
+## Public pages
 
-## What's Included
+Home (`/`) includes About and featured projects. Projects (`/projects`), Writing (`/writing`) and Essays (`/essays`) list published entries. Writing and Essays share the Writing collection. Checked `is_writing` posts appear in Writing and qualify for Recent writing. The rest appear in Essays. Keep drafts and development examples out of the public listings.
 
-- Hero section with CTAs
-- Feature grid
-- Testimonials
-- Pricing cards
-- FAQ accordion
-- Contact form with validation
-- SEO metadata and JSON-LD
-- Dark/light mode
+See [the seed guide](seed/README.md) for the distinction between local fixtures and live CMS content.
 
-## Pages
-
-| Page | Route |
-|---|---|
-| Homepage | `/` |
-| Pricing | `/pricing` |
-| Contact | `/contact` |
-| 404 | fallback |
-
-## Screenshots
-
-| | Desktop | Mobile |
-|---|---|---|
-| Light | ![homepage light desktop](https://raw.githubusercontent.com/emdash-cms/emdash/main/assets/templates/marketing/latest/homepage-light-desktop.jpg) | ![homepage light mobile](https://raw.githubusercontent.com/emdash-cms/emdash/main/assets/templates/marketing/latest/homepage-light-mobile.jpg) |
-| Dark | ![homepage dark desktop](https://raw.githubusercontent.com/emdash-cms/emdash/main/assets/templates/marketing/latest/homepage-dark-desktop.jpg) | ![homepage dark mobile](https://raw.githubusercontent.com/emdash-cms/emdash/main/assets/templates/marketing/latest/homepage-dark-mobile.jpg) |
+The sitemap and screenshot script use [the public page list](src/lib/public-pages.mjs). Keep that list aligned with the page files and navigation.
 
 ## Infrastructure
 
@@ -60,10 +42,7 @@ pnpm dev
 pnpm deploy
 ```
 
-Or click the deploy button above to set up the project in your Cloudflare account.
 
 ## See Also
 
-- [Node.js variant](../marketing) -- same template using SQLite and local file storage
-- [All templates](../)
 - [EmDash documentation](https://github.com/emdash-cms/emdash/tree/main/docs)

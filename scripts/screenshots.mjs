@@ -3,6 +3,7 @@
  * Usage: node scripts/screenshots.mjs <output-dir> [base-url]
  * Requires the dev server running (default http://localhost:4321).
  */
+import { publicPages } from "../src/lib/public-pages.mjs";
 import { chromium } from "playwright";
 import { mkdirSync } from "node:fs";
 import { join } from "node:path";
@@ -15,17 +16,6 @@ if (!outDir) {
 }
 mkdirSync(outDir, { recursive: true });
 
-const routes = [
-	["/", "home"],
-	["/ai-transformation", "ai-transformation"],
-	["/ai-visibility", "ai-visibility"],
-	["/approach", "approach"],
-	["/insights", "insights"],
-	["/about", "about"],
-	["/contact", "contact"],
-	["/privacy", "privacy"],
-	["/terms", "terms"],
-];
 const widths = [1440, 390];
 const modes = ["light", "dark"];
 
@@ -38,9 +28,11 @@ try {
 				colorScheme: mode,
 			});
 			try {
+				await context.addCookies([{ name: "theme", value: mode, url: baseUrl }]);
 				const page = await context.newPage();
-				for (const [route, name] of routes) {
-					await page.goto(`${baseUrl}${route}`, { waitUntil: "networkidle" });
+				for (const { path: route, name } of publicPages) {
+					const response = await page.goto(`${baseUrl}${route}`, { waitUntil: "networkidle" });
+					if (!response?.ok()) throw new Error(`${route} returned ${response?.status()}`);
 					const file = join(outDir, `${name}-${width}-${mode}.png`);
 					await page.screenshot({ path: file, fullPage: true });
 					console.log(file);

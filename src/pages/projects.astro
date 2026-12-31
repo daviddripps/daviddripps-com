@@ -1,0 +1,14 @@
+---
+import { listEntries } from "../lib/editorial";
+import EntryList from "../ui/components/editorial/EntryList.astro";
+import Base from "../ui/layouts/Base.astro";
+import PageTitle from "../ui/components/editorial/PageTitle.astro";
+
+const { rows: projects, cacheHint } = await listEntries("projects");
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+---
+
+<Base archive title="Projects — David Dripps" description="Personal projects by David Dripps.">
+	<PageTitle title="Projects" art="abstract" />
+	<EntryList entries={projects} level={2} empty="No projects published yet." />
+</Base>

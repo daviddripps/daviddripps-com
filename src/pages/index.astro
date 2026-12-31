@@ -1,53 +1,44 @@
 ---
-import { getEmDashEntry } from "emdash";
-import Base from "../layouts/Base.astro";
-import MarketingBlocks from "../components/MarketingBlocks.astro";
-import { PAGE_SEO } from "../config";
-import { faqLd } from "../lib/structured-data";
+import "../ui/styles/home.css";
+import Base from "../ui/layouts/Base.astro";
+import EntryList from "../ui/components/editorial/EntryList.astro";
+import PageTitle from "../ui/components/editorial/PageTitle.astro";
+import { listEntries } from "../lib/editorial";
 
-const { entry: page, cacheHint } = await getEmDashEntry("pages", "home");
-
-if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
-
-const pageContent = page?.data.content;
-const seo = PAGE_SEO.home;
-const faq = faqLd(pageContent);
+const [projects, writing] = await Promise.all([
+	listEntries("projects", true),
+	listEntries("writing", true),
+]);
+if (Astro.cache?.enabled) Astro.cache.set({ tags: [...projects.cacheHint.tags, ...writing.cacheHint.tags] });
 ---
 
-<Base
-	title={seo.title}
-	description={seo.description}
-	structuredData={faq ? [faq] : []}
->
-	{
-		pageContent ? (
-			<MarketingBlocks value={pageContent} />
-		) : (
-			<div class="empty-state">
-				<h1>David Dripps</h1>
-				<p>Edit the home page content in the admin to get started.</p>
-				<a href="/_emdash/admin" class="btn btn-primary">
-					Open Admin
-				</a>
+<Base title="David Dripps" description="Projects and writing by David Dripps on technology, work, and the things he’s figuring out.">
+	<div class="home">
+		<header>
+			<PageTitle title="Hi, I’m David." />
+			<p>I build things to see how they work. I write to figure out what I think. This is where I share both.</p>
+		</header>
+
+		<section aria-labelledby="projects">
+			<div class="heading">
+				<h2 id="projects">Top projects</h2>
+				<a href="/projects">All projects <span aria-hidden="true">→</span></a>
 			</div>
-		)
-	}
+			<EntryList entries={projects.rows} level={3} empty="No featured projects yet." />
+		</section>
+
+		<section aria-labelledby="writing">
+			<div class="heading">
+				<h2 id="writing">Recent writing</h2>
+				<a href="/writing">All writing <span aria-hidden="true">→</span></a>
+			</div>
+			<EntryList entries={writing.rows} level={3} empty="No articles published yet." />
+		</section>
+
+		<section aria-labelledby="about">
+			<h2 id="about">About me</h2>
+			<p>I worked in digital marketing for more than a decade before moving into machine learning. These days, I’m interested in how people use AI in their everyday work.</p>
+			<p>I only take on new clients through referrals.</p>
+		</section>
+	</div>
 </Base>
-
-<style>
-	.empty-state {
-		text-align: center;
-		padding: var(--spacing-5xl) var(--spacing-lg);
-		max-width: var(--max-width);
-		margin: 0 auto;
-	}
-
-	.empty-state h1 {
-		margin-bottom: var(--spacing-md);
-	}
-
-	.empty-state p {
-		color: var(--color-muted);
-		margin-bottom: var(--spacing-xl);
-	}
-</style>
