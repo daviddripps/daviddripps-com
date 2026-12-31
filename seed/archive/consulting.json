@@ -1,0 +1,524 @@
+{
+	"menus": [
+		{
+			"name": "primary",
+			"label": "Primary Navigation",
+			"items": [
+				{
+					"type": "custom",
+					"label": "Home",
+					"url": "/"
+				},
+				{
+					"type": "custom",
+					"label": "AI Transformation",
+					"url": "/ai-transformation"
+				},
+				{
+					"type": "custom",
+					"label": "AI Visibility",
+					"url": "/ai-visibility"
+				},
+				{
+					"type": "custom",
+					"label": "Approach",
+					"url": "/approach"
+				},
+				{
+					"type": "custom",
+					"label": "Insights",
+					"url": "/insights"
+				},
+				{
+					"type": "custom",
+					"label": "About",
+					"url": "/about"
+				}
+			]
+		},
+		{
+			"name": "footer_product",
+			"label": "Footer: Services",
+			"items": [
+				{
+					"type": "custom",
+					"label": "AI Transformation",
+					"url": "/ai-transformation"
+				},
+				{
+					"type": "custom",
+					"label": "AI Visibility — AEO + GEO",
+					"url": "/ai-visibility"
+				},
+				{
+					"type": "custom",
+					"label": "Approach",
+					"url": "/approach"
+				}
+			]
+		},
+		{
+			"name": "footer_company",
+			"label": "Footer: Company",
+			"items": [
+				{
+					"type": "custom",
+					"label": "About",
+					"url": "/about"
+				},
+				{
+					"type": "custom",
+					"label": "Insights",
+					"url": "/insights"
+				},
+				{
+					"type": "custom",
+					"label": "Contact",
+					"url": "/contact"
+				}
+			]
+		},
+		{
+			"name": "footer_support",
+			"label": "Footer: Legal",
+			"items": [
+				{
+					"type": "custom",
+					"label": "Privacy Policy",
+					"url": "/privacy"
+				},
+				{
+					"type": "custom",
+					"label": "Terms",
+					"url": "/terms"
+				}
+			]
+		}
+	],
+	"pages": [
+		{
+			"id": "ai-transformation",
+			"slug": "ai-transformation",
+			"status": "published",
+			"data": {
+				"title": "AI Transformation",
+				"content": [
+					{
+						"_type": "block",
+						"_key": "idea-h",
+						"style": "h2",
+						"children": [
+							{
+								"_type": "span",
+								"text": "Start with people. Then build the system around them."
+							}
+						]
+					},
+					{
+						"_type": "block",
+						"_key": "idea-p",
+						"style": "normal",
+						"children": [
+							{
+								"_type": "span",
+								"text": "You cannot mandate curiosity, trust, or meaningful adoption from the executive floor. The first phase replaces suspicion with firsthand evidence, using a representative champion cohort that solves real problems and becomes a trusted peer network."
+							}
+						]
+					},
+					{
+						"_type": "block",
+						"_key": "promise",
+						"style": "blockquote",
+						"children": [
+							{
+								"_type": "span",
+								"text": "The goal is not to make your company dependent on an outside AI team. The goal is to teach your people how to run the playbook themselves."
+							}
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "approach",
+			"slug": "approach",
+			"status": "published",
+			"data": {
+				"title": "Approach",
+				"content": [
+					{
+						"_type": "block",
+						"_key": "signature",
+						"style": "blockquote",
+						"children": [
+							{
+								"_type": "span",
+								"text": "I will not recommend an AI program simply because you asked for one."
+							}
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "about",
+			"slug": "about",
+			"status": "published",
+			"data": {
+				"title": "About",
+				"content": [
+					{
+						"_type": "block",
+						"_key": "h1",
+						"style": "h1",
+						"children": [
+							{
+								"_type": "span",
+								"text": "I help business leaders make sensible decisions about consequential technology."
+							}
+						]
+					},
+					{
+						"_type": "block",
+						"_key": "bio-1",
+						"style": "normal",
+						"children": [
+							{
+								"_type": "span",
+								"text": "I spent nine years at Meta working on core technologies that power the internet. I have built and applied machine learning systems for more than a decade—well before the current LLM cycle made AI a board-level topic. I also own a seven-figure digital marketing agency with a 27-year operating history."
+							}
+						]
+					},
+					{
+						"_type": "block",
+						"_key": "bio-2",
+						"style": "normal",
+						"children": [
+							{
+								"_type": "span",
+								"text": "Today, I advise companies on two connected questions: how they should use AI inside the business, and how they should be found and represented outside it."
+							}
+						]
+					},
+					{
+						"_type": "block",
+						"_key": "role",
+						"style": "blockquote",
+						"children": [
+							{
+								"_type": "span",
+								"text": "Part strategist, part technical translator, part operator—and allergic to unnecessary theater."
+							}
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "privacy",
+			"slug": "privacy",
+			"status": "published",
+			"data": {
+				"title": "Privacy Policy",
+				"content": [
+					{
+						"_type": "block",
+						"_key": "h1",
+						"style": "h1",
+						"children": [
+							{
+								"_type": "span",
+								"text": "Privacy Policy"
+							}
+						]
+					},
+					{
+						"_type": "block",
+						"_key": "note",
+						"style": "blockquote",
+						"children": [
+							{
+								"_type": "span",
+								"text": "Draft for legal review. This policy has not yet been reviewed by counsel."
+							}
+						]
+					},
+					{
+						"_type": "block",
+						"_key": "p1",
+						"style": "normal",
+						"children": [
+							{
+								"_type": "span",
+								"text": "This website is operated by David Dripps (\"I\", \"me\"). This policy describes what information the site collects and how it is used."
+							}
+						]
+					},
+					{
+						"_type": "block",
+						"_key": "h2a",
+						"style": "h2",
+						"children": [
+							{
+								"_type": "span",
+								"text": "Information you provide"
+							}
+						]
+					},
+					{
+						"_type": "block",
+						"_key": "p2",
+						"style": "normal",
+						"children": [
+							{
+								"_type": "span",
+								"text": "When you submit the contact form or book a call, you provide information such as your name, email address, company, role, and a description of your business problem. I use this information solely to respond to your inquiry and prepare for our conversation. It is not sold, rented, or shared with third parties for their own marketing."
+							}
+						]
+					},
+					{
+						"_type": "block",
+						"_key": "h2b",
+						"style": "h2",
+						"children": [
+							{
+								"_type": "span",
+								"text": "Information collected automatically"
+							}
+						]
+					},
+					{
+						"_type": "block",
+						"_key": "p3",
+						"style": "normal",
+						"children": [
+							{
+								"_type": "span",
+								"text": "Standard server logs (IP address, user agent, pages requested) may be retained for security and troubleshooting. If analytics are enabled, aggregate usage statistics are collected to understand which content is useful; no analytics profile is used to identify you personally."
+							}
+						]
+					},
+					{
+						"_type": "block",
+						"_key": "h2c",
+						"style": "h2",
+						"children": [
+							{
+								"_type": "span",
+								"text": "Cookies"
+							}
+						]
+					},
+					{
+						"_type": "block",
+						"_key": "p4",
+						"style": "normal",
+						"children": [
+							{
+								"_type": "span",
+								"text": "The site uses a single functional cookie to remember your light/dark theme preference. Embedded scheduling tools (for booking a call) may set their own cookies, governed by their providers' policies."
+							}
+						]
+					},
+					{
+						"_type": "block",
+						"_key": "h2d",
+						"style": "h2",
+						"children": [
+							{
+								"_type": "span",
+								"text": "Data retention and your rights"
+							}
+						]
+					},
+					{
+						"_type": "block",
+						"_key": "p5",
+						"style": "normal",
+						"children": [
+							{
+								"_type": "span",
+								"text": "Contact submissions are retained while relevant to an active or prospective engagement. You may request a copy of the information I hold about you, or ask me to delete it, by submitting the contact form on this site."
+							}
+						]
+					},
+					{
+						"_type": "block",
+						"_key": "h2e",
+						"style": "h2",
+						"children": [
+							{
+								"_type": "span",
+								"text": "Changes"
+							}
+						]
+					},
+					{
+						"_type": "block",
+						"_key": "p6",
+						"style": "normal",
+						"children": [
+							{
+								"_type": "span",
+								"text": "Material changes to this policy will be posted on this page with an updated effective date."
+							}
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "terms",
+			"slug": "terms",
+			"status": "published",
+			"data": {
+				"title": "Terms of Use",
+				"content": [
+					{
+						"_type": "block",
+						"_key": "h1",
+						"style": "h1",
+						"children": [
+							{
+								"_type": "span",
+								"text": "Terms of Use"
+							}
+						]
+					},
+					{
+						"_type": "block",
+						"_key": "note",
+						"style": "blockquote",
+						"children": [
+							{
+								"_type": "span",
+								"text": "Draft for legal review. These terms have not yet been reviewed by counsel."
+							}
+						]
+					},
+					{
+						"_type": "block",
+						"_key": "p1",
+						"style": "normal",
+						"children": [
+							{
+								"_type": "span",
+								"text": "By using this website you agree to these terms. If you do not agree, do not use the site."
+							}
+						]
+					},
+					{
+						"_type": "block",
+						"_key": "h2a",
+						"style": "h2",
+						"children": [
+							{
+								"_type": "span",
+								"text": "Content"
+							}
+						]
+					},
+					{
+						"_type": "block",
+						"_key": "p2",
+						"style": "normal",
+						"children": [
+							{
+								"_type": "span",
+								"text": "The content on this site is provided for general information. It reflects my professional views at the time of writing and is not legal, financial, or investment advice. Technology platforms change quickly; details may become outdated."
+							}
+						]
+					},
+					{
+						"_type": "block",
+						"_key": "h2b",
+						"style": "h2",
+						"children": [
+							{
+								"_type": "span",
+								"text": "No engagement without agreement"
+							}
+						]
+					},
+					{
+						"_type": "block",
+						"_key": "p3",
+						"style": "normal",
+						"children": [
+							{
+								"_type": "span",
+								"text": "Reading this site, submitting the contact form, or booking an introductory call does not create a consulting engagement. Engagements begin only under a separately signed agreement."
+							}
+						]
+					},
+					{
+						"_type": "block",
+						"_key": "h2c",
+						"style": "h2",
+						"children": [
+							{
+								"_type": "span",
+								"text": "Intellectual property"
+							}
+						]
+					},
+					{
+						"_type": "block",
+						"_key": "p4",
+						"style": "normal",
+						"children": [
+							{
+								"_type": "span",
+								"text": "Site content is © David Dripps unless otherwise noted. You may quote brief excerpts with attribution and a link; wholesale reproduction requires permission."
+							}
+						]
+					},
+					{
+						"_type": "block",
+						"_key": "h2d",
+						"style": "h2",
+						"children": [
+							{
+								"_type": "span",
+								"text": "Limitation of liability"
+							}
+						]
+					},
+					{
+						"_type": "block",
+						"_key": "p5",
+						"style": "normal",
+						"children": [
+							{
+								"_type": "span",
+								"text": "The site is provided \"as is\" without warranties of any kind. To the maximum extent permitted by law, I am not liable for damages arising from use of the site or reliance on its content."
+							}
+						]
+					},
+					{
+						"_type": "block",
+						"_key": "h2e",
+						"style": "h2",
+						"children": [
+							{
+								"_type": "span",
+								"text": "Changes"
+							}
+						]
+					},
+					{
+						"_type": "block",
+						"_key": "p6",
+						"style": "normal",
+						"children": [
+							{
+								"_type": "span",
+								"text": "These terms may be updated from time to time; the current version is always posted on this page."
+							}
+						]
+					}
+				]
+			}
+		}
+	]
+}

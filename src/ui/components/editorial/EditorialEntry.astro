@@ -2,7 +2,6 @@
 import type { Project, Writing } from "../../../../emdash-env";
 import { PortableText } from "emdash/ui";
 import type { ContentEntry } from "emdash";
-import { postSection } from "../../../lib/editorial";
 import EntryList from "./EntryList.astro";
 import PageTitle from "./PageTitle.astro";
 
@@ -20,7 +19,7 @@ const repository = "repository" in data ? data.repository : undefined;
 ---
 
 	<article>
-		<a href={"/" + section}>← All {section}</a>
+		{section !== "essays" && <a href={"/" + section}>← All {section}</a>}
 		<PageTitle title={data.title} image={data.featured_image} />
 		{published && <time class="metadata" datetime={published.toISOString()}>{dateLabel}</time>}
 		{project && <a href={`/projects/${project.id}`}>Part of {project.data.title}</a>}
@@ -31,7 +30,7 @@ const repository = "repository" in data ? data.repository : undefined;
 				<h2 id="related-writing">Related writing</h2>
 				<EntryList level={3} entries={articles.map(({ id, data }) => ({
 					title: data.title,
-					href: `/${postSection(data)}/${id}`,
+					href: `/writing/${id}`,
 					date: data.publishedAt,
 				}))} />
 			</section>

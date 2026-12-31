@@ -21,4 +21,4 @@ while (cursor) {
 if (Astro.cache?.enabled) Astro.cache.set({ ...cacheHint, tags: [...tags] });
 ---
 
-<ProjectDetail data={entry.data} {articles} />
+<ProjectDetail data={entry.data} articles={articles.filter(({ data }) => data.is_writing)} />
