@@ -1,12 +1,21 @@
 ---
+import { getEmDashEntry } from "emdash";
 import Home from "../ui/templates/Home.astro";
 import { listEntries } from "../lib/editorial";
 
-const [projects, writing] = await Promise.all([
+const [home, projects, writing] = await Promise.all([
+	getEmDashEntry("pages", "home"),
 	listEntries("projects", true),
 	listEntries("writing", true),
 ]);
-if (Astro.cache?.enabled) Astro.cache.set({ tags: [...projects.cacheHint.tags, ...writing.cacheHint.tags] });
+if (home.error && home.error.name !== "LiveEntryNotFoundError") throw home.error;
+if (!home.entry) return new Response(null, { status: 404 });
+if (Astro.cache?.enabled) {
+	Astro.cache.set({
+		...home.cacheHint,
+		tags: [...(home.cacheHint.tags ?? []), ...projects.cacheHint.tags, ...writing.cacheHint.tags],
+	});
+}
 ---
 
-<Home {projects} {writing} />
+<Home entry={home.entry} {projects} {writing} />
