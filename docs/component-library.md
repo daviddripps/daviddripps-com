@@ -56,7 +56,7 @@ Preview a published entry at `/projects/<slug>` or `/writing/<slug>`. Human revi
 Astro routes fetch live EmDash records, forward cache tags and handle redirects and status codes. EmDash supplies content renderers but does not choose the site’s page width. Templates in `src/ui/templates` compose the shared UI and select the layout.
 
 - `Base` provides the default 1200px maximum for main content and navigation. The archive option controls spacing only. Home takes the Home page entry plus project and writing listings, ProjectIndex takes project rows, and NotFound supplies recovery links.
-- `EditorialIndex` renders the illustrated heading, list and empty message at /writing. Essay detail pages omit the archive link.
+- `EditorialIndex` renders the illustrated heading, list and empty message at /writing.
 - `ProjectDetail` takes a project and related articles. It keeps the default width. `EditorialDetail` takes a writing record, canonical section and optional project. It uses `Reading`, which wraps the page content in a centered 720px column inside Base. Both delegate body rendering to EditorialEntry.
 - Both widths include the page gutters and shrink to the viewport on mobile. Layouts add no keyboard controls. Tab follows the existing navigation, content links and recovery links in document order.
 
@@ -64,7 +64,7 @@ Review the homepage, indexes, detail pages and 404 in both themes at desktop and
 
 ### Page artwork
 
-The homepage uses a plain heading. Choose an image in EmDash under Pages → Page artwork for each slug (`projects`, `writing`, `404`). Create a missing page with that slug and publish it. Project, article and essay details use their own Featured Image. Use a distinct image with a strong central band that can be cropped for desktop and mobile. Title images are decorative and the heading remains real text.
+The homepage uses a plain heading. Choose an image in EmDash under Pages → Page artwork for each slug (`projects`, `writing`, `404`). Create a missing page with that slug and publish it. Project and article details use their own Featured Image. Use a distinct image with a strong central band that can be cropped for desktop and mobile. Title images are decorative and the heading remains real text.
 
 The route fetches the record and the template passes its media object to PageTitle. No layout selects artwork. Keep originals in EmDash Media, including for fresh installations. Seed data defines fields and records only.
 
@@ -74,7 +74,7 @@ Edit **Pages → Home → Content**. Keep the slug `home`. The heading, introduc
 
 The editor’s Homepage slash commands insert three Portable Text objects. Use them on Home, where the template has the live card data and profile design.
 
-- **Recent projects** and **Recent writing** hold the heading, archive link label and empty message. Clear the label to hide the archive link. The lists use up to three published entries each. Writing excludes essays.
+- **Recent projects** and **Recent writing** hold the heading, archive link label and empty message. Clear the label to hide the archive link. The lists use up to three published entries each. Writing includes only posts marked `is_writing`.
 - **Author profile** holds the heading, optional portrait, alt text and social URLs. Clear a URL to hide its icon. Leave the photo empty for the silhouette. Write the biography in paragraphs immediately after the profile block.
 
 The route retains the three query cache hints. Home renders the Content document in order. It passes consecutive prose to EmDash PortableText together to preserve marks and lists. In inline edit mode it hands the entire document to EmDash. The admin plugin supplies the three block forms. No additional fields are needed on Pages.

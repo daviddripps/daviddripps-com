@@ -172,7 +172,7 @@ the site.
   a hand-entered URL string with no media picker.
 - The `radius-full` pill is used for the pricing badge and phase markers, both of which this
   spec removes.
-- No print stylesheet, despite `/privacy`, `/terms`, and essays being the pages people print.
+- No print stylesheet, despite `/privacy`, `/terms`, and articles being the pages people print.
 
 ---
 
