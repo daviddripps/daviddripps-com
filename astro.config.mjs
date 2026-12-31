@@ -20,6 +20,11 @@ export default defineConfig({
 			storage: r2({ binding: "MEDIA" }),
 			plugins: [
 				{
+					id: "page-content",
+					version: "1.0.0",
+					entrypoint: new URL("./src/plugins/page-content/index.ts", import.meta.url).href,
+				},
+				{
 					id: "contact-form",
 					version: "0.1.0",
 					entrypoint: new URL("./src/plugins/contact-form/index.ts", import.meta.url).href,
