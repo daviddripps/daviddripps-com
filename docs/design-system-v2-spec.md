@@ -1,6 +1,6 @@
 # Design system v2 — density, prose, and structure
 
-Status: proposal, not yet implemented
+Status: Historical audit of the retired consulting site. See [the current component library](component-library.md) for the redesign.
 Audited: 2026-08-05, against `main` @ `ce03678`
 Supersedes the theme section of `docs/superpowers/specs/2026-08-03-daviddripps-site-design.md`
 
