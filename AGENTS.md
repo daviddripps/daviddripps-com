@@ -1,5 +1,11 @@
 This is an EmDash site -- a CMS built on Astro with a full admin UI.
 
+## Before making any changes
+
+Always read the relevant Notion project and notes before editing any file in this repository, including documentation. Start with [Personal Website Redesign Jan 2027](https://app.notion.com/p/4457771f61e181df8023ee32b156410f) and the [DavidDripps.com note](https://app.notion.com/p/4467771f61e1812ebf66d35923dd050d). Follow links to any projects, tasks and notes that cover the requested change. Read their full descriptions and check the planned changes against them.
+
+If you cannot access the relevant pages, ask the user for the missing context before editing.
+
 ## UI rules
 
 - Never write custom HTML in pages, CMS content or Markdown. Compose pages exclusively from the shared components and layouts in [src/ui](src/ui/README.md). Keep implementation markup and styles inside the UI library.
@@ -90,7 +96,7 @@ If the code is clear on its own, write no comment.
 
 ## Public pages
 
-Home (`/`) includes About and featured projects. Projects (`/projects`) and Writing (`/writing`) list published entries. Only posts with `is_writing` checked appear in Writing, Recent writing and Related writing. Published essays remain at `/essays/<slug>` and in the sitemap. The `/essays` index redirects permanently to `/writing`. Keep drafts and development examples out of the public listings.
+Home (`/`) includes About and featured projects. Projects (`/projects`) and Writing (`/writing`) list published entries. Only posts with `is_writing` checked appear in Writing, Recent writing and Related writing. Keep published permalinks in the sitemap and eligible for indexing even when omitted from navigation. Keep drafts and development examples out of the public listings.
 
 See [the seed guide](seed/README.md) for the distinction between local fixtures and live CMS content.
 

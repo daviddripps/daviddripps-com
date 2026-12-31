@@ -165,7 +165,7 @@ Primary editorial track
 Deep original thought leadership on the AI business ecosystem, the shape of work, adoption, operating models, economics, agents, infrastructure, governance, and executive decision-making.
 Field notes
 Short, timely updates on AEO, GEO, AI search, crawler behavior, analytics, and platform announcements. These can link to or comment on external reporting rather than forcing every update into a long essay.
-Initial flagship essays
+Initial flagship articles
 AI Won’t Take All the Jobs. It Will Change the Shape of Work.
 AI Is Not Bigger Than the Internet. That Is Still a Very Big Deal.
 Your AI Strategy Is Probably Missing the People Who Have to Use It.
@@ -226,7 +226,7 @@ Commission a professional portrait and social sharing image
 Verify biographical and company claims
 Add privacy policy, terms, analytics consent, and accessibility review
 Configure Search Console, Bing Webmaster Tools, analytics, and conversion events
-Create the first three flagship essays before public launch
+Create the first three flagship articles before public launch
 Add accurate organization/person relationships and sameAs links
 Do not publish fabricated testimonials, metrics, logos, or article cards
 Research notes and guardrails

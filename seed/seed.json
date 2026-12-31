@@ -47,7 +47,7 @@
 			"supports": ["drafts", "revisions", "seo", "search"],
 			"fields": [
 				{ "slug": "title", "label": "Title", "type": "string", "required": true, "searchable": true },
-				{ "slug": "is_writing", "label": "Writing (unchecked = Essay)", "type": "boolean" },
+				{ "slug": "is_writing", "label": "List in Writing", "type": "boolean" },
 				{ "slug": "project", "label": "Project", "type": "reference", "validation": { "relation": "writing_project", "multiple": false } },
 				{ "slug": "excerpt", "label": "Excerpt", "type": "text", "searchable": true },
 				{ "slug": "content", "label": "Content", "type": "portableText", "searchable": true },
@@ -200,7 +200,7 @@
 	],
 	"collections": ["insights"],
 			"terms": [
-				{ "slug": "essays", "label": "Essays" },
+				{ "slug": "essays", "label": "Articles" },
 				{ "slug": "field-notes", "label": "Field Notes" }
 			]
 		}

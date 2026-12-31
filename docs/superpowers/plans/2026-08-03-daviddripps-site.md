@@ -500,7 +500,7 @@ Copy is from `docs/blueprint.md` (verbatim where the blueprint provides it; FAQ 
 			"hierarchical": false,
 			"collections": ["insights"],
 			"terms": [
-				{ "slug": "essays", "label": "Essays" },
+				{ "slug": "essays", "label": "Articles" },
 				{ "slug": "field-notes", "label": "Field Notes" }
 			]
 		}
@@ -1199,7 +1199,7 @@ export const PAGE_SEO: Record<string, { title: string; description: string }> = 
 	insights: {
 		title: "Insights — AI-First Business Strategy — David Dripps",
 		description:
-			"Essays on the AI business ecosystem and the shape of work, plus field notes on AEO, GEO, AI search, and platform changes.",
+			"Articles on the AI business ecosystem and the shape of work, plus field notes on AEO, GEO, AI search, and platform changes.",
 	},
 	contact: {
 		title: "Book a Conversation — AI Strategy Consultation — David Dripps",
@@ -1618,15 +1618,15 @@ const posts = await Promise.all(
 	}),
 );
 
-const essays = posts.filter((p) => p.track?.slug === "essays");
+const articles = posts.filter((p) => p.track?.slug === "essays");
 const fieldNotes = posts.filter((p) => p.track?.slug === "field-notes");
 const untracked = posts.filter((p) => !p.track);
 
 const groups = [
 	{
-		heading: "Essays",
+		heading: "Articles",
 		blurb: "Deep original thought leadership on the AI business ecosystem, the shape of work, adoption, operating models, economics, agents, infrastructure, governance, and executive decision-making.",
-		posts: essays,
+		posts: articles,
 	},
 	{
 		heading: "Field Notes",
@@ -1644,14 +1644,14 @@ const seo = PAGE_SEO.insights;
 			<header class="insights-header">
 				<h1>Insights</h1>
 				<p class="insights-intro">
-					Deep essays on the AI business ecosystem—and short field notes on AEO, GEO, and AI search.
+					Long-form articles on the AI business ecosystem—and short field notes on AEO, GEO, and AI search.
 				</p>
 			</header>
 
 			{
 				posts.length === 0 ? (
 					<div class="insights-empty">
-						<p>The first essays are being written.</p>
+						<p>The first articles are being written.</p>
 						<p>
 							In the meantime, read about <a href="/approach">the approach</a> or{" "}
 							<a href="/contact">book a conversation</a>.
@@ -1938,7 +1938,7 @@ const structuredData = [
 
 ```bash
 (npx emdash dev &> /tmp/emdash-dev.log &) && sleep 25
-curl -s http://localhost:4321/insights | grep -o "The first essays are being written" | head -1
+curl -s http://localhost:4321/insights | grep -o "The first articles are being written" | head -1
 curl -s -o /dev/null -w "%{http_code}\n" http://localhost:4321/insights/does-not-exist   # 404
 ```
 
@@ -2734,7 +2734,7 @@ The admin publish flow needs an authenticated session and can't be scripted; ver
 2. `rm -rf .wrangler`, start dev, then:
 
 ```bash
-curl -s http://localhost:4321/insights | grep -o "Smoke Test Post"                    # listing shows it under Essays
+curl -s http://localhost:4321/insights | grep -o "Smoke Test Post"                    # listing shows it under Articles
 curl -s http://localhost:4321/insights/smoke-test | grep -o "Smoke Test Post"        # article renders
 curl -s http://localhost:4321/insights/smoke-test | grep -o '"@type":"Article"'      # Article JSON-LD
 curl -s http://localhost:4321/insights/smoke-test | grep -o '"@type":"BreadcrumbList"'
@@ -2762,7 +2762,7 @@ Rebuilds the EmDash SaaS template into daviddripps.com per the approved spec
 (docs/superpowers/specs/2026-08-03-daviddripps-site-design.md).
 
 ## What's here
-- Seed: 7 pages of blueprint copy + privacy/terms drafts, empty `insights` collection with Essays/Field Notes tracks, consulting menus
+- Seed: 7 pages of blueprint copy + privacy/terms drafts, empty `insights` collection with Articles/Field Notes tracks, consulting menus
 - Marketing-blocks plugin: new `marketing.phases` + `marketing.cta` blocks, hero `eyebrow`, features `anchor`
 - Routes: `/[slug]`, `/insights` (+ article template with Article/Breadcrumb JSON-LD), rebuilt `/contact`; pricing route removed
 - Contact-form plugin: submissions stored in plugin storage, admin page at Plugins → Form Submissions; HubSpot embed renders once `HUBSPOT_MEETING_URL` is set in `src/config.ts`

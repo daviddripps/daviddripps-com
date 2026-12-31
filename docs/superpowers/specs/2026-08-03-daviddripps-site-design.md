@@ -15,7 +15,7 @@ All page copy comes from the blueprint verbatim (it is production copy). Voice: 
 **In scope (phase one):**
 
 - Pages: Home, AI Transformation, AI Visibility, Approach, Insights (listing), About, Contact, plus Privacy and Terms (generic drafts flagged for legal review).
-- New `insights` collection with `track` taxonomy (Essays / Field Notes), seeded **empty** — David authors essays in the admin.
+- New `insights` collection with `track` taxonomy (Articles / Field Notes), seeded **empty** — David authors articles in the admin.
 - Marketing-blocks plugin extension (two new block types).
 - Full retheme to "Editorial Intelligence."
 - Contact page with HubSpot meetings embed + qualification form.
@@ -54,7 +54,7 @@ All page copy comes from the blueprint verbatim (it is production copy). Voice: 
 
 Contact (`/contact`, SEO phrase "AI strategy consultation") and Insights listing (`/insights`, "AI-first business strategy") are bespoke Astro routes, not `pages` entries.
 
-**`insights`** (new): fields `title` (string, required, searchable), `excerpt` (text, searchable), `content` (portableText, searchable), `featuredImage` (image, optional). Supports drafts, revisions, seo, search. Taxonomy **`track`** with terms `essays` ("Essays" — deep original thought leadership) and `field-notes` ("Field Notes" — short timely updates on AEO/GEO/AI search). No seeded entries.
+**`insights`** (new): fields `title` (string, required, searchable), `excerpt` (text, searchable), `content` (portableText, searchable), `featuredImage` (image, optional). Supports drafts, revisions, seo, search. Taxonomy **`track`** with terms `essays` ("Articles" — deep original thought leadership) and `field-notes` ("Field Notes" — short timely updates on AEO/GEO/AI search). No seeded entries.
 
 ### Menus
 
@@ -87,7 +87,7 @@ Block usage per page (copy from blueprint):
 | --- | --- | --- |
 | `/` | `src/pages/index.astro` | Renders `home` entry |
 | `/[slug]` | `src/pages/[slug].astro` | All other `pages` entries; 404 on miss |
-| `/insights` | `src/pages/insights/index.astro` | Listing grouped/filterable by track (Essays, Field Notes); empty state copy for launch |
+| `/insights` | `src/pages/insights/index.astro` | Listing grouped/filterable by track (Articles, Field Notes); empty state copy for launch |
 | `/insights/[slug]` | `src/pages/insights/[slug].astro` | Article template: serif display title, byline, date, Portable Text body, Article JSON-LD, breadcrumbs |
 | `/contact` | `src/pages/contact.astro` | Bespoke (below) |
 | `/404` | existing | Restyled by theme automatically |
@@ -140,7 +140,7 @@ Use the [screenshot workflow](../../../AGENTS.md#review-screenshots) to capture 
 - Verify biographical/company claims as rendered.
 - Legal review of Privacy and Terms drafts; analytics consent + accessibility review.
 - Configure Search Console, Bing Webmaster Tools, analytics, conversion events.
-- Write the first three flagship essays before public launch.
+- Write the first three flagship articles before public launch.
 - Add Turnstile or rate limiting to the public contact-form submit route before go-live (unauthenticated endpoint).
 - Publish a real contact email (privacy policy data-requests) or keep the form-only wording.
 - `pnpm add -D @types/react` + tsconfig paths mapping for `@emdash-cms/admin` so `astro check` can gate cleanly.
