@@ -1,8 +1,7 @@
 ---
+import ProjectDetail from "../../ui/templates/ProjectDetail.astro";
 import { getEmDashEntry, getEmDashReferences } from "emdash";
 import type { Writing } from "../../../emdash-env";
-import Base from "../../ui/layouts/Base.astro";
-import EditorialEntry from "../../ui/components/editorial/EditorialEntry.astro";
 
 const { entry, error, cacheHint } = await getEmDashEntry("projects", Astro.params.slug!, {
 	references: { articles: true },
@@ -22,6 +21,4 @@ while (cursor) {
 if (Astro.cache?.enabled) Astro.cache.set({ ...cacheHint, tags: [...tags] });
 ---
 
-<Base article title={entry.data.title + " — David Dripps"} description={entry.data.excerpt || entry.data.title} image={entry.data.featured_image?.src}>
-	<EditorialEntry data={entry.data} section="projects" articles={articles} />
-</Base>
+<ProjectDetail data={entry.data} {articles} />

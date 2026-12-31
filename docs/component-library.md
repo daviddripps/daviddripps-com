@@ -38,7 +38,7 @@ Give the most weight to how much work a library saves on the nine specified patt
 | Pattern | Implementation | Usage |
 | --- | --- | --- |
 | Site header | src/ui/layouts/Base.astro | Site navigation wraps on small screens. The current link uses aria-current. |
-| Page title | src/ui/components/editorial/PageTitle.astro | Pass title and optional art. Use plain on Home, abstract on section pages and the featured image object on posts. Pass edit attributes for CMS titles. |
+| Page title | src/ui/components/editorial/PageTitle.astro | Pass the title and optional EmDash image. A missing image leaves a plain heading. Pass edit attributes for CMS titles. |
 | Writing row | src/ui/components/editorial/EntryList.astro | Supply entries with title and href. Add description, date and readingTime when available. Use level 3 below an H2. |
 | Project row | EntryList.astro | Add a separate repository URL. Entries sort newest first. Supply a project-specific empty message. |
 | Article body | src/ui/components/editorial/EditorialEntry.astro and src/ui/styles/theme.css | Keep prose in the reading column. Portable Text retains its native image renderer. |
@@ -51,6 +51,23 @@ Renders a single EmDash Project or Writing entry with its archive link, title, p
 
 Preview a published entry at `/projects/<slug>` or `/writing/<slug>`. Human review pending before release.
 
+### Page layouts and templates
+
+Astro routes fetch live EmDash records, forward cache tags and handle redirects and status codes. EmDash supplies content renderers but does not choose the site’s page width. Templates in `src/ui/templates` compose the shared UI and select the layout.
+
+- `Base` provides the default 1200px maximum for main content and navigation. The archive option controls spacing only. Home takes project and writing listings, ProjectIndex takes project rows, and NotFound supplies recovery links.
+- `EditorialIndex` takes a writing or essays section and entry rows. Preview at /writing and /essays. Both use the same illustrated heading, list and section-specific empty message.
+- `ProjectDetail` takes a project and related articles. It keeps the default width. `EditorialDetail` takes a writing record, canonical section and optional project. It uses `Reading`, which wraps the page content in a centered 720px column inside Base. Both delegate body rendering to EditorialEntry.
+- Both widths include the page gutters and shrink to the viewport on mobile. Layouts add no keyboard controls. Tab follows the existing navigation, content links and recovery links in document order.
+
+Review the homepage, indexes, detail pages and 404 in both themes at desktop and mobile sizes before approving the templates.
+
+### Page artwork
+
+The homepage uses a plain heading. Choose an image in EmDash under Pages → Page artwork for each slug (`projects`, `writing`, `essays`, `404`). Create a missing page with that slug and publish it. Project, article and essay details use their own Featured Image. Use a distinct image with a strong central band that can be cropped for desktop and mobile. Title images are decorative and the heading remains real text.
+
+The route fetches the record and the template passes its media object to PageTitle. No layout selects artwork. Keep originals in EmDash Media, including for fresh installations. Seed data defines fields and records only.
+
 ### Home layout (approved by David on 2026-12-31)
 
-Preview at `/`. Pass the two homepage results from `listEntries` as `projects` and `writing` to `src/ui/layouts/Home.astro`. Neither EmDash nor Base provides the homepage composition with a reader introduction, two latest-entry grids and a portrait beside a short biography. Home combines PageTitle and EntryList with its optional `cards` presentation. Cards use EmDash Image or decorative abstract art when no banner is available. Empty sections keep their archive links. Narrow screens stack the cards and portrait. The silhouette reserves space for David’s photo in both themes.
+Preview at `/`. Pass the two homepage results from `listEntries` as `projects` and `writing` to `src/ui/templates/Home.astro`. Neither EmDash nor Base provides the homepage composition with a reader introduction, two latest-entry grids and a portrait beside a short biography. Home combines PageTitle and EntryList with its optional `cards` presentation. Cards use EmDash Image or a solid background when no banner is available. Empty sections keep their archive links. Narrow screens stack the cards and portrait. The silhouette reserves space for David’s photo in both themes.

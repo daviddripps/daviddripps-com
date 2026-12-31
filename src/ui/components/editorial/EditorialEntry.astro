@@ -21,7 +21,7 @@ const repository = "repository" in data ? data.repository : undefined;
 
 	<article>
 		<a href={"/" + section}>← All {section}</a>
-		<PageTitle title={data.title} art={data.featured_image ?? "plain"} />
+		<PageTitle title={data.title} image={data.featured_image} />
 		{published && <time class="metadata" datetime={published.toISOString()}>{dateLabel}</time>}
 		{project && <a href={`/projects/${project.id}`}>Part of {project.data.title}</a>}
 		{repository && /^https?:\/\//i.test(repository) && <a href={repository}>View source</a>}
@@ -40,8 +40,6 @@ const repository = "repository" in data ? data.repository : undefined;
 
 <style>
 	article {
-		max-width: var(--max-width);
-		margin-inline: auto;
 		padding: var(--spacing-2xl) var(--spacing-lg);
 		overflow-wrap: anywhere;
 	}

@@ -4,14 +4,13 @@ import type { Project, Writing } from "../../../../emdash-env";
 
 interface Props {
 	title: string;
-	art?: "plain" | "abstract" | NonNullable<(Project | Writing)["featured_image"]>;
+	image?: NonNullable<(Project | Writing)["featured_image"]>;
 	edit?: Record<string, unknown>;
 }
-const { title, art = "plain", edit } = Astro.props;
-const image = typeof art === "object" && art.src ? art : undefined;
+const { title, image, edit } = Astro.props;
 ---
 
-<h1 {...edit} class:list={["page-title", { "abstract-art": art === "abstract", "article-art": image }]}>
+<h1 {...edit} class:list={["page-title", { "article-art": image }]}>
 	{image && <span class="title-image" aria-hidden="true"><Image image={image} alt="" priority /></span>}
 	{title}
 </h1>

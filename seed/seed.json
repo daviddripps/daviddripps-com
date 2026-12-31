@@ -21,7 +21,8 @@
 			"supports": ["drafts", "revisions", "seo"],
 			"fields": [
 				{ "slug": "title", "label": "Title", "type": "string", "required": true },
-				{ "slug": "content", "label": "Content", "type": "portableText" }
+				{ "slug": "content", "label": "Content", "type": "portableText" },
+				{ "slug": "featured_image", "label": "Page artwork", "type": "image" }
 			]
 		},
 		{
@@ -121,6 +122,10 @@
 	],
 	"content": {
 		"pages": [
+			{ "id": "projects", "slug": "projects", "status": "published", "data": { "title": "Projects" } },
+			{ "id": "writing", "slug": "writing", "status": "published", "data": { "title": "Writing" } },
+			{ "id": "essays", "slug": "essays", "status": "published", "data": { "title": "Essays" } },
+			{ "id": "404", "slug": "404", "status": "published", "data": { "title": "Page not found" } },
 			{
 				"id": "home",
 				"slug": "home",

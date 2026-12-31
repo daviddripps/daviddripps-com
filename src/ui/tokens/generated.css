@@ -67,8 +67,8 @@
 		--spacing-3xl: 4rem;
 		--spacing-4xl: 6rem;
 		--spacing-5xl: 8rem;
-		--max-width: 720px;
-		--wide-width: 1200px;
+		--layout-reading: 720px;
+		--layout-default: 1200px;
 		--radius-sm: 4px;
 		--radius: 8px;
 		--radius-lg: 12px;

@@ -70,10 +70,8 @@ const rows = entries.map(entry => ({
 	.banner {
 		display: block;
 		aspect-ratio: 16 / 9;
-		background: url("/abstract-teal.webp") left center / 180% auto;
+		background: var(--article-surface);
 		margin-bottom: var(--spacing-md);
 	}
-	li:nth-child(2) .banner { background-position: center; }
-	li:nth-child(3) .banner { background-position: right center; }
 	.banner :global(img) { width: 100%; height: 100%; object-fit: cover; }
 </style>

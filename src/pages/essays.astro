@@ -1,14 +1,13 @@
 ---
+import { pageArtwork } from "../lib/page-artwork";
 import { listEntries } from "../lib/editorial";
-import EntryList from "../ui/components/editorial/EntryList.astro";
-import Base from "../ui/layouts/Base.astro";
-import PageTitle from "../ui/components/editorial/PageTitle.astro";
+import EditorialIndex from "../ui/templates/EditorialIndex.astro";
 
-const { rows, cacheHint } = await listEntries("essays");
-if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+const [page, { rows, cacheHint }] = await Promise.all([
+	pageArtwork("essays"),
+	listEntries("essays"),
+]);
+if (Astro.cache?.enabled) Astro.cache.set({ tags: [...cacheHint.tags, ...(page.cacheHint.tags ?? [])] });
 ---
 
-<Base archive title="Essays — David Dripps" description="Personal essays by David Dripps.">
-	<PageTitle title="Essays" />
-	<EntryList entries={rows} empty="No essays published yet." />
-</Base>
+<EditorialIndex artwork={page.artwork} section="essays" entries={rows} />

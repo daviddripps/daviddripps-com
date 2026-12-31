@@ -1,0 +1,18 @@
+---
+import type { PageArtwork } from "../../lib/page-artwork";
+import EntryList from "../components/editorial/EntryList.astro";
+import Base from "../layouts/Base.astro";
+import PageTitle from "../components/editorial/PageTitle.astro";
+import type { ComponentProps } from "astro/types";
+
+interface Props {
+	artwork?: PageArtwork;
+	projects: ComponentProps<typeof EntryList>["entries"];
+}
+const { projects } = Astro.props;
+---
+
+<Base archive title="Projects — David Dripps" description="Personal projects by David Dripps.">
+	<PageTitle image={Astro.props.artwork} title="Projects" />
+	<EntryList entries={projects} level={2} empty="No projects published yet." />
+</Base>

@@ -1,6 +1,5 @@
 ---
-import Home from "../ui/layouts/Home.astro";
-import Base from "../ui/layouts/Base.astro";
+import Home from "../ui/templates/Home.astro";
 import { listEntries } from "../lib/editorial";
 
 const [projects, writing] = await Promise.all([
@@ -10,6 +9,4 @@ const [projects, writing] = await Promise.all([
 if (Astro.cache?.enabled) Astro.cache.set({ tags: [...projects.cacheHint.tags, ...writing.cacheHint.tags] });
 ---
 
-<Base title="David Dripps — Curious by nature. Builder by trade." description="I’m David Dripps. I build things to see how they work and write to figure out what I think. Here are my projects and notes on technology, business, and AI.">
-	<Home {projects} {writing} />
-</Base>
+<Home {projects} {writing} />
