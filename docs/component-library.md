@@ -64,6 +64,6 @@ Review the homepage, indexes, detail pages and 404 in both themes at desktop and
 
 ### Page artwork
 
-Choose an image in EmDash under Pages → Page artwork for each slug (`home`, `projects`, `writing`, `essays`, `404`). Create a missing page with that slug and publish it. Project, article and essay details use their own Featured Image. Use a distinct image with a strong central band that can be cropped for desktop and mobile. Title images are decorative and the heading remains real text.
+The homepage uses a plain heading. Choose an image in EmDash under Pages → Page artwork for each slug (`projects`, `writing`, `essays`, `404`). Create a missing page with that slug and publish it. Project, article and essay details use their own Featured Image. Use a distinct image with a strong central band that can be cropped for desktop and mobile. Title images are decorative and the heading remains real text.
 
 The route fetches the record and the template passes its media object to PageTitle. No layout selects artwork. Keep originals in EmDash Media, including for fresh installations. Seed data defines fields and records only.

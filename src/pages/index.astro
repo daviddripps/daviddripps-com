@@ -1,14 +1,12 @@
 ---
-import { pageArtwork } from "../lib/page-artwork";
 import Home from "../ui/templates/Home.astro";
 import { listEntries } from "../lib/editorial";
 
-const [page, projects, writing] = await Promise.all([
-	pageArtwork("home"),
+const [projects, writing] = await Promise.all([
 	listEntries("projects", true),
 	listEntries("writing", true),
 ]);
-if (Astro.cache?.enabled) Astro.cache.set({ tags: [...projects.cacheHint.tags, ...writing.cacheHint.tags, ...(page.cacheHint.tags ?? [])] });
+if (Astro.cache?.enabled) Astro.cache.set({ tags: [...projects.cacheHint.tags, ...writing.cacheHint.tags] });
 ---
 
-<Home artwork={page.artwork} {projects} {writing} />
+<Home {projects} {writing} />

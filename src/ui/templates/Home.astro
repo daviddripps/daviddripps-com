@@ -1,5 +1,4 @@
 ---
-import type { PageArtwork } from "../../lib/page-artwork";
 import "../styles/home.css";
 import Base from "../layouts/Base.astro";
 import EntryList from "../components/editorial/EntryList.astro";
@@ -8,7 +7,6 @@ import type { listEntries } from "../../lib/editorial";
 
 type Listing = Awaited<ReturnType<typeof listEntries>>;
 interface Props {
-	artwork?: PageArtwork;
 	projects: Listing;
 	writing: Listing;
 }
@@ -18,7 +16,7 @@ const { projects, writing } = Astro.props;
 <Base title="David Dripps" description="Projects and writing by David Dripps on technology, work, and the things he’s figuring out.">
 	<div class="home">
 		<header>
-			<PageTitle image={Astro.props.artwork} title="Hi, I’m David." />
+			<PageTitle title="Hi, I’m David." />
 			<p>I build things to see how they work. I write to figure out what I think. This is where I share both.</p>
 		</header>
 
